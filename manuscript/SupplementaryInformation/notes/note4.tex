@@ -1,0 +1,224 @@
+\suppnote{Exact derivative of the coupled-dipole solution with respect to the lattice constant}\label{note:4}
+
+This Note supports Fig.~4d of the main text and the paragraph ``Sensitivity to the lattice constant''
+of the Methods. It derives the derivative of the coupled-dipole solution with respect to the lattice
+constant for the full system of electric and magnetic dipoles (the Methods print the electric
+shorthand), defines the plotted quantity as computed, explains why the set of thrusters is held fixed,
+and verifies the result against finite differences on a small test sail and on the sail of the paper.
+The derivative is computed by \texttt{Fig4/data\_generation/lattice\_sensitivity.py}; the numbers of
+this Note are produced by \texttt{SupplementaryNote4/dsens\_check\_small\_sail.py} and
+\texttt{SupplementaryNote4/dsens\_full\_sail\_comparison.py}.
+
+\paragraph{The coupled-dipole system.}
+Let $\bm{\mathcal{P}}_i=(\vect{p}_i,\vect{m}_i)$ collect the electric and magnetic dipole moments of thruster
+$i$ and $\bm{\mathcal{E}}_i=(\vect{E}_{\mathrm{inc}}(\vect{r}_i),\vect{B}_{\mathrm{inc}}(\vect{r}_i))$ the
+incident fields at its position. Equation~(3) of the main text
+(Eq.~(\ref{eq:note7:cda}) of Supplementary Note~\ref{note:7}) reads
+\begin{equation}
+\bm{\mathcal{P}}_i=\bm\alpha_i\Big(\bm{\mathcal{E}}_i+\sum_{j\ne i}\tilde{\vect{G}}_{ij}\,\bm{\mathcal{P}}_j\Big),
+\label{eq:note4:cda}
+\end{equation}
+with $\bm\alpha_i$ the $6\times6$ polarizability of Eq.~(1) of the main text for the orientation of thruster
+$i$. In SI units and with the time dependence $e^{-\ii\omega t}$, the $6\times6$ Green's tensor that
+gives the fields $(\vect{E},\vect{B})$ at $\vect{r}_i$ of the dipoles at $\vect{r}_j$
+is~\cite{Jackson1998}
+\begin{equation}
+\tilde{\vect{G}}_{ij}=
+\begin{pmatrix}
+\varepsilon_0^{-1}\,\vect{G}_{E}(\vect{R}_{ij}) & -\mu_0c\,\vect{G}_{\times}(\vect{R}_{ij})\\[2pt]
+\mu_0c\,\vect{G}_{\times}(\vect{R}_{ij}) & \mu_0\,\vect{G}_{E}(\vect{R}_{ij})
+\end{pmatrix},
+\qquad \vect{R}_{ij}=\vect{r}_i-\vect{r}_j ,
+\label{eq:note4:G6}
+\end{equation}
+where, for $\vect{R}=R\,\uvec{R}$, $k=2\pi/\lambda_0$ and $g(R)=e^{\ii kR}/(4\pi R)$,
+\begin{align}
+\vect{G}_{E}(\vect{R})&=g(R)\left[k^2\big(\vect{I}-\uvec{R}\uvec{R}\big)
++\Big(\frac{\ii k}{R}-\frac{1}{R^2}\Big)\big(\vect{I}-3\uvec{R}\uvec{R}\big)\right],\label{eq:note4:GE}\\
+\vect{G}_{\times}(\vect{R})&=g(R)\Big(k^2+\frac{\ii k}{R}\Big)\,[\uvec{R}\times],\label{eq:note4:Gx}
+\end{align}
+and $[\uvec{R}\times]$ is the matrix of the cross product, $[\uvec{R}\times]\vect{v}=\uvec{R}\times\vect{v}$.
+Stacking the $N$ thrusters, with $\bm{\mathcal{P}}=(\bm{\mathcal{P}}_1,\dots,\bm{\mathcal{P}}_N)$,
+$\bm{\mathcal{E}}=(\bm{\mathcal{E}}_1,\dots,\bm{\mathcal{E}}_N)$, $\vect{A}$ the block-diagonal matrix of the $\bm\alpha_i$ and
+$\vect{G}$ the matrix of the blocks $\tilde{\vect{G}}_{ij}$ (zero for $i=j$),
+Eq.~(\ref{eq:note4:cda}) is the linear system
+\begin{equation}
+(\vect{I}-\vect{A}\vect{G})\,\bm{\mathcal{P}}=\vect{A}\,\bm{\mathcal{E}}
+\label{eq:note4:system}
+\end{equation}
+of dimension $6N$, which is solved by LU factorization.
+
+\paragraph{Uniform dilation at a fixed set of thrusters.}
+The thrusters occupy sites of the square lattice,
+\begin{equation}
+\vect{r}_i(d)=\vect{r}_0+d\,\vect{u}_i,\qquad \vect{u}_i=\vect{Q}\,(n_{x,i},n_{y,i},0),
+\label{eq:note4:dilation}
+\end{equation}
+with $\vect{r}_0$ the center of the sail, $\vect{Q}$ the rotation by the sail tilt $\beta$ and
+$(n_{x,i},n_{y,i})$ integers. The derivative is taken with respect to $d$ at fixed $\vect{u}_i$: the
+same thrusters, with the same orientations, on a uniformly dilated lattice. The polarizabilities do
+not depend on $d$, the separations $\vect{R}_{ij}=d(\vect{u}_i-\vect{u}_j)$ keep their directions, and
+their lengths are proportional to $d$. Differentiating Eq.~(\ref{eq:note4:system}), with a prime for
+$\partial/\partial d$, gives
+\begin{equation}
+(\vect{I}-\vect{A}\vect{G})\,\bm{\mathcal{P}}'=\vect{A}\,\big(\bm{\mathcal{E}}'+\vect{G}'\bm{\mathcal{P}}\big),
+\label{eq:note4:derivative}
+\end{equation}
+which is the equation of the Methods, written there for the electric dipoles alone. The two terms on
+the right are
+\begin{equation}
+\bm{\mathcal{E}}_i'=(\vect{u}_i\cdot\nabla)\,
+\big(\vect{E}_{\mathrm{inc}},\vect{B}_{\mathrm{inc}}\big)\Big|_{\vect{r}_i},\qquad
+\tilde{\vect{G}}_{ij}'=\frac{R_{ij}}{d}\,\frac{\partial\tilde{\vect{G}}}{\partial R}\Big|_{\uvec{R}_{ij}},
+\label{eq:note4:rhs}
+\end{equation}
+the change of the incident field at the moving thruster and the change of the Green's tensor with the
+separation at fixed direction. From Eqs.~(\ref{eq:note4:GE}) and (\ref{eq:note4:Gx}), using
+$R\,\partial g/\partial R=(\ii kR-1)\,g$,
+\begin{align}
+R\,\frac{\partial\vect{G}_{E}}{\partial R}&=g(R)\left[k^2(\ii kR-1)\big(\vect{I}-\uvec{R}\uvec{R}\big)
++\Big(\frac{3}{R^2}-\frac{3\ii k}{R}-k^2\Big)\big(\vect{I}-3\uvec{R}\uvec{R}\big)\right],\label{eq:note4:dGE}\\
+R\,\frac{\partial\vect{G}_{\times}}{\partial R}&=g(R)\Big(\ii k^3R-2k^2-\frac{2\ii k}{R}\Big)\,[\uvec{R}\times],
+\label{eq:note4:dGx}
+\end{align}
+and $\tilde{\vect{G}}_{ij}'$ is Eq.~(\ref{eq:note4:G6}) with $\vect{G}_E$, $\vect{G}_\times$ replaced by
+these expressions divided by $d$. Equation~(\ref{eq:note4:derivative}) has the matrix of
+Eq.~(\ref{eq:note4:system}), so $\bm{\mathcal{P}}'$ costs one product with $\vect{G}'$ and one back-substitution
+with the factorization already computed for $\bm{\mathcal{P}}$. The gradient of the incident beam in
+Eq.~(\ref{eq:note4:rhs}) is the one used for the optical force, a central difference of the beam
+profile with a step of $1\nm$.
+
+For $kR\gg1$ the leading term of both derivatives is $\ii kR$ times the radiative part of the tensor:
+dilating the lattice changes the phase accumulated between two thrusters in proportion to their
+separation. The contribution of a pair to $\vect{G}'\bm{\mathcal{P}}$ therefore grows with distance relative to
+its contribution to $\vect{G}\bm{\mathcal{P}}$, which is why the derivative singles out the light that has
+traveled far across the sail.
+
+\paragraph{Plotted quantity.}
+Because the polarizability of Eq.~(1) of the main text does not couple the electric and magnetic
+responses, the field rescattered onto thruster $i$ by all the others and its derivative follow from the
+dipoles as
+\begin{equation}
+\vect{E}_{\mathrm{sca},i}=\bm\alpha_{ee,i}^{-1}\,\vect{p}_i-\vect{E}_{\mathrm{inc}}(\vect{r}_i),\qquad
+\vect{E}_{\mathrm{sca},i}'=\bm\alpha_{ee,i}^{-1}\,\vect{p}_i'-(\vect{u}_i\cdot\nabla)\vect{E}_{\mathrm{inc}}(\vect{r}_i),
+\label{eq:note4:Esca}
+\end{equation}
+where $\bm\alpha_{ee,i}$ is the electric $3\times3$ block of $\bm\alpha_i$ and $\vect{E}_{\mathrm{sca},i}'$ is the derivative of the rescattered field at the thruster as it
+moves with the lattice. For each incident polarization $\ehat$ the quantity stored per thruster is
+\begin{equation}
+s_i=\frac{\ehat\cdot\vect{E}_{\mathrm{sca},i}'}{\ehat\cdot\vect{E}_{\mathrm{inc}}(\vect{r}_i)} ,
+\label{eq:note4:s}
+\end{equation}
+a complex number with units of inverse length. Fig.~4d shows the mean of $|s_i|$ over the two
+polarizations ($\ehat=\uvec{x}$ and $\ehat=\uvec{y}$, solved separately), averaged over the thrusters
+of each column $x=\mathrm{const}$ of the sail, in percent per nanometer of $d$.
+
+\paragraph{Why the set of thrusters is held fixed.}
+The sails of different lattice constant in the maps of Fig.~4a--c each contain all lattice sites inside
+the radius $R$, so their numbers of thrusters differ. A finite difference between two such sails does
+not converge to a derivative: when a thruster enters or leaves the rim, the solution changes by a
+finite amount that does not vanish with the step $h$, and the difference quotient grows as $1/h$. On
+the test sail described below, central differences between re-drawn sails deviate from the exact
+derivative by 2.2, 4.5 and 9.1 times its largest value for $h=5$, 2.5 and $1.25\nm$ ($\ehat=\uvec{x}$;
+3.4, 7.0 and 14.1 for $\ehat=\uvec{y}$), doubling at every halving of the step; there the sail holds 48
+thrusters at $d-h$ and 44 at $d+h$, and the 44 common ones are compared. Holding the set fixed
+removes this term and makes the derivative well defined: it is the response of a given sail to a
+uniform strain. Under the dilation the rim moves with the lattice, by $R/d$ times the change of $d$.
+
+\paragraph{Verification on a small sail.}
+The implementation was checked on a sail of radius $8\um$ with $d=2\um$, $\beta=3.65^\circ$ and
+thrusters tilted by $\theta=30^\circ$ ($N=48$), for both polarizations
+(Supplementary Table~\ref{tab:note4:small}). The analytic expressions (\ref{eq:note4:dGE}) and
+(\ref{eq:note4:dGx}) agree with a numerical dilation of the Green's tensors of the simulation to
+$1.6\times10^{-9}$, and the dipoles and rescattered fields agree with those of the simulation's own
+solver to $1.1\times10^{-8}$ or better. Central differences of two complete solutions at $d\mp h$ with the same
+thrusters converge onto the exact derivative at second order: the largest deviation, relative to the
+largest value of the derivative, is $3.1\times10^{-3}$, $7.8\times10^{-4}$ and $1.9\times10^{-4}$ for
+$h=5$, 2.5 and $1.25\nm$ ($\ehat=\uvec{x}$), a factor of 4.0 per halving.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Checks of the exact derivative on a small sail} ($R=8\um$, $d=2\um$,
+$\beta=3.65^\circ$, $\theta=30^\circ$, $N=48$). Each entry is the largest absolute difference over the
+thrusters (and tensor or vector components) divided by the largest absolute value of the reference.}
+\label{tab:note4:small}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Check & $\ehat=\uvec{x}$ & $\ehat=\uvec{y}$\\
+\midrule
+Eqs.~(\ref{eq:note4:dGE}), (\ref{eq:note4:dGx}) vs.\ numerical dilation of $\vect{G}_E$, $\vect{G}_\times$ & $1.6\times10^{-9}$ & $1.6\times10^{-9}$\\
+Dipoles $\vect{p}_i$ vs.\ the solver of the simulation & $1.6\times10^{-9}$ & $1.9\times10^{-9}$\\
+$\vect{E}_{\mathrm{sca},i}$ from Eq.~(\ref{eq:note4:Esca}) vs.\ the sum over the Green's tensors & $2.5\times10^{-9}$ & $1.1\times10^{-8}$\\
+\midrule
+Fixed set, central difference, $h=5\nm$ & $3.1\times10^{-3}$ & $3.6\times10^{-3}$\\
+Fixed set, central difference, $h=2.5\nm$ & $7.8\times10^{-4}$ & $9.1\times10^{-4}$\\
+Fixed set, central difference, $h=1.25\nm$ & $1.9\times10^{-4}$ & $2.3\times10^{-4}$\\
+\midrule
+Re-drawn set, central difference, $h=5\nm$ & 2.2 & 3.4\\
+Re-drawn set, central difference, $h=2.5\nm$ & 4.5 & 7.0\\
+Re-drawn set, central difference, $h=1.25\nm$ & 9.1 & 14.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification on the full sail.}
+For the six cases of Fig.~4d ($R=50\um$, $N=1368$ to 1952) the derivative was also computed by
+fixed-set central differences with $h=5$ and $2.5\nm$ (Supplementary
+Fig.~\ref{fig:note4:fullsail}, Supplementary Table~\ref{tab:note4:full}). The finite-difference curves
+approach the exact one as the step is halved. Their deviation, 9--13\% of the peak for
+$h=5\nm$ and 2.2--3.6\% for $h=2.5\nm$ in the on-anomaly cases, is larger than on the small sail and
+falls by a factor of 3.8--3.9 per halving rather than 4, because a step of the lattice constant changes
+the phase between two thrusters a sail diameter apart by $2kRh/d$, which is $1.5$~rad for $h=5\nm$ at
+$d=2\um$ (0.24~rad on the small sail): the step is not small on the scale on which the solution of the
+large sail varies. Richardson extrapolation of the two steps, $(4\,\mathrm{FD}_{2.5}-\mathrm{FD}_{5})/3$,
+which removes the second-order error, agrees with the exact derivative to within 0.24\% of the peak of
+each curve, and to within 0.37\% of the largest value for every single thruster and polarization. The
+dipoles re-solved in double precision for these cases differ from those stored by the scan in single
+precision by $0.9$--$4.6\times10^{-5}$ in relative norm.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../SupplementaryNote4/Results/dsens_full_sail_comparison.pdf}
+\caption{\textbf{Exact derivative against finite differences on the full sail.} \textbf{a} The curves
+of Fig.~4d for the four on-anomaly cases (solid: exact derivative, Eq.~(\ref{eq:note4:derivative})),
+with the same quantity from central differences of two complete solutions at $d\mp h$ with the same
+thrusters (dashed: $h=5\nm$; dotted: $h=2.5\nm$). \textbf{b} Deviation from the exact derivative,
+$|s_i^{\mathrm{FD}}-s_i|$ averaged over the two polarizations and over each column, for the two steps
+and for their Richardson extrapolation (dash-dotted). Colors as in Fig.~4d.}
+\label{fig:note4:fullsail}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Deviation of the fixed-set central differences from the exact derivative on the full
+sail.} Largest deviation of the curve of Fig.~4d along the diameter, as a fraction of the peak of the
+exact curve, for the steps $h=5$ and $2.5\nm$ and for their Richardson extrapolation (R.E.); last
+column (R.E., thr.): largest deviation of the extrapolation for a single thruster and polarization, as a fraction of
+the largest $|s_i|$.}
+\label{tab:note4:full}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$\beta$ (deg) & $d$ ($\mu$m) & Anomaly & $N$ & Peak (\%/nm) & $h=5\nm$ & $h=2.5\nm$ & R.E. & R.E., thr.\\
+\midrule
+$+6.15$ & 2.3825 & \order{-2}{0} & 1368 & 1.97 & 0.087 & 0.022 & $7.8\times10^{-4}$ & $3.2\times10^{-3}$\\
+$-3.65$ & 2.0000 & \order{-2}{0} & 1952 & 3.27 & 0.134 & 0.036 & $2.3\times10^{-3}$ & $3.7\times10^{-3}$\\
+$+3.65$ & 2.0000 & \order{2}{0} & 1952 & 3.27 & 0.134 & 0.036 & $2.4\times10^{-3}$ & $3.3\times10^{-3}$\\
+$-6.15$ & 2.3825 & \order{2}{0} & 1368 & 1.97 & 0.087 & 0.022 & $7.6\times10^{-4}$ & $2.5\times10^{-3}$\\
+$+11.55$ & 2.2875 & none & 1488 & 0.62 & 0.045 & 0.012 & $5.3\times10^{-4}$ & $2.9\times10^{-3}$\\
+$0.00$ & 2.2500 & none & 1564 & 0.62 & 0.050 & 0.013 & $9.2\times10^{-4}$ & $2.7\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Values in Fig.~4d.}
+On the anomalies the curves rise along the direction of travel of the grazing order and peak at the far
+rim: at $d=2.0000\um$ the peak is 3.27\% per nm at $x=-50\um$ for \order{-2}{0} ($\beta=-3.65^\circ$)
+and at $x=+50\um$ for \order{2}{0} ($\beta=+3.65^\circ$); at $d=2.3825\um$ it is 1.97\% per nm at
+$x=\mp47.6\um$. Away from the anomalies the curves peak at 0.62\% per nm. Averaged over the columns
+that cross the patch ($|x+R/2|\le10\um$), the measure is 2.28\% per nm for \order{-2}{0} and 0.64\% per
+nm for \order{2}{0} at $d=2.0000\um$, a ratio of 3.6, and 1.22 against 0.29\% per nm at
+$d=2.3825\um$, a ratio of 4.2; the off-anomaly curves give 0.43\% per nm there. Averaged over the
+thrusters of the patch itself instead of over whole columns, the ratios are 3.0 and 3.9. This is the
+statement of the main text that the measure on the patch is several times larger for \order{-2}{0} than
+for \order{2}{0}.

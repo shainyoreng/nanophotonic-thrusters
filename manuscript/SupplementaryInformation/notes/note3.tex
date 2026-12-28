@@ -1,0 +1,158 @@
+\suppnote{Strength of mirror-image Rayleigh anomalies on the patch}\label{note:3}
+
+This Note supports the statement of the main text that, on a patch in the left half of the sail, the
+field changes about ten times more across the \order{-2}{0} anomaly than across \order{2}{0} (Fig.~4c of
+the main text), and the paragraph ``Mirror-image anomalies'' of the Methods. It gives the symmetry
+argument behind the comparison, the exact definition of the strength $S$ of an anomaly line, the
+distribution of the ratio over the sail tilts, and the dependence of the result on the choices made in
+the analysis. All numbers are produced by \texttt{SupplementaryNote3/mirror\_anomaly\_strength.py} from
+the data of Fig.~4.
+
+\paragraph{Mirror-image lines.}
+In the frame of the sail, tilted by $\beta$ about the $y$ axis, the incident light has the in-plane
+wavevector $-k\sin\beta\,\uvec{x}$ ($k=2\pi/\lambda_0$), and the diffraction order \order{m}{n} of
+the square lattice of lattice constant $d$ has the in-plane wavevector
+\begin{equation}
+\frac{\vect{k}_{\parallel}^{(m,n)}}{k}=\left(\frac{m\lambda_0}{d}-\sin\beta,\;\frac{n\lambda_0}{d}\right).
+\label{eq:note3:kpar}
+\end{equation}
+The order grazes the sail when this vector has unit length, which is the Rayleigh condition of the
+Methods~\cite{GarciadeAbajo2007}. For the orders \order{\mp2}{0} it reads
+\begin{equation}
+d_{(\mp2,0)}(\beta)=\frac{2\lambda_0}{1\mp\sin\beta},
+\label{eq:note3:dra}
+\end{equation}
+and the grazing order travels along $\mp\uvec{x}$. The \order{-2}{0} line at tilt $+\beta$ and the
+\order{2}{0} line at tilt $-\beta$ therefore lie at the same lattice constant.
+
+They are also mirror images of each other. The sail (lattice, circular rim, thruster axes tilted
+toward the center) and the centered beam are unchanged by the reflection $x\to-x$. The reflection maps
+a tilt $\beta$ onto $-\beta$, the order \order{m}{n} onto \order{-m}{n}, and the patch centered at
+$(-R/2,0)$ onto the patch centered at $(+R/2,0)$. Each of the two incident polarizations is mapped onto
+itself, up to an overall sign for $\ehat=\uvec{x}$. Hence, for each polarization and for their average,
+the field on the left patch at $(d,-\beta)$ equals the field on the right patch at $(d,+\beta)$. The
+\order{2}{0} line at $-\beta$ seen from the left patch is therefore the \order{-2}{0} line at $+\beta$
+seen from the right patch: the same anomaly of the same sail at the same tilt, observed at two places
+that differ only in where they stand along the direction of travel of the grazing order. Along the
+diameter, the \order{-2}{0} order, which travels toward $-x$, has crossed $3R/2$ of the sail when it
+reaches the center of the left patch and $R/2$ when it reaches the center of the right patch. Comparing
+the two lines on one patch thus isolates the effect of the distance traveled by the grazing order.
+
+\paragraph{Definition of the strength.}
+The map analyzed is that of Fig.~4c: the patch field
+$f(d,\beta)=\langle|\vect{E}\cdot\ehat|/|\vect{E}_{\mathrm{inc}}\cdot\ehat|\rangle$, averaged over the
+thrusters within $10\um$ of $(x,y)=(-R/2,0)$ (41 to 97 thrusters, depending on $d$) and over the two
+polarizations, on the grid of 361 lattice constants ($d=1.80$--$2.70\um$, $2.5\nm$ apart) and 601 tilts
+($|\beta|\le15^\circ$, $0.05^\circ$ apart). For an order \order{m}{n} and a grid tilt $\beta$, let
+$d_{\mathrm{RA}}$ be the lattice constant of its line, from the Rayleigh condition. The window consists
+of the grid values of $d$ with $|d-d_{\mathrm{RA}}|\le w$, with $w=10\nm$; it holds 8 values at every
+tilt used. A straight line in $d$ is fitted to $f$ over the window by least squares and subtracted, and
+the strength is the peak-to-peak range of the remainder,
+\begin{equation}
+S_{(m,n)}(\beta)=\max_{|d-d_{\mathrm{RA}}|\le w}\,\delta f-\min_{|d-d_{\mathrm{RA}}|\le w}\,\delta f,
+\qquad \delta f=f-(a+b\,d).
+\label{eq:note3:S}
+\end{equation}
+Supplementary Fig.~\ref{fig:note3:strength}a shows the construction at one tilt. A tilt was not used
+(i) where the window does not fit inside the computed range, $d_{\mathrm{RA}}<1.81\um$ or
+$d_{\mathrm{RA}}>2.69\um$, or (ii) where the line of any other order with $|m|\le6$, $0\le n\le6$ lies
+within $2w=20\nm$ of $d_{\mathrm{RA}}$, since two anomalies then share the window. For the
+\order{-2}{0} line, criterion (i) removes 157 of the 601 tilts ($\beta\le-10.15^\circ$ and
+$\beta\ge12.10^\circ$) and criterion (ii) removes 71: $|\beta|\le0.50^\circ$, where the lines
+\order{\pm2}{0} and \order{0}{\pm2} cross; $3.15^\circ$--$3.60^\circ$, the crossing with \order{2}{\pm1};
+$4.10^\circ$--$4.75^\circ$, the crossing with \order{1}{\pm2}; and $10.80^\circ$--$12.05^\circ$, the
+crossings with \order{-1}{\pm2}, \order{2}{\pm2} and \order{3}{0}. The \order{2}{0} line is treated in
+the same way, and its excluded tilts are the mirror images of these. The ratio
+\begin{equation}
+\rho(\beta)=\frac{S_{(-2,0)}(+\beta)}{S_{(2,0)}(-\beta)}
+\label{eq:note3:ratio}
+\end{equation}
+was evaluated at the remaining 373 tilts, $-10.10^\circ\le\beta\le10.75^\circ$, for which the lines lie
+between $d=1.81$ and $2.62\um$.
+
+\paragraph{Result.}
+Over the 373 tilts, $\rho$ has a median of 9.5 and an interquartile range of 4.8--13.7
+(Supplementary Fig.~\ref{fig:note3:strength}b,c). The median strengths are $0.047$ for \order{-2}{0} and
+$0.0053$ for \order{2}{0}, in units of the incident field; their ratio is 8.8. The ratio is a
+distribution over tilts, not a constant: its 10th and 90th percentiles are 2.0 and 19.3, it ranges from
+0.14 to 70, and it exceeds 1 at 95.4\% of the tilts. The 17 tilts with $\rho<1$ lie next to
+excluded crossings: between $-1.40^\circ$ and $-0.55^\circ$, at $4.05^\circ$, and between $10.25^\circ$
+and $10.75^\circ$, which are also the largest tilts used (Supplementary Fig.~\ref{fig:note3:strength}c).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../SupplementaryNote3/Results/mirror_anomaly_strength.pdf}
+\caption{\textbf{Strength of the \order{-2}{0} and \order{2}{0} anomalies on the patch of Fig.~4c.}
+\textbf{a} Definition, at $|\beta|=6.15^\circ$. Top: patch field against the lattice constant measured
+from the anomaly, $d-d_{\mathrm{RA}}$, across the \order{-2}{0} line at $+\beta$ (green) and the
+\order{2}{0} line at $-\beta$ (purple); shading marks the window of $\pm10\nm$. Bottom: the same inside
+the window after subtraction of a straight-line fit; the strength $S$ is the peak-to-peak range of this
+remainder. \textbf{b} Strengths of the two lines at the 373 tilts used. \textbf{c} Their ratio,
+Eq.~(\ref{eq:note3:ratio}); solid line: median; shading: interquartile range; dashed line: equal
+strengths. Gaps are the excluded tilts, where another anomaly lies within $20\nm$.}
+\label{fig:note3:strength}
+\end{figure}
+
+\paragraph{Dependence on the analysis choices.}
+Supplementary Table~\ref{tab:note3:robust} repeats the analysis with one choice changed at a time. The
+\order{-2}{0} line is the stronger one in every variant (medians between 2.6 and 12.7), but the size of
+the ratio depends on the definition:
+\begin{itemize}
+\item \emph{Window.} The median is 9.3 for $w=7.5\nm$ and 8.3 for $w=15\nm$, and falls to 6.3 and 3.3
+for $w=20$ and $30\nm$. Wider windows take in more of the broad variation of the field, which is common
+to both lines, and fewer tilts qualify.
+\item \emph{Detrending.} Without the straight-line fit the median is 2.6. The plain range over the
+window includes the smooth slope of the patch field, which is unrelated to the anomaly and of similar
+size for both lines (Supplementary Fig.~\ref{fig:note3:strength}a, top); because the \order{2}{0}
+feature is weak, its plain range is dominated by that slope. The value of about ten therefore refers to
+the part of the variation that is confined to the window, not to the total change of the field across
+it.
+\item \emph{Field measure.} The patch average of the magnetic field,
+$|\vect{B}\cdot\uvec{b}|/|\vect{B}_{\mathrm{inc}}\cdot\uvec{b}|$ with $\uvec{b}=\uvec{z}\times\ehat$,
+gives 4.8, and that of the full field amplitude,
+$[(|\vect{E}|^2+c^2|\vect{B}|^2)/(|\vect{E}_{\mathrm{inc}}|^2+c^2|\vect{B}_{\mathrm{inc}}|^2)]^{1/2}$,
+gives 3.8.
+\item \emph{Polarization.} The two incident polarizations taken separately give 4.2
+($\ehat=\uvec{x}$) and 12.7 ($\ehat=\uvec{y}$); the quoted value is for their average, as for the
+unpolarized beam.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Ratio of the strengths of the mirror-image anomalies under changes of the analysis.}
+Median and interquartile range (IQR) of $\rho$, Eq.~(\ref{eq:note3:ratio}), over the tilts that
+qualify. The first row is the analysis of the Methods; every other row changes one choice.}
+\label{tab:note3:robust}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Analysis & Tilts & Median & IQR\\
+\midrule
+Methods: $w=10\nm$, straight-line fit subtracted, $|\vect{E}\cdot\ehat|$, unpolarized & 373 & 9.5 & 4.8--13.7\\
+\midrule
+Window $w=7.5\nm$ & 389 & 9.3 & 4.0--14.6\\
+Window $w=15\nm$ & 336 & 8.3 & 5.8--10.9\\
+Window $w=20\nm$ & 305 & 6.3 & 4.7--8.3\\
+Window $w=30\nm$ & 249 & 3.3 & 2.5--4.3\\
+No straight-line fit (plain peak-to-peak range) & 373 & 2.6 & 1.9--4.1\\
+Magnetic field, $|\vect{B}\cdot\uvec{b}|/|\vect{B}_{\mathrm{inc}}\cdot\uvec{b}|$ & 373 & 4.8 & 3.9--7.7\\
+Full field amplitude (all components of $\vect{E}$ and $\vect{B}$) & 373 & 3.8 & 2.4--6.4\\
+Polarization $\ehat=\uvec{x}$ only & 373 & 4.2 & 1.3--12.2\\
+Polarization $\ehat=\uvec{y}$ only & 373 & 12.7 & 8.5--18.4\\
+\midrule
+Mirrored patch at $(+R/2,0)$: $S_{(2,0)}(+\beta)/S_{(-2,0)}(-\beta)$ & 373 & 9.5 & 4.8--13.7\\
+Whole-sail torque $\tau_y$ in place of the patch field & 373 & 1.00 & 1.00--1.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Symmetry checks.}
+Two checks confirm that the ratio measures the position of the patch and not an asymmetry of the
+computation or of the statistic. First, the same analysis applied to the patch centered at
+$(+R/2,0)$, with the roles of the two orders exchanged, returns the same distribution (median 9.5,
+interquartile range 4.8--13.7). Element by element, the field on the left patch at $+\beta$ and on the
+right patch at $-\beta$ agree to a relative difference of at most $1.2\times10^{-5}$ over the whole map,
+which is comparable to the precision of the dipoles stored by the scan (single precision;
+Supplementary Note~\ref{note:4}). Second, the same measure applied to the torque on the whole sail, which is
+antisymmetric in $\beta$ and so has no preferred side, gives a ratio of 1.00 at every tilt (between
+0.99992 and 1.00004).

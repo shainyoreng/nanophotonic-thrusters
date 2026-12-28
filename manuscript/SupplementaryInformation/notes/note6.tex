@@ -1,0 +1,359 @@
+\suppnote{Recoil directionality of the thruster and of the reference structures}\label{note:6}
+% All numbers below are macros written by SupplementaryNote6/recoil_directionality.py.
+\input{../SupplementaryNote6/Results/recoil_directionality_macros}
+
+This Note documents the comparison of Fig.~1c of the main text. It states the definition of the
+directionality $P$ exactly as it was evaluated, derives the two analytic limits, describes how the
+recoil force of each structure was computed, and lists, structure by structure, the model
+parameters, the numerical checks and every point in which a model departs from the structure of its
+source paper (Supplementary Tables~\ref{tab:note6:models} and~\ref{tab:note6:results}). All values
+are produced by \texttt{SupplementaryNote6/recoil\_directionality.py}, which calls the code that
+draws Fig.~1c (\texttt{Fig1/data\_generation}) on the solver results stored in \texttt{Fig1/Data}.
+
+\paragraph{Definition.}
+A structure is illuminated by a plane wave of intensity $I$ that propagates along the unit vector
+\begin{equation}
+\uvec{k}=(\sin\vartheta\cos\varphi,\ \sin\vartheta\sin\varphi,\ \cos\vartheta)
+\label{eq:note6:k}
+\end{equation}
+in the frame of the structure. The time-averaged optical force is $\vect{F}=\Fext+\Frec$, where
+$\Fext=(n_{\mathrm h}/c)(P_{\mathrm{sca}}+P_{\mathrm{abs}})\,\uvec{k}$ is the momentum that
+extinction removes from the beam ($n_{\mathrm h}$ is the refractive index of the lossless
+surrounding medium) and
+\begin{equation}
+\Frec(\uvec{k})=-\frac{n_{\mathrm h}}{c}\oint \frac{\dd P_{\mathrm{sca}}}{\dd\Omega}\,\uvec{r}\,\dd\Omega
+\label{eq:note6:frec}
+\end{equation}
+is the recoil of the scattered light. Only $\Frec$ can point away from the beam axis, and
+$\Frec(\uvec{k})$ is the function from which the directionality is built:
+\begin{equation}
+P=\max_{\nhat}\ \frac{\langle\Frec\cdot\nhat\rangle_{H(\nhat)}}{\langle|\Frec|\rangle_{H(\nhat)}},
+\qquad
+\langle g\rangle_{H(\nhat)}=\frac{1}{2\pi}\int_{H(\nhat)} g(\uvec{k})\,\dd\Omega_{\uvec{k}},
+\qquad
+H(\nhat)=\{\uvec{k}:\ \uvec{k}\cdot\nhat<0\}.
+\label{eq:note6:P}
+\end{equation}
+$H(\nhat)$ is the hemisphere of propagation directions of light that arrives from the $+\nhat$
+side; this is the meaning of ``incidence directions on the $+\nhat$ side'' in Methods. The averages
+are uniform in solid angle, and $P$ is a ratio of averages, so that directions in which the recoil
+is weak carry little weight. Since $|\Frec\cdot\nhat|\le|\Frec|$, $P\le1$, with equality only if
+the recoil points along $+\nhat$ for every direction of $H(\nhat)$. The maximizer $\nhat^{*}$ is the
+thrust axis of the structure, and Fig.~1c shows $2P-1$.
+
+The polarization enters through $\Frec(\uvec{k})$ and follows the source paper of each structure.
+For unpolarized light $\Frec$ is the mean of the recoil for the two circular polarizations. For
+circularly polarized light one helicity, defined with respect to $\uvec{k}$, is kept for all
+directions. For linear polarization the source paper fixes a field direction $\ehat_0$ in the
+frame of the structure; at oblique incidence the field is taken along the projection of $\ehat_0$
+on the plane normal to $\uvec{k}$,
+$\ehat=[\ehat_0-(\ehat_0\cdot\uvec{k})\uvec{k}]/|\ehat_0-(\ehat_0\cdot\uvec{k})\uvec{k}|$, and for
+the two directions $\uvec{k}=\pm\ehat_0$, where the projection vanishes, the mean over two
+orthogonal polarizations is used.
+
+\paragraph{Numerical evaluation.}
+The solvers were run for directions on the grid $\vartheta=0^\circ,5^\circ,\dots,180^\circ$,
+$\varphi=0^\circ,45^\circ,\dots,315^\circ$ (282 directions). Only directions that are not related by
+a symmetry of the structure were solved; the others follow from
+$\Frec(g\uvec{k})=g\,\Frec(\uvec{k})$ for every symmetry operation $g$ of the structure and of its
+illumination. For unpolarized light these are the mirror planes of the structure. For linear
+polarization only the mirrors with $g\ehat_0=\pm\ehat_0$ are symmetries. A mirror reverses the
+helicity of circularly polarized light, $\vect{F}^{(\sigma)}_{\mathrm{rec}}(g\uvec{k})=
+g\,\vect{F}^{(-\sigma)}_{\mathrm{rec}}(\uvec{k})$, so for the structure driven by circular
+polarization both helicities were solved. The Cartesian components of $\Frec$ were then interpolated
+onto $360\times180$ directions ($\vartheta=0.25^\circ,0.75^\circ,\dots$;
+$\varphi=1^\circ,3^\circ,\dots$) by periodic cubic splines in $\varphi$ followed by cubic splines
+in $\vartheta$. The averages of Eq.~(\ref{eq:note6:P}) are sums over this grid with weights
+$\sin\vartheta$; the indicator of the hemisphere is the ramp
+$\min\{1,\max[0,\tfrac12-\uvec{k}\cdot\nhat/\epsilon]\}$ with $\epsilon=\sin2^\circ$, which counts
+the grid cells cut by the edge of the hemisphere fractionally. The maximum was searched over all
+$\nhat$ on a $2^\circ$ grid of the sphere (16,380 directions) and refined in steps of $0.1^\circ$
+within $\pm2.5^\circ$ of the best one. For the dipole models $\Frec$ was evaluated directly on the
+fine grid.
+
+\paragraph{The two limits.}
+For a particle described by an electric and a magnetic dipole moment $\vect{p}$ and $\vect{m}$, the
+recoil of Eq.~(\ref{eq:note6:frec}) in vacuum is~\cite{NietoVesperinas2010,Chaumet2009}
+\begin{equation}
+\Frec=-\frac{k^{4}}{12\pi\varepsilon_0 c}\,\mathrm{Re}\,(\vect{p}\times\vect{m}^{*}),
+\label{eq:note6:dipole}
+\end{equation}
+with $k=2\pi/\lambda_0$, and for a plane wave $\vect{E}\times\vect{B}^{*}=|\vect{E}|^{2}\,\uvec{k}/c$
+for any polarization.
+
+\emph{Ideal Kerker particle.} For isotropic polarizabilities, $\vect{p}=\alpha_{ee}\vect{E}$ and
+$\vect{m}=\alpha_{mm}\vect{B}$ with $\mathrm{Re}(\alpha_{ee}\alpha_{mm}^{*})>0$ (in particular at the first
+Kerker condition~\cite{Kerker1983}, where the two dipoles radiate equally and in phase),
+Eq.~(\ref{eq:note6:dipole}) gives $\Frec=-f\,\uvec{k}$ with a constant $f>0$: the recoil always
+points back toward the source. For any $\nhat$, $\mu=-\uvec{k}\cdot\nhat$ is uniformly distributed
+on $[0,1]$ over $H(\nhat)$, so that $\langle\Frec\cdot\nhat\rangle=f\int_0^1\mu\,\dd\mu=f/2$ and
+$\langle|\Frec|\rangle=f$. Hence $P=1/2$ and $2P-1=0$ for every $\nhat$: the particle has no
+preferred axis.
+
+\emph{Ideal in-plane Kerker particle.} If the same polarizabilities act only on the field
+components normal to an axis $\uvec{z}$,
+$\vect{p}=\alpha_{ee}\vect{E}_{\perp}$ and $\vect{m}=\alpha_{mm}\vect{B}_{\perp}$, both moments
+lie in the plane normal to $\uvec{z}$ and their cross product is along the axis:
+$\mathrm{Re}(\vect{p}\times\vect{m}^{*})=\mathrm{Re}(\alpha_{ee}\alpha_{mm}^{*})\,
+\mathrm{Re}(\vect{E}\times\vect{B}^{*})_z\,\uvec{z}$. Therefore $\Frec=-f\,\hat{k}_z\,\uvec{z}$.
+For $\nhat=\uvec{z}$ every direction of $H(\uvec{z})$ has $\hat{k}_z<0$, so that
+$\Frec\cdot\uvec{z}=|\Frec|$ and $P=1$, $2P-1=1$, for any polarization; by the mirror symmetry of
+the particle the same holds for $\nhat=-\uvec{z}$.
+
+Evaluated with the grids described above, the two analytic fields gave $P=\NSixSphereP$ and
+$P=\NSixInplaneP$ (deviations of $\NSixSphereDev$ and $\NSixInplaneDev$ from the exact values).
+This is the error of the quadrature and of the search for $\nhat^{*}$.
+
+\paragraph{How the recoil was computed.}
+Every structure was modeled as a single, isolated unit cell or particle in a homogeneous lossless
+medium. For the structures that their source papers use as periodic arrays or gratings, $P$
+therefore characterizes the building block and not the array.
+
+Outside the structure the scattered field is an outgoing solution of the source-free Maxwell
+equations, so its momentum flux through any closed surface $S$ that encloses the structure equals
+the far-field expression of Eq.~(\ref{eq:note6:frec}):
+\begin{equation}
+\Frec=\oint_S \overline{\vect{T}}(\vect{E}_{\mathrm s},\vect{B}_{\mathrm s})\cdot\dd\vect{S},
+\qquad
+\overline{T}_{ij}=\tfrac12\mathrm{Re}\!\left[\varepsilon E_iE_j^{*}+\mu_0^{-1}B_iB_j^{*}
+-\tfrac12\delta_{ij}\big(\varepsilon|\vect{E}|^{2}+\mu_0^{-1}|\vect{B}|^{2}\big)\right],
+\label{eq:note6:stress}
+\end{equation}
+with $\varepsilon=\varepsilon_0n_{\mathrm h}^{2}$~\cite{Jackson1998}. Three methods were used.
+
+\emph{Finite elements} (Wu, Paniagua-Dom\'inguez, Andr\'en, Gao and Srivastava). The models were
+solved in the frequency domain with COMSOL Multiphysics (Wave Optics module) in the scattered-field
+formulation, with the plane wave as background field. The structure sits at the center of a sphere
+of the surrounding medium of radius $R_{\mathrm{phys}}$, closed by a spherical perfectly matched
+layer of thickness $t_{\mathrm{PML}}$, and $\Frec$ is the integral of
+Eq.~(\ref{eq:note6:stress}), with the scattered fields, over a concentric sphere of radius
+$R_{\mathrm{int}}<R_{\mathrm{phys}}$. For the four dielectric cells
+$R_{\mathrm{int}}=r_{\max}+0.12\lambda_{\mathrm h}$,
+$R_{\mathrm{phys}}=R_{\mathrm{int}}+0.15\lambda_{\mathrm h}$ and
+$t_{\mathrm{PML}}=0.5\lambda_{\mathrm h}$, where $r_{\max}$ is the half-diagonal of the bounding
+box of the cell and $\lambda_{\mathrm h}=\lambda_0/n_{\mathrm h}$; the tetrahedral mesh has at
+least $x_{\mathrm s}$ elements per local wavelength in the solid and $x_{\mathrm h}$ in the
+surrounding medium (Supplementary Table~\ref{tab:note6:results}). For the gold motor
+$R_{\mathrm{int}}=330\nm$, $R_{\mathrm{phys}}=420\nm$ and $t_{\mathrm{PML}}=300\nm$, with elements
+no larger than $\NSixWuFine\nm$ ($\NSixWuCoarse\nm$ in the second mesh) in the gold and $88\nm$ in
+the surrounding medium. The same sphere gives the scattered power (flux of the scattered field)
+and the absorbed power (inward flux of the total field). For the lossless cells the absorbed power
+must vanish, and $|P_{\mathrm{abs}}|/P_{\mathrm{sca}}$ is reported as the power-balance error. For
+the gold motor the total force was computed as well, from the stress tensor of the total field, and
+the check is the momentum balance
+$\vect{F}-\Frec=(n_{\mathrm h}/c)(P_{\mathrm{sca}}+P_{\mathrm{abs}})\uvec{k}$.
+
+\emph{Discrete-dipole approximation} (Decker and Norder). The structure was discretized on a cubic
+lattice of spacing $s$ of point dipoles with the lattice-dispersion-relation
+polarizability~\cite{Draine1993,Draine1994}; the interaction was applied by fast Fourier transforms
+and the system solved iteratively to a relative residual of $10^{-5}$. The recoil was obtained
+from the far-field amplitude by the quadrature of Eq.~(\ref{eq:note6:frec}) (Gauss--Legendre in
+the polar angle and uniform in azimuth, $32\times64$ nodes for Decker and $40\times80$ for Norder).
+The check is the relative difference between the extinction (optical theorem) and the scattered
+power, which must vanish for these lossless structures.
+
+\emph{Dipole models} (thruster and the two ideal particles). $\Frec$ follows from
+Eq.~(\ref{eq:note6:dipole}) with $\vect{p}=\bm{\alpha}_{ee}\vect{E}$ and
+$\vect{m}=\bm{\alpha}_{mm}\vect{B}$. For the thruster the uniaxial polarizabilities are those of
+Table~1 of the main text, in the three-digit form used in the sail simulations
+(Supplementary Note~\ref{note:1}).
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Structures of Fig.~1c as modeled.} Each structure is a single isolated cell or
+particle in a homogeneous medium of index $n_{\mathrm h}$; $\lambda_0$ is the vacuum wavelength.
+The frame is that of Eq.~(\ref{eq:note6:k}): $z$ is the optical axis of the source paper (normal of
+the layer, axis of the disks).}
+\label{tab:note6:models}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.0cm}cc>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Structure & Geometry & Refractive index & $\lambda_0$ (nm) & $n_{\mathrm h}$ & Polarization\\
+\midrule
+Ideal in-plane Kerker particle & point dipoles, $\at_{e\perp}=\at_{m\perp}$, no response along $z$ & -- & any & 1 & any\\
+\addlinespace
+Nanophotonic thruster & Si cylinder, diameter $331\nm$, height $205\nm$, axis $z$; dipole model & polarizabilities of Table~1 & 1064 & 1 & unpolarized\\
+\addlinespace
+Wu et al.~\cite{Wu2022}, type~I motor & three Au rods, $60\nm$ wide, $50\nm$ thick ($z$): one $155\nm$ long along $x$; two $135\nm$ long along $y$, centered under its two ends across a $30\nm$ gap & Au, tabulated~\cite{Johnson1972} & \NSixWuLambda & 1.4 & circular\\
+\addlinespace
+Paniagua-Dom\'inguez et al.~\cite{PaniaguaDominguez2018} & two Si cylinders, diameters 150 and $190\nm$, height $250\nm$, axes $z$, centers $220\nm$ apart on $x$ ($50\nm$ gap) & 3.77 & \NSixPaniaguaLambda & 1 & unpolarized\\
+\addlinespace
+Norder et al.~\cite{Norder2025} & SiN cell $3\um\times3\um\times200\nm$ with the hole pattern of the source ($100\times100$ pixels of $30\nm$) & 2.0 & \NSixNorderLambda & 1 & unpolarized\\
+\addlinespace
+Andr\'en et al.~\cite{Andren2021} & two Si blocks, 400 and $270\nm$ long ($x$), $200\nm$ wide ($y$), $460\nm$ tall ($z$), $50\nm$ gap along $x$ & 3.45 & \NSixAndrenLambda & 1.45 & linear, $\ehat_0=\uvec{x}$\\
+\addlinespace
+Gao et al.~\cite{Gao2024}, TE cell & SiN slab $1.6\um\times1.6\um\times200\nm$ carrying on its $+z$ face two ridges along $y$, 600 and $200\nm$ wide, $400\nm$ tall, $190\nm$ apart & 2.0 & \NSixGaoLambda & 1 & linear, $\ehat_0=\uvec{y}$\\
+\addlinespace
+Srivastava et al.~\cite{Srivastava2024}, unit cell~II & SiO$_2$ layer $2.24\um\times2.24\um\times0.50\um$ carrying on its $-z$ face two Si ridges along $y$, 0.76 and $0.54\um$ wide, centered at $x=-0.52$ and $+0.46\um$, $0.80\um$ tall & Si 3.5220, SiO$_2$ 1.4582 & \NSixSrivastavaLambda & 1 & linear, $\ehat_0=\uvec{x}$\\
+\addlinespace
+Decker et al.~\cite{Decker2015} & Si disk, radius $242\nm$, height $220\nm$, axis $z$ & 3.5 & \NSixDeckerLambda & 1.66 & linear, $\ehat_0=\uvec{x}$\\
+\addlinespace
+Ideal Kerker particle & point dipoles, isotropic $\at_e=\at_m$ & -- & any & 1 & any\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Directionality and numerical checks.} Solves: number of solver runs (number of
+distinct incidence directions in parentheses). $\Delta_{\mathrm{disc}}$: difference of $P$ between
+the two finest discretizations. $\nhat^{*}$: polar angle from $+z$ and azimuth from $+x$ in the
+frame of Supplementary Table~\ref{tab:note6:models}; symmetry-equivalent directions are listed in
+the text. Balance: largest power-balance error over all solves (momentum balance for Wu).
+$\Delta_{\vartheta}$, $\Delta_{\varphi}$: change of $P$ when only every second polar angle
+($10^\circ$ steps) or every second azimuth ($90^\circ$ steps) of the incidence grid is used. FEM:
+finite elements, with $(x_{\mathrm s},x_{\mathrm h})$ elements per wavelength in the solid and in
+the surrounding medium; DDA: discrete-dipole approximation, with lattice spacing $s$.}
+\label{tab:note6:results}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}Xcccccccc@{}}
+\toprule
+Structure & Solver and discretization & Solves & $P$ & $\Delta_{\mathrm{disc}}$ & $2P-1$ & $\nhat^{*}$ $(\vartheta_n,\varphi_n)$ & Balance & $\Delta_{\vartheta}$ & $\Delta_{\varphi}$\\
+\midrule
+Ideal in-plane Kerker & analytic dipoles & -- & \NSixInplaneP & -- & \NSixInplaneD & $\pm\uvec{z}$ & -- & -- & --\\
+Thruster & dipole model & -- & \NSixThrusterP & -- & \NSixThrusterD & $\pm\uvec{z}$ & -- & -- & --\\
+Wu & FEM; Au mesh \NSixWuFine, $\NSixWuCoarse\nm$ & \NSixWuSolves\ (\NSixWuDirections) & \NSixWuP & \NSixWuPerr & \NSixWuD & $(\NSixWuTheta^\circ,\NSixWuPhi^\circ)$ & \NSixWuBalance\% & \NSixWuPolarTen & \NSixWuAzimuthNinety\\
+Paniagua-Dom\'inguez & FEM; (14, 7), (10, 6) & \NSixPaniaguaSolves\ (\NSixPaniaguaDirections) & \NSixPaniaguaP & \NSixPaniaguaPerr & \NSixPaniaguaD & $(\NSixPaniaguaTheta^\circ,\NSixPaniaguaPhi^\circ)$ & \NSixPaniaguaBalance\% & \NSixPaniaguaPolarTen & \NSixPaniaguaAzimuthNinety\\
+Norder & DDA; $s=20$, $25\nm$ & \NSixNorderSolves\ (\NSixNorderDirections) & \NSixNorderP & \NSixNorderPerr & \NSixNorderD & $(\NSixNorderTheta^\circ,\NSixNorderPhi^\circ)$ & $\NSixNorderBalance$ & \NSixNorderPolarTen & \NSixNorderAzimuthNinety\\
+Andr\'en & FEM; (10, 6) & \NSixAndrenSolves\ (\NSixAndrenDirections) & \NSixAndrenP & -- & \NSixAndrenD & $(\NSixAndrenTheta^\circ,\NSixAndrenPhi^\circ)$ & \NSixAndrenBalance\% & \NSixAndrenPolarTen & \NSixAndrenAzimuthNinety\\
+Gao & FEM; (6, 5) & \NSixGaoSolves\ (\NSixGaoDirections) & \NSixGaoP & -- & \NSixGaoD & $(\NSixGaoTheta^\circ,\NSixGaoPhi^\circ)$ & \NSixGaoBalance\% & \NSixGaoPolarTen & \NSixGaoAzimuthNinety\\
+Srivastava & FEM; (6, 5) & \NSixSrivastavaSolves\ (\NSixSrivastavaDirections) & \NSixSrivastavaP & -- & \NSixSrivastavaD & $(\NSixSrivastavaTheta^\circ,\NSixSrivastavaPhi^\circ)$ & \NSixSrivastavaBalance\% & \NSixSrivastavaPolarTen & \NSixSrivastavaAzimuthNinety\\
+Decker & DDA; $s=7.3$, $11\nm$ & \NSixDeckerSolves\ (\NSixDeckerDirections) & \NSixDeckerP & \NSixDeckerPerr & \NSixDeckerD & $(\NSixDeckerTheta^\circ,\NSixDeckerPhi^\circ)$ & $\NSixDeckerBalance$ & \NSixDeckerPolarTen & \NSixDeckerAzimuthNinety\\
+Ideal Kerker & analytic dipoles & -- & \NSixSphereP & -- & \NSixSphereD & any & -- & -- & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Structures and deviations from the source papers.}
+The parameters of Supplementary Table~\ref{tab:note6:models} are those of the source papers except
+where stated below. One deviation is common to all: the source structures that are arrays,
+gratings or parts of a larger device were reduced to one isolated cell.
+
+\emph{Wu et al.}~\cite{Wu2022}, type~I motor. The source specifies gold with the optical constants
+of Johnson and Christy~\cite{Johnson1972} (interpolated linearly here), a surrounding medium of index
+1.4 that is infinite in its simulations, plane-wave illumination with circular polarization, forces
+from the Maxwell stress tensor, and a design wavelength of $830\nm$, at which the motor was
+evaluated here. The rod dimensions listed in Supplementary Table~\ref{tab:note6:models} are those
+of the model; the position of the two shorter rods along the longer one (centered under its ends)
+is a choice of the model. At normal incidence the model gives a lateral force of
+$\NSixWuLateral$~pN per mW$\,\mu$m$^{-2}$, of opposite sign for the two helicities, which is
+about $\NSixWuLateralRatio$ of the peak value of about 0.15 in the same units read from Fig.~2b of
+the source; the model is therefore close to, but not identical with, the published motor. The
+motor has the mirror planes $x=0$ and $z=0$, so that the directions with $\vartheta\le90^\circ$ and
+$\varphi\in\{0^\circ,45^\circ,90^\circ,270^\circ,315^\circ\}$ were solved for both helicities. The
+entry of Fig.~1c is for one helicity. The other helicity gives the same directionality
+($P=\NSixWuOtherP$) with $\nhat^{*}$ mirrored in $z$, and for a given helicity $\nhat^{*}$ and its
+image under $(x,z)\to(-x,-z)$ are equivalent. $P$ changed by \NSixWuPerr\ between the two gold
+meshes and $\nhat^{*}$ by $\NSixWuNstarShift^\circ$; the momentum balance, which closes to
+\NSixWuBalance\%, is the more realistic measure of the accuracy of this entry. For the mean of the
+two helicities, which is not the illumination of the source, $2P-1=\NSixWuUnpolD$.
+
+\emph{Paniagua-Dom\'inguez et al.}~\cite{PaniaguaDominguez2018}. The source gives the dimer of
+silicon disks (diameters 150 and $190\nm$, height $250\nm$, gap $50\nm$), the operating wavelength
+of $715\nm$ and unpolarized operation. Three deviations: the dimers of the source stand on a glass
+substrate and form an array with periods of 721 and $260\nm$, whereas the model is one dimer in
+vacuum; and the source uses measured optical constants of its amorphous silicon, which are not
+tabulated there, whereas the model uses the real index 3.77 without absorption. Mirror planes
+$y=0$ and $z=0$. $\nhat^{*}$ lies in the plane $y=0$, tilted from the axis of the disks toward the
+smaller disk; its mirror image in $z$ is equivalent.
+
+\emph{Norder et al.}~\cite{Norder2025}. The source gives the permittivity 4 of SiN, the thickness
+of $200\nm$, the period of $3.0\um$, the wavelength of $1.55\um$ and a design for two orthogonal
+polarizations. The hole pattern is represented by a $100\times100$ pixel mask of the published
+cell; it was interpolated to a $10\nm$ grid, smoothed with a Gaussian of standard deviation $16\nm$
+and sampled on the dipole lattice. The model is one cell of the photonic crystal in vacuum,
+illuminated with unpolarized light. Mirror plane $z=0$; $\nhat^{*}$ lies in the plane of the
+membrane. The two lattice spacings ($\NSixNorderDipoles$ thousand dipoles) gave $P=\NSixNorderP$
+and \NSixNorderPsecond.
+
+\emph{Andr\'en et al.}~\cite{Andren2021}. The source gives the two polycrystalline-silicon blocks
+(lengths 400 and $270\nm$, width $200\nm$, height $460\nm$, gap $50\nm$), the constant real index
+3.45, the wavelength of $1064\nm$ and light polarized along the long axis of the blocks. In the
+source the blocks form a lattice ($600\nm\times950\nm$) embedded in a micrometer-sized SiO$_2$
+particle that moves in water; the model is one pair of blocks in an unbounded medium of index 1.45,
+the value taken here for SiO$_2$. Mirror planes $y=0$ and $z=0$. $\nhat^{*}$ is within
+$\NSixAndrenTheta^\circ$ of the $z$ axis, tilted toward the shorter block; its mirror image in $z$
+is equivalent. One mesh was used.
+
+\emph{Gao et al.}~\cite{Gao2024}, TE cell. The source gives the ridge widths (600 and $200\nm$),
+their separation ($190\nm$) and height ($400\nm$), the period ($1.6\um$), the slab thickness
+($200\nm$), the index of silicon nitride ($2.0+2\times10^{-6}\,\ii$) at $1064\nm$ and the
+polarization along the ridges. Deviations: the absorption was neglected, the one-dimensional
+grating was cut to a single cell with ridges $1.6\um$ long, and the position of the ridges within
+the cell (the wider one starts $300\nm$ from the cell edge) is a choice of the model. Mirror plane
+$y=0$. $\nhat^{*}$ is within $\NSixGaoTheta^\circ$ of the normal of the slab, on the side of the
+ridges. One mesh was used.
+
+\emph{Srivastava et al.}~\cite{Srivastava2024}, unit cell~II. All dimensions and both indices are
+those of Table~1 of the source, at its wavelength of $1.2\um$, with the field in the plane normal
+to the ridges. Deviation: the one-dimensional grating was cut to a single cell with ridges
+$2.24\um$ long. Mirror plane $y=0$. $\nhat^{*}$ is within $\NSixSrivastavaFromY^\circ$ of the direction of the
+ridges; $+y$ and $-y$ are equivalent. One mesh was used.
+
+\emph{Decker et al.}~\cite{Decker2015}. The source gives the disk (radius $242\nm$, height
+$220\nm$), the index 3.5 of silicon, the embedding medium of index 1.66 and $x$-polarized
+illumination. Deviations: the source is a square array of disks (lattice constant 1.38 disk diameters) whose
+electric and magnetic resonances overlap near $1340\nm$, whereas the model is one disk at
+$1330\nm$. The lattice spacing was rescaled so that the volume of the dipoles equals that of the
+disk ($\NSixDeckerDipoles$ thousand dipoles for the two spacings). Mirror planes $x=0$, $y=0$ and
+$z=0$. $\nhat^{*}=\pm\uvec{y}$, normal to the axis of the disk and to the polarization.
+
+\paragraph{The thruster.}
+For unpolarized light the dipole model of the thruster gives $P=\NSixThrusterP$, that is
+$2P-1=\NSixThrusterD$, with $\nhat^{*}$ along the axis of the cylinder; this is the bar of
+Fig.~1c. The same evaluation with the full-wave recoil of the cylinder, obtained from its T-matrix
+with all multipoles up to order five (Supplementary Note~\ref{note:1}; scan of the angle between
+beam and axis in steps of $1^\circ$, completed by the rotational and mirror symmetries of the
+cylinder), gives $P=\NSixThrusterFWP$ and $2P-1=\NSixThrusterFWD$. The dipole model thus
+understates the directionality of the thruster by $\NSixThrusterFWDiff$ in $2P-1$. The thruster is
+the only entry of Fig.~1c obtained from a dipole model of a physical structure; all reference
+structures are full-wave results.
+
+\paragraph{Accuracy.}
+Supplementary Table~\ref{tab:note6:results} separates the sources of numerical error. (i)
+Discretization: where two meshes or lattice spacings exist, $P$ changed by at most
+\NSixPaniaguaPerr\ (Paniagua-Dom\'inguez). For the finite-element entries the power or momentum
+balance, between \NSixPaniaguaBalance\% and \NSixGaoBalance\%, is the more realistic measure, in
+particular for the three cells with a single mesh. (ii) Symmetry: incidence directions that a
+mirror maps onto themselves or onto another solved direction were solved redundantly, and their
+recoil agrees with the symmetry relation to within $\NSixWuSym$ (Wu), $\NSixPaniaguaSym$
+(Paniagua-Dom\'inguez), $\NSixAndrenSym$ (Andr\'en), $\NSixGaoSym$ (Gao) and $\NSixSrivastavaSym$
+(Srivastava) of the mean $|\Frec|$. (iii) Angular sampling: $\Delta_\vartheta$ and $\Delta_\varphi$
+give the change of $P$ when half of the polar angles or half of the azimuths are discarded before
+the interpolation. Halving the polar sampling changes $P$ by at most \NSixAndrenPolarTen. Halving
+the azimuthal sampling changes it by less than 0.01 for four structures but by
+\NSixWuAzimuthNinety\ (Wu), \NSixSrivastavaAzimuthNinety\ (Srivastava) and \NSixGaoAzimuthNinety\
+(Gao). The azimuthal step of $45^\circ$ is therefore the least converged ingredient for these three
+entries; the stored data bound its error only by these values, which correspond to up to 0.1 in
+$2P-1$. The quadrature and the search for $\nhat^{*}$ contribute $10^{-4}$.
+
+Within these uncertainties the thruster, Wu and Paniagua-Dom\'inguez are separated from one another
+and from the remaining structures. The bars of the five other reference structures (Norder to Decker) differ from one another by
+amounts comparable to their uncertainties and should be read as one group.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../SupplementaryNote6/Results/fig_recoil_maps.pdf}
+\caption{\textbf{Recoil over the sphere of incidence directions.} Component of the recoil along the
+thrust axis, $\Frec\cdot\nhat^{*}$, in units of the average $\langle|\Frec|\rangle_{H(\nhat^{*})}$,
+as a function of the propagation direction $\uvec{k}$ of the light
+(Eq.~(\ref{eq:note6:k}); the vertical axis is uniform in solid angle). The hemisphere
+$H(\nhat^{*})$ of Eq.~(\ref{eq:note6:P}) is shown in full color and its complement is faded; the
+dashed line is the edge $\uvec{k}\cdot\nhat^{*}=0$. The mean of the map over the full-color
+region is $P$. Dots mark the incidence directions that were solved; all others follow by symmetry
+and interpolation. \textbf{a} Ideal in-plane Kerker particle. \textbf{b} Thruster (dipole
+model). \textbf{c} Wu et al. \textbf{d} Paniagua-Dom\'inguez et al. \textbf{e} Norder et al.
+\textbf{f} Andr\'en et al. \textbf{g} Gao et al. \textbf{h} Srivastava et al. \textbf{i}
+Decker et al. \textbf{j} Ideal Kerker particle (with $\nhat^{*}=\uvec{z}$; any direction is
+equivalent).}
+\label{fig:note6:maps}
+\end{figure}
+
+Supplementary Fig.~\ref{fig:note6:maps} shows where the differences between the structures
+originate. For the in-plane Kerker particle and for the thruster the projection is positive over
+the whole hemisphere and vanishes only toward its edge. For the Kerker particle the recoil
+points back to the source, so its projection on $\nhat^{*}$ falls linearly to zero at the edge.
+For the reference structures the projection is weak or negative over part of the hemisphere
+(panels c--i), which lowers $P$.

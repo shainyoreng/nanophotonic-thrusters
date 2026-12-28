@@ -1,0 +1,293 @@
+\suppnote{Force model, dynamics and numerical settings}\label{note:7}
+
+This Note specifies the model behind the paragraphs ``Coupled-dipole model'', ``Dynamics'' and ``Linear
+stability analysis'' of the Methods and behind Figs.~1e, 3 and 4 of the main text: the fields and the
+coupled-dipole system, the force and torque on each thruster, the treatment of unpolarized light, the
+rigid-body integration, the numerics of the stability map, and the stability of the independent-thruster
+sail as a function of the thruster tilt $\theta$. All expressions are written as they are coded in
+\texttt{simulation/}; all numbers are produced by the scripts of the folder \texttt{SupplementaryNote7/}.
+Fields are complex amplitudes with the time dependence
+$e^{-\ii\omega t}$, in SI units, and $k=2\pi/\lambda_0$.
+
+\paragraph{Fields and coupled dipoles.}
+The beam is a collimated Gaussian beam along $+z$ with a plane phase front,
+\begin{equation}
+\vect{E}_{\rm inc}(\vect{r})=E_0\,e^{-(x^2+y^2)/w_0^2}\,e^{\ii k z}\,\ehat,\qquad
+\vect{B}_{\rm inc}=\frac{1}{c}\,\uvec{z}\times\vect{E}_{\rm inc},\qquad
+E_0=\sqrt{\frac{4P}{\pi w_0^2\varepsilon_0 c}},
+\label{eq:note7:beam}
+\end{equation}
+with $\ehat$ a unit vector in the $xy$ plane. Its radius does not change along $z$, and it has neither a Gouy
+phase nor a wavefront curvature. For $P=628$~W and $w_0=300\um$, $E_0=1.83\times10^{6}$~V\,m$^{-1}$, the peak
+intensity is $4.4\times10^{9}$~W\,m$^{-2}$, and the intensity at the rim of a centered sail is 5.4\% below that
+on the axis. The gradient of the incident field is taken by central differences with a step of 1\nm.
+
+Thruster $i$ sits at the lattice site $\vect{r}_i$ of the sail; its axis is
+$\nhat_i=-\sin\theta\,\hat{\bm\rho}_i+\cos\theta\,\uvec{z}_{\rm s}$, where $\hat{\bm\rho}_i$ points from the sail
+center to the site and $\uvec{z}_{\rm s}$ is the sail normal. Its polarizability is that of Eqs.~(1)--(2) of the
+Methods, $\bm\alpha_{ee}=4\pi\varepsilon_0[\alpha_{e\perp}(\vect{I}-\nhat\nhat)+\alpha_{e\parallel}\nhat\nhat]$
+and $\bm\alpha_{mm}=(4\pi/\mu_0)[\alpha_{m\perp}(\vect{I}-\nhat\nhat)+\alpha_{m\parallel}\nhat\nhat]$, with the
+volumes of Table~1 of the main text. The simulations used these volumes rounded to three significant
+figures (Supplementary Table~\ref{tab:note1:simulation}), which changes each of them by at most 0.16\%. Since the polarizabilities include radiation reaction,
+the coupled system contains no self-term:
+\begin{equation}
+\begin{aligned}
+\begin{pmatrix}\vect{p}_i\\ \vect{m}_i\end{pmatrix}
+&=\begin{pmatrix}\bm\alpha_{ee,i}&0\\0&\bm\alpha_{mm,i}\end{pmatrix}
+\begin{pmatrix}\vect{E}_i\\ \vect{B}_i\end{pmatrix},\\[4pt]
+\begin{pmatrix}\vect{E}_i\\ \vect{B}_i\end{pmatrix}
+&=\begin{pmatrix}\vect{E}_{\rm inc}(\vect{r}_i)\\ \vect{B}_{\rm inc}(\vect{r}_i)\end{pmatrix}
++\sum_{j\neq i}
+\begin{pmatrix}\varepsilon_0^{-1}\vect{G}_{E}(\vect{R}_{ij})&-\mu_0c\,\vect{G}_{\times}(\vect{R}_{ij})\\ \mu_0c\,\vect{G}_{\times}(\vect{R}_{ij})&\mu_0\vect{G}_{E}(\vect{R}_{ij})\end{pmatrix}
+\begin{pmatrix}\vect{p}_j\\ \vect{m}_j\end{pmatrix},
+\end{aligned}
+\label{eq:note7:cda}
+\end{equation}
+where $\vect{E}_i,\vect{B}_i$ are the local fields at thruster $i$ (the beam plus the fields of all other
+thrusters), $\vect{R}_{ij}=\vect{r}_i-\vect{r}_j$ and, for $\vect{R}=R\,\uvec{R}$ and $g(R)=e^{\ii kR}/(4\pi R)$~\cite{Jackson1998},
+\begin{equation}
+\vect{G}_{E}(\vect{R})=g(R)\left[k^2\big(\vect{I}-\uvec{R}\uvec{R}\big)
++\Big(\frac{\ii k}{R}-\frac{1}{R^2}\Big)\big(\vect{I}-3\uvec{R}\uvec{R}\big)\right],\qquad
+\vect{G}_{\times}(\vect{R})\,\vect{v}=g(R)\Big(k^2+\frac{\ii k}{R}\Big)\,\uvec{R}\times\vect{v}
+\label{eq:note7:green}
+\end{equation}
+(the dyadics of Eqs.~(\ref{eq:note4:GE}) and (\ref{eq:note4:Gx}) of Supplementary Note~\ref{note:4}).
+Equation~(\ref{eq:note7:cda}) is the dense linear system of Eq.~(\ref{eq:note4:system}), with $6N$ complex unknowns ($N=1748$ for
+$d=2.12\um$ and $N=1788$ for $d=2.09\um$). Because the sail is rigid, its matrix written in the frame of the
+sail does not depend on the position or orientation of the sail; it was LU-factorized once per sail, and
+every later solve rotates the incident field into the sail frame and back-substitutes. ``Without coupling''
+means $\vect{G}_{E}=\vect{G}_{\times}=0$: $\vect{E}_i$ and $\vect{B}_i$ are the incident fields alone.
+
+\paragraph{Force and torque.}
+The time-averaged force on thruster $i$ is~\cite{Chaumet2009,NietoVesperinas2010}
+\begin{equation}
+\vect{F}_i=\tfrac12\,\mathrm{Re}\!\left[(\vect{p}_i\!\cdot\!\nabla)\vect{E}_i^{*}+(\vect{m}_i\!\cdot\!\nabla)\vect{B}_i^{*}
+-\ii\omega\,\vect{p}_i\times\vect{B}_i^{*}+\frac{\ii\omega}{c^{2}}\,\vect{m}_i\times\vect{E}_i^{*}\right]
+-\frac{k^{4}}{12\pi\varepsilon_0c}\,\mathrm{Re}\!\left(\vect{p}_i\times\vect{m}_i^{*}\right).
+\label{eq:note7:force}
+\end{equation}
+The fields and their gradients in the bracket are those of the local field of
+Eq.~(\ref{eq:note7:cda}), including the gradient of the field rescattered by the other thrusters, which is
+obtained from the derivatives of $\vect{G}_{E}(\vect{R}_{ij})$ and $\vect{G}_{\times}(\vect{R}_{ij})$ with respect to $\vect{r}_i$ (central
+differences, step 0.2\nm). Since the local field obeys Maxwell's equations at $\vect{r}_i$ (the rescattered field exactly, the
+collimated beam of Eq.~(\ref{eq:note7:beam}) up to its paraxial error), the bracket
+equals $p_{i,b}\nabla E_{i,b}^{*}+m_{i,b}\nabla B_{i,b}^{*}$ (summed over the Cartesian index $b$). The last term is the recoil of
+the interference between the radiation of the electric and of the magnetic dipole. For a single thruster in
+a plane wave of intensity $I$ and wavevector $k\uvec{k}$ the bracket reduces to
+$\tfrac12k\,\mathrm{Im}(\vect{p}\cdot\vect{E}_{\rm inc}^{*}+\vect{m}\cdot\vect{B}_{\rm inc}^{*})\,\uvec{k}
+=(\sigma_{\rm ext}I/c)\,\uvec{k}$, which is the extinction force $\Fext$ of the Methods, and the last term is
+the recoil force $\Frec=\vect{F}-\Fext$. This is the form used for the independent thrusters of
+Fig.~1e of the main text.
+
+The torque on the sail about its center of mass $\vect{r}_{\rm c}$ is
+\begin{equation}
+\begin{aligned}
+\bm\tau&=\sum_i(\vect{r}_i-\vect{r}_{\rm c})\times\vect{F}_i+\sum_i\vect{T}_i,\\
+\vect{T}_i&=\tfrac12\mathrm{Re}\!\left(\vect{p}_i\times\vect{E}_i^{*}+\vect{m}_i\times\vect{B}_i^{*}\right)
++\frac{k^{3}}{12\pi\varepsilon_0}\,\mathrm{Im}\!\left(\vect{p}_i\times\vect{p}_i^{*}\right)
++\frac{\mu_0k^{3}}{12\pi}\,\mathrm{Im}\!\left(\vect{m}_i\times\vect{m}_i^{*}\right),
+\end{aligned}
+\label{eq:note7:torque}
+\end{equation}
+where $\vect{T}_i$ is the optical torque on thruster $i$ itself~\cite{Chaumet2009}; its last two terms are the
+torque of the thruster's own radiation-reaction field. The first sum dominates: without coupling, leaving
+out $\vect{T}_i$ changes the angular stiffness $K_{\beta\beta}$ of the four sails of Fig.~3 by at most 0.29\%
+and $K_{\beta x}$ by 0.01\%. All results of Figs.~3 and 4 of the main text use
+Eqs.~(\ref{eq:note7:force}) and (\ref{eq:note7:torque}) in full. The forces depend only on the position and
+orientation of the sail: no Doppler shift, no relativistic correction and no damping are included.
+
+\paragraph{Unpolarized illumination.}
+Forces and torques are quadratic in the field, so an unpolarized beam gives the mean of the results for two
+orthogonal linear polarizations. In the time-domain runs (Figs.~1e and 3d) and in the tilt maps (Fig.~4)
+this mean was taken explicitly: every evaluation solves Eq.~(\ref{eq:note7:cda}) for $\ehat=\uvec{x}$ and for
+$\ehat=\uvec{y}$ with the same factorization and averages $\vect{F}_i$ and $\bm\tau$. The dipole moments
+stored with the runs, which color the thrusters in Fig.~3d, are those of $\ehat=\uvec{x}$.
+
+The stability map (Fig.~3c) used one polarization, $\ehat=\uvec{y}$, and the symmetry of the sail. The
+lattice, the rim and the thruster axes are unchanged by a rotation of $90^\circ$ about the sail normal, which
+maps $\ehat=\uvec{y}$ onto $\ehat=\uvec{x}$ and the pair $(y,\alpha)$ onto $(x,-\beta)$. With
+$\vect{S}=\mathrm{diag}(1,-1)$ and $\vect{K}_x^{(y)}$, $\vect{K}_y^{(y)}$ the two blocks of Eq.~(5) of the
+Methods for $\ehat=\uvec{y}$, the blocks for unpolarized light are therefore
+\begin{equation}
+\vect{K}_x=\tfrac12\left(\vect{K}_x^{(y)}+\vect{S}\,\vect{K}_y^{(y)}\,\vect{S}\right),\qquad
+\vect{K}_y=\vect{S}\,\vect{K}_x\,\vect{S}.
+\label{eq:note7:unpol}
+\end{equation}
+The two blocks have the same eigenvalues, so the condition of the Methods that both blocks satisfy Eq.~(6)
+reduces to one block. For the four sails of Fig.~3, $\vect{K}_x$ from Eq.~(\ref{eq:note7:unpol}) and
+$\vect{K}_x$ from the explicit mean of two solves agree element by element to $6\times10^{-12}$ (relative)
+without coupling and to $5\times10^{-4}$ with coupling, and give the same verdict in all eight cases. The
+residual with coupling is the numerical asymmetry of the solution of the ill-conditioned system: for a
+sail displaced along $x$ and tilted about $y$, the components of the net force and torque that vanish by mirror symmetry are
+at most $3\times10^{-15}$ of the allowed ones without coupling and $3\times10^{-6}$ with coupling. For a
+single polarization the two blocks are not equivalent: with $\ehat=\uvec{y}$ alone, sails 3 and 4 with
+coupling have a stable $(y,\alpha)$ block and an unstable $(x,\beta)$ block, and only their average is
+stable.
+
+\paragraph{Rigid-body dynamics.}
+The state of the sail is the position $\vect{r}_{\rm c}$ and velocity $\vect{v}$ of its center, a unit
+quaternion $q$ for its orientation, and the angular velocity $\bm\omega$ in the frame of the sail. With
+$\vect{Q}(q)$ the rotation from the sail frame to the laboratory and $\vect{I}_{\rm s}=\mathrm{diag}(I_{xx},I_{yy},I_{zz})$,
+\begin{equation}
+\dot{\vect{r}}_{\rm c}=\vect{v},\qquad m\dot{\vect{v}}=\sum_i\vect{F}_i,\qquad
+\dot q=\tfrac12\,q\otimes(\bm\omega,0),\qquad
+\vect{I}_{\rm s}\dot{\bm\omega}=\vect{Q}(q)^{\mathsf T}\bm\tau-\bm\omega\times\vect{I}_{\rm s}\bm\omega .
+\label{eq:note7:eom}
+\end{equation}
+These equations were integrated with the classical fourth-order Runge--Kutta scheme, evaluating
+Eqs.~(\ref{eq:note7:cda})--(\ref{eq:note7:torque}) at each of the four stages and renormalizing $q$ after
+every step. The mass is that of the membrane, $m=2.47\times10^{-12}$~kg, with $I_{xx}=I_{yy}=mR^2/4$ and
+$I_{zz}=mR^2/2$. With the density of crystalline silicon taken as 2329~kg\,m$^{-3}$, the thrusters would add
+2.9\% ($N=1748$) to 3.0\% ($N=1788$) to $m$; neglecting them changes the rates by about 1.5\%.
+
+The eight runs of Fig.~3d used a step of $5~\mu$s and stored the state every 0.1~ms, for up to 50~ms
+($10^4$ steps). Each started at rest, without spin, with the sail center at $(x,y,z)=(5\um,0,0)$ and the sail
+turned by $0.5^\circ$ about $+y$, so that its normal leans toward $+x$. A run was ended automatically once the
+center was farther than $10w_0+R=3.05$~mm from the beam axis; this ended sail~1 (13.0~ms without and 23.3~ms
+with coupling) and sail~3 without coupling (11.5~ms). The run of sail~2 with coupling was interrupted by
+hand at 6.2~ms, when the sail was $2.98\,w_0$ from the axis. The first stored sample is at 0.1~ms after
+launch, and the times shown in Fig.~3d are counted from that sample. The times of the main text at which
+sails 2 (with coupling) and 3 (without) leave the beam, 0.7 and 1.9~ms, are those of the first stored sample
+at which the sail normal is more than $45^\circ$ from the beam axis, counted in the same way; they are 0.8
+and 2.0~ms after launch. The center of the sail is then $1.9R$ (sail 2) and $0.56R$ (sail 3) from the axis
+and passes $w_0$ at 2.5 and 3.1~ms after launch. During 50~ms the stable sails travel 7.4--11.1~m along the
+beam, far beyond the Rayleigh range of a focused beam of this radius (0.27~m); the collimated beam of
+Eq.~(\ref{eq:note7:beam}) is an idealization in this respect.
+
+Supplementary Table~\ref{tab:note7:runs} lists the linear rates of the eight cases. The step resolves the
+slowest dynamics well and the fastest marginally: for the stable sails with coupling the fast (tilt) mode
+has a period of 0.21--0.22~ms, that is, 42--44 steps, and only about two stored samples, so the stored
+tilt of these runs undersamples the oscillation. To test the step, four runs were integrated again from
+launch with steps of 5 and $2.5~\mu$s (Supplementary Fig.~\ref{fig:note7:timestep}). Without coupling the
+5~$\mu$s integration reproduces the stored samples exactly, and the two steps differ by at most
+$3\times10^{-6}\um$ in $x$ and $3\times10^{-6}$~deg in $\beta$ over the 50~ms of sail~2; sail~3 passes
+$45^\circ$ at 1.982~ms for both steps. With coupling the agreement is looser. For the stable sail~3 the two
+steps differ, after 10~ms, by $0.13\um$ in $x$ (2.6\% of the amplitude) and by $0.04^\circ$ in $\beta$ (8\%),
+and the difference grows with time, while the envelope is the same (largest tilt in the last 2~ms:
+$0.4989^\circ$ and $0.4975^\circ$); the phase of the oscillation over the full 50~ms is therefore not
+converged, whereas its bounded amplitude does not depend on the step over the 10~ms tested. For the unstable sail~2 the tilt passes $45^\circ$ at 0.750~ms
+(5~$\mu$s) and 0.747~ms ($2.5~\mu$s) after launch, against 0.730~ms interpolated from the stored run. Here the
+motion out of the $xz$ plane starts from the numerical asymmetry quoted above, which the instability
+amplifies; its sign differed between the stored run and the repeated integration, and the stored samples
+are reproduced to 1\% only up to 0.2~ms. The time at which such a sail leaves the beam is thus reproducible
+to a few percent, but the direction in which it leaves is not a prediction of the model.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Linear stability and outcome of the eight runs of Fig.~3d.} Entries of the unpolarized
+block $\vect{K}_x$ at the equilibrium (explicit mean of two polarizations), the result of the linear
+analysis (growth rate $\gamma$ of the fastest-growing mode in s$^{-1}$, or the two oscillation frequencies in rad\,s$^{-1}$), and the
+outcome of the run. Units: $K_{xx}$, $10^{5}$~s$^{-2}$; $K_{x\beta}$, $10^{3}$~m\,s$^{-2}$\,rad$^{-1}$;
+$K_{\beta x}$, $10^{11}$~rad\,m$^{-1}$\,s$^{-2}$; $K_{\beta\beta}$, $10^{7}$~s$^{-2}$.}
+\label{tab:note7:runs}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrll@{}}
+\toprule
+Sail ($d$ in $\mu$m, $\theta$) & Coupling & $K_{xx}$ & $K_{x\beta}$ & $K_{\beta x}$ & $K_{\beta\beta}$ & Linear analysis & Run\\
+\midrule
+1 (2.12, $22^\circ$) & without & $-4.15$ & $-1.28$ & $2.65$ & $-3.11$ & unstable, $\gamma=1.22\times10^{3}$ & left (stopped, 13.0 ms)\\
+                          & with    & $4.79$ & $-190$ & $2.24$ & $545$ & unstable, $\gamma=7.37\times10^{4}$ & left (stopped, 23.3 ms)\\
+2 (2.12, $30^\circ$) & without & $-5.18$ & $-1.01$ & $2.61$ & $-3.88$ & stable, $5.46\times10^{3}$, $3.09\times10^{3}$ & bounded (50 ms)\\
+                          & with    & $3.96$ & $-192$ & $2.25$ & $560$ & unstable, $\gamma=7.48\times10^{4}$ & left (ended, 6.2 ms)\\
+3 (2.09, $22^\circ$) & without & $-4.24$ & $-1.31$ & $2.70$ & $-3.17$ & unstable, $\gamma=1.24\times10^{3}$ & left (stopped, 11.5 ms)\\
+                          & with    & $-0.74$ & $-7.33$ & $3.70$ & $-88.9$ & stable, $2.98\times10^{4}$, $1.77\times10^{3}$ & bounded (50 ms)\\
+4 (2.09, $30^\circ$) & without & $-5.28$ & $-1.04$ & $2.66$ & $-3.96$ & stable, $5.52\times10^{3}$, $3.12\times10^{3}$ & bounded (50 ms)\\
+                          & with    & $-1.65$ & $-3.42$ & $3.57$ & $-80.7$ & stable, $2.84\times10^{4}$, $1.30\times10^{3}$ & bounded (50 ms)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=16cm]{../SupplementaryNote7/Results/timestep_convergence.pdf}
+\caption{\textbf{Dependence of the runs of Fig.~3d on the time step.} \textbf{a}--\textbf{d} Tilt $\beta$ of
+four runs integrated again from launch with steps of $5~\mu$s (the step of the paper) and $2.5~\mu$s;
+dots: samples stored in the runs of Fig.~3d. Time is counted from launch. \textbf{a} shows the first 10~ms
+of the 50~ms compared and \textbf{c} the first 2~ms of 10~ms; \textbf{b} and \textbf{d} end when the tilt passes
+$45^\circ$. \textbf{e}--\textbf{h} Difference between the two steps in $x$ and in $\beta$ over the whole
+compared interval; dots (with coupling): difference in $x$ between the stored run and the repeated $5~\mu$s
+integration.}
+\label{fig:note7:timestep}
+\end{figure}
+
+\paragraph{Linear stability numerics.}
+The stiffness blocks of Eq.~(5) of the Methods were obtained at the equilibrium (sail centered, normal
+along the beam) from two displaced and two tilted configurations: the center moved by $0.01w_0=3\um$ along
+$x$ or $y$, and the sail turned by $0.05^\circ$ about the laboratory $y$ or $x$ axis (right-handed; a
+positive $\beta$ leans the normal toward $+x$). The entries are
+$K_{xx}=\partial(F_x/m)/\partial x$, $K_{x\beta}=\partial(F_x/m)/\partial\beta$,
+$K_{\beta x}=\partial(\tau_y/I_{yy})/\partial x$, $K_{\beta\beta}=\partial(\tau_y/I_{yy})/\partial\beta$, and
+correspondingly for $(y,\alpha)$ with $F_y$, $\tau_x$ and $I_{xx}$; a restoring response is negative. For a
+polarization along a lattice axis the force and torque are odd in the perturbation, so the one-sided
+quotient equals the central difference. The step of $0.05^\circ$ is small compared with $\lambda_0/R=1.2^\circ$,
+the tilt over which the phase of the incident wave across one sail radius changes by $2\pi$ and over which
+the response of a sail with coupling varies. Halving both steps changes the entries of $\vect{K}_x$ by at
+most 0.015\% without coupling and 3.1\% with coupling (doubling: 0.06\% and 12\%), and changes the verdict
+for none of the eight cases of Supplementary Table~\ref{tab:note7:runs}. The launch tilt of the runs,
+$0.5^\circ$, is not small on this scale, so the runs with coupling also probe the response beyond the
+linear range.
+
+A block was called stable when the four eigenvalues $\lambda=\pm\sqrt{\mu}$ of the linearized motion satisfy
+$\max\mathrm{Re}\,\lambda\le10^{-6}\max|\lambda|$, which is Eq.~(6) of the Methods up to this tolerance. The
+boundaries of Fig.~3c were located by bisection between a stable and an unstable point, seven halvings
+each: the critical tilt without coupling from a bracket of $16^\circ$ at each of five lattice constants
+(final bracket $0.125^\circ$), and the two edges of the stable band with coupling at each of nine tilts, the
+upper edge from a bracket of 16\nm{} (final bracket 0.125\nm) and the lower edge from 20\nm{} (0.156\nm). The plotted
+boundary is the center of the final bracket. Without coupling this gives $\theta_{\rm c}=25.94^\circ$ at all
+five lattice constants (bracket $25.875^\circ$--$26.000^\circ$). With coupling the band extends from
+$d=2.0801$--$2.0844\um$ to $2.1074$--$2.1082\um$ for $\theta=18^\circ$--$34^\circ$, a width of 24--27\nm. The
+map and the eight runs agree in all eight cases (Supplementary Table~\ref{tab:note7:runs}).
+
+\paragraph{Stable range of the independent-thruster sail.}
+Without coupling the stability depends on the thruster tilt alone (Fig.~3c of the main text).
+Supplementary Fig.~\ref{fig:note7:theta} shows why, and where the range ends. The diagonal entries
+$K_{xx}$ and $K_{\beta\beta}$ are restoring for every $0<\theta<90^\circ$, and so $\mathrm{tr}\,\vect{K}_x<0$
+throughout; the first condition of Eq.~(6) never fails. The range is bounded by the cross-terms. Below
+$26.0^\circ$ the discriminant $(\mathrm{tr}\,\vect{K}_x)^2-4\det\vect{K}_x$ is negative with
+$\det\vect{K}_x>0$: the eigenvalues $\mu$ are complex and the sail oscillates with growing amplitude, because
+$K_{x\beta}K_{\beta x}<-(K_{xx}-K_{\beta\beta})^2/4$. Above $57.1^\circ$ the determinant is negative:
+$K_{x\beta}$ changes sign near $54.7^\circ$, and $K_{x\beta}K_{\beta x}$ then exceeds
+$K_{xx}K_{\beta\beta}$, so one $\mu$ is positive and the sail departs monotonically. Refined by bisection
+(24 halvings), the sail is stable for $25.996^\circ<\theta<57.07^\circ$ at $d=2.08$, 2.09, 2.12 and
+$2.13\um$ alike; the entries differ by at most 3.4\% between $d=2.08$ and $2.13\um$, which is the ratio of
+the numbers of thrusters. The refined lower end lies inside the final bracket of Fig.~3c; the value
+$25.94^\circ$ plotted there is the center of that bracket. The upper end lies outside the range of tilts
+shown in Fig.~3c.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=16cm]{../SupplementaryNote7/Results/uncoupled_theta_range.pdf}
+\caption{\textbf{Stability of the independent-thruster sail against the thruster tilt.} \textbf{a}--\textbf{d}
+Entries of the unpolarized block $\vect{K}_x$ without coupling ($R=50\um$, $w_0=300\um$) for two lattice
+constants. \textbf{e}--\textbf{g} Trace, determinant and discriminant
+$(\mathrm{tr}\,\vect{K}_x)^2-4\det\vect{K}_x$ for $d=2.08\um$; the sail is stable where the trace is negative
+and the other two are positive (shaded, $26.0^\circ$--$57.1^\circ$). \textbf{h} The product of the cross-terms
+against the two bounds it must stay between: the range ends at the left where it falls below
+$-(K_{xx}-K_{\beta\beta})^2/4$ and at the right where it exceeds $K_{xx}K_{\beta\beta}$.}
+\label{fig:note7:theta}
+\end{figure}
+
+\paragraph{Settings behind the main figures.}
+Supplementary Table~\ref{tab:note7:settings} collects the settings of the calculations behind Figs.~1e, 3
+and 4 of the main text.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Settings of the calculations behind the main figures.} In all cases $\lambda_0=1064$\nm,
+$R=50\um$, the mass and moments of inertia are those of the membrane, and the light is unpolarized.}
+\label{tab:note7:settings}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Fig.~1e & Fig.~3c (map) & Fig.~3d (runs) & Fig.~4 \\
+\midrule
+Illumination & uniform plane wave, $1.0\times10^{10}$~W\,m$^{-2}$ & \multicolumn{3}{l}{collimated Gaussian beam, Eq.~(\ref{eq:note7:beam}), $w_0=300\um$, $P=628$~W}\\
+Polarizations & mean of two & one, with Eq.~(\ref{eq:note7:unpol}) & mean of two & mean of two\\
+Sail & $d=2.09\um$, lattice shifted by $d/2$, $N=1788$; thrusters tilted by $30^\circ$ & $d=2.085$--$2.125\um$, $\theta=18^\circ$--$34^\circ$ & sails 1--4, $N=1748$, 1788 & $\theta=30^\circ$; 361 values of $d$, 1.80--2.70$\um$ (2.5\nm{} apart)\\
+Coupling & without & with and without & with and without & with and without\\
+Force and torque & $\Fext+\Frec$ per thruster, torque of Eq.~(\ref{eq:note7:torque}) & \multicolumn{3}{l}{Eqs.~(\ref{eq:note7:force}) and (\ref{eq:note7:torque}), local fields of Eq.~(\ref{eq:note7:cda})}\\
+Sail state & free, six degrees of freedom & equilibrium; steps $3\um$, $0.05^\circ$ & free, from $x=5\um$, $\beta=0.5^\circ$ & centered; 601 tilts $\beta$, $|\beta|\le15^\circ$ ($0.05^\circ$ apart)\\
+Integration & Runge--Kutta, step 100~ns, $250~\mu$s, stored every $1~\mu$s & none; bisection, 7 halvings & Runge--Kutta, step $5~\mu$s, 50~ms, stored every 0.1~ms & none\\
+\bottomrule
+\end{tabularx}
+\end{table}

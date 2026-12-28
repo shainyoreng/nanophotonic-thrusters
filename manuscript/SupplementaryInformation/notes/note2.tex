@@ -1,0 +1,155 @@
+\suppnote{Validity of the dipole description}\label{note:2}
+
+This Note supports the statement of the Methods that multipoles of higher order carry $0.25\%$ of the
+scattered power and that the dipole description reproduces the full-wave extinction cross section and
+force on a single disk to within $5\%$ for all tilts and polarizations. It defines the two calculations
+that are compared and the error measures, and it reports the less favorable measures alongside the quoted
+ones. All numbers are produced by \texttt{SupplementaryNote2/analyze\_dipole\_validity.py}.
+
+\paragraph{Configuration.}
+A single thruster in vacuum is illuminated by a plane wave of intensity $I_0$ that propagates along
+$\uvec{z}$. Its axis is tilted by $\theta$ in the $xz$ plane, $\nhat=\cos\theta\,\uvec{z}+\sin\theta\,\uvec{x}$,
+and the electric field is $\vect{E}=E_0(\cos\chi\,\uvec{x}+\sin\chi\,\uvec{y})$, so that $\chi=0$ and
+$\chi=90^\circ$ are the polarizations in and perpendicular to the plane of tilt
+(Supplementary Fig.~\ref{fig:note2:forces}a). We scan $\theta$ from $0$ to $90^\circ$ in steps of
+$1^\circ$ and $\chi$ from $0$ to $90^\circ$ in steps of $15^\circ$. Unpolarized light is the average of
+$\chi=0$ and $\chi=90^\circ$, as in the main text.
+
+\paragraph{Full-wave reference.}
+The reference is the transition matrix of Supplementary Note~\ref{note:1} with all multipole orders
+$l\le5$. The plane wave is expanded in regular vector spherical wave functions, the scattered coefficients
+follow from $b=Ta$, and the extinction cross section $\sigma_\mathrm{ext}$ is obtained from the optical
+theorem. The force is the momentum removed from the beam minus the momentum carried by the scattered
+light~\cite{Mishchenko2002},
+\begin{equation}
+\vect{F}=\frac{I_0}{c}\left(\sigma_\mathrm{ext}\,\uvec{z}
+-\oint\uvec{r}\,\frac{\dd\sigma_\mathrm{sca}}{\dd\Omega}\,\dd\Omega\right)=\Fext+\Frec ,
+\label{eq:note2:fullwave}
+\end{equation}
+which also defines the extinction force $\Fext$ and the recoil force $\Frec$ of the Methods.
+
+\paragraph{Dipole model.}
+In the dipole description the thruster carries the moments $\vect{p}=\alpha_{ee}\vect{E}$ and
+$\vect{m}=\alpha_{mm}\vect{B}$ of Eq.~(1) of the main text, with the polarizabilities of Supplementary
+Table~\ref{tab:note1:alpha} and the incident fields at its center, and~\cite{NietoVesperinas2010,Chaumet2009}
+\begin{equation}
+\sigma_\mathrm{ext}=\frac{k}{\varepsilon_0|E_0|^2}\operatorname{Im}\!\left(\vect{p}\cdot\vect{E}^*
++\vect{m}\cdot\vect{B}^*\right),\qquad
+\Frec=-\frac{k^4}{12\pi\varepsilon_0c}\operatorname{Re}\!\left(\vect{p}\times\vect{m}^*\right),
+\label{eq:note2:dipole}
+\end{equation}
+with $k=2\pi/\lambda_0$ and $\Fext=(\sigma_\mathrm{ext}I_0/c)\,\uvec{z}$. The force routine of the sail simulations, evaluated for
+one thruster in a plane wave with the same polarizabilities, returns the same force to $10^{-15}$ of its
+magnitude for all tilts and polarizations; with the rounded polarizabilities used in the simulations
+(Supplementary Table~\ref{tab:note1:simulation}) the force changes by at most $0.09\%$. The comparison below
+therefore tests the force model of the paper in the limit of a single thruster.
+
+\begin{figure}[t]
+\centering
+\includegraphics{../SupplementaryNote2/Results/fig_forces.pdf}
+\caption{\textbf{Extinction and force on a single tilted thruster.} \textbf{a} Configuration: the axis
+$\nhat$ is tilted by $\theta$ from the propagation direction of the plane wave; the electric field lies in
+the plane of tilt ($\chi=0$) or perpendicular to it ($\chi=90^\circ$). \textbf{b}, \textbf{c} Extinction
+cross section. \textbf{d}, \textbf{e} Force along the beam. \textbf{f}, \textbf{g} Force across the
+beam. Forces are given as $Fc/I_0$. Solid lines: full wave (transition matrix, $l\le5$). Dashed lines:
+dipole model, Eq.~\eqref{eq:note2:dipole}. Circles: three-dimensional finite-element calculation with
+COMSOL (force from the Maxwell stress tensor; nominal dimensions and a slightly different refractive
+index, see Supplementary Note~\ref{note:1}).}
+\label{fig:note2:forces}
+\end{figure}
+
+\paragraph{Multipole content.}
+At normal incidence the multipoles with $l\ge2$, almost entirely quadrupoles, carry $0.254\%$ of the
+scattered power. Over all tilts and polarizations the share lies between $0.14\%$ and $0.28\%$
+(Supplementary Fig.~\ref{fig:note2:errors}b), and between $0.20\%$ and $0.25\%$ for unpolarized light. A
+share of $0.25\%$ in power corresponds to $5\%$ in amplitude, and the quadrupole fields interfere with the
+dipole fields in the extinction and in the recoil; errors of a few percent in these quantities are thus
+expected. A second, related contribution is that the dipole moments induced by a plane wave are not
+exactly $\alpha_{ee}\vect{E}$ and $\alpha_{mm}\vect{B}$: because the disk is not a sphere, the gradients of
+the incident field also induce dipole moments (the transition matrix couples the orders $l=1$ and $l=2$,
+with elements up to $0.027$). The moments obtained from the full transition matrix differ from those of the
+dipole model by up to $2.9\%$ (electric) and $5.4\%$ (magnetic), and by $1.7\%$ and $2.8\%$ on average.
+
+\paragraph{Errors of the dipole model.}
+Supplementary Fig.~\ref{fig:note2:forces} compares the two calculations, and Supplementary
+Table~\ref{tab:note2:errors} summarizes the differences with two normalizations: relative to the largest
+full-wave value over tilt for the same polarization (peak-normalized), and relative to the full-wave value
+at the same tilt (pointwise). For the extinction cross section and for the force vector the difference
+stays below $5\%$ in both measures, for all 91 tilts and 7 polarization angles; this is the statement of
+the Methods. At normal incidence the dipole model overestimates the extinction by $3.9\%$ and the force by
+$4.2\%$. The recoil force alone, which is the smaller part of the force, deviates by up to $5.0\%$ of its
+largest value.
+
+The component of the force across the beam, $F_x$, is less accurate when it is measured against itself.
+It is directed opposite to the tilt of the axis, vanishes at $\theta=0$ and $90^\circ$, and reaches
+$10\%$ ($\chi=0$) and $17\%$ ($\chi=90^\circ$) of $F_z$ near $\theta=44^\circ$. The dipole model
+overestimates it by $6$--$11\%$ where it is appreciable ($8.6\%$ and $7.6\%$ at its maximum for the two
+polarizations); the difference reaches $8.9\%$ of the largest $|F_x|$, which is $1.3\%$ of the magnitude of
+the force. For unpolarized light the corresponding numbers are $3.9\%$ (extinction), $4.2\%$ (force vector),
+$4.3\%$ (recoil force) and $8.3\%$ ($F_x$). The lateral forces of the dipole model should therefore be
+regarded as accurate to about $10\%$ at the level of a single thruster, with the dependence on tilt and
+polarization reproduced (Supplementary Fig.~\ref{fig:note2:forces}f,g).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Difference between the dipole model and the full-wave calculation} over all tilts and
+polarization angles, in percent. Peak-normalized: $|X_\mathrm{dip}-X|/\max_\theta|X|$ at fixed $\chi$.
+Pointwise: $|X_\mathrm{dip}-X|/|X|$ at the same $\theta$ and $\chi$. For vectors, $|\cdot|$ is the
+Euclidean norm. Pointwise values of $F_x$ are restricted to $|F_x|$ above half its maximum, and those of
+$\Frec$ to $\theta\le60^\circ$, since both quantities pass through zero.}
+\label{tab:note2:errors}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & \multicolumn{2}{c}{peak-normalized} & \multicolumn{2}{c}{pointwise} \\
+Quantity & worst & mean & worst & mean \\
+\midrule
+Extinction cross section $\sigma_\mathrm{ext}$ & 3.9 & 2.3 & 4.2 & 2.6 \\
+Force along the beam $F_z$ & 4.3 & 2.4 & 4.5 & 2.5 \\
+Force vector $\vect{F}$ & 4.4 & 2.6 & 4.5 & 2.7 \\
+Recoil force vector $\Frec$ & 5.0 & 3.7 & 9.6 & 4.6 \\
+Force across the beam $F_x$ & 8.9 & 5.1 & 10.6 & 8.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Direction of the recoil force and radiation pattern.}
+The direction of the recoil force is reproduced more accurately than its magnitude. The angle between
+the recoil forces of the two calculations is at most $1.1^\circ$ for $\theta\le30^\circ$, $2.0^\circ$ for
+$\theta\le45^\circ$ and $3.6^\circ$ for $\theta\le60^\circ$, while the magnitude of the dipole-model recoil
+is larger by $3$--$8\%$ in this range. Toward $\theta=90^\circ$ the recoil force falls to $4\%$ of its
+largest value and its direction is no longer meaningful. At normal incidence the differential scattering
+cross sections of the two calculations differ by at most $7.3\%$ of the forward value, the largest
+difference occurring in the backward direction (Supplementary Fig.~\ref{fig:note2:errors}c); the ratio of
+backward to forward scattering is $0.39$ in the full-wave calculation and $0.44$ in the dipole model.
+
+\begin{figure}[t]
+\centering
+\includegraphics{../SupplementaryNote2/Results/fig_errors.pdf}
+\caption{\textbf{Accuracy of the dipole model.} \textbf{a} Peak-normalized difference between the dipole
+model and the full-wave calculation (Supplementary Table~\ref{tab:note2:errors}) versus tilt; for each
+tilt the largest value over the seven polarization angles is shown. The horizontal line marks $5\%$.
+\textbf{b} Share of the scattered power carried by multipoles of order $l\ge2$. \textbf{c} Differential
+scattering cross section at normal incidence ($\theta=0$, $\vect{E}\parallel\uvec{x}$) in the $xz$ and $yz$
+planes; the polar angle is measured from the propagation direction.}
+\label{fig:note2:errors}
+\end{figure}
+
+\paragraph{Independent check of the force.}
+The force was also computed with the three-dimensional COMSOL model of Supplementary Note~\ref{note:1}, by
+integrating the Maxwell stress tensor over a sphere of radius $500\nm$ around the tilted disk, for
+$\theta=0$ and $\pm30^\circ$ and both principal polarizations (circles in
+Supplementary Fig.~\ref{fig:note2:forces}). The force vectors agree with the transition-matrix result to
+within $0.5\%$ on the coarser mesh and $0.25\%$ on the finer one (computed for $\theta=30^\circ$). At
+$\theta=30^\circ$ the ratio $F_x/F_z$ is $-0.091$ ($\chi=0$) and $-0.138$ ($\chi=90^\circ$) in both
+full-wave calculations and $-0.096$ and $-0.141$ in the dipole model.
+
+\paragraph{Scope.}
+The comparison concerns one thruster in a plane wave. It does not test the dipole description of the
+interaction between thrusters, in which each thruster is also driven by the fields scattered by the
+others; at the lattice constants of Fig.~3 of the main text ($d\approx2.1\um$) neighboring thrusters are
+about six disk diameters apart, center to center.
+The dipole model also assigns to each thruster a torque about its own center~\cite{Chaumet2009}. We have
+not compared this torque with a full-wave calculation. In the dipole model its magnitude is at most
+$0.06\,F_z(\theta{=}0)\,\lambda_0$, equivalent to the force on the thruster acting on a lever arm of
+$62\nm$.

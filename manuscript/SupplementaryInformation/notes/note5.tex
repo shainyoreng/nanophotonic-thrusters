@@ -1,0 +1,184 @@
+\suppnote{Range of the light received by the patch}\label{note:5}
+
+This Note supports the statement of the main text that, near an anomaly, thrusters more than $40\um$
+from the patch supply up to 83\% of what a thruster of the patch receives from the rest of the sail,
+against a median of 4\% over the map. It defines the two measures used, shows their maps
+(Supplementary Fig.~\ref{fig:note5:far40um}), gives the distribution of the share over the map and
+along individual anomalies, and states what the quoted maximum does and does not represent. The maps
+are drawn by \texttt{SupplementaryNote5/plot\_patch\_far40um.py} and all numbers are produced by
+\texttt{SupplementaryNote5/far\_share\_statistics.py}; the underlying decomposition is computed by
+\texttt{SupplementaryNote5/data\_generation/patch\_source\_split.py} from the dipoles of the tilt scan
+of Fig.~4.
+
+\paragraph{Definition.}
+The patch is that of Fig.~4c of the main text: the thrusters within $10\um$ of $(x,y)=(-R/2,0)$ in the
+plane of the sail, 41 to 97 thrusters depending on the lattice constant $d$. For a thruster $i$ of
+the patch, the other thrusters of the sail were divided by their distance from it into a far and a
+near group,
+\begin{equation}
+\mathcal{F}_i=\{\,j\ne i:\ |\vect{r}_i-\vect{r}_j|>\ell\,\},\qquad
+\mathcal{N}_i=\{\,j\ne i:\ |\vect{r}_i-\vect{r}_j|\le\ell\,\},\qquad \ell=40\um .
+\label{eq:note5:groups}
+\end{equation}
+The cutoff is twice the diameter of the patch and $0.8R$; it equals 37.6 wavelengths, or 14.8 to 22.2
+lattice constants over the range of $d$. The far group holds 534 to 1195 thrusters per patch thruster
+(mean over the patch), between 48.5\% and 50.1\% of the other thrusters of the sail. The field
+rescattered onto thruster $i$ by a group $\mathcal{S}$ of sources follows from the solved dipoles
+$(\vect{p}_j,\vect{m}_j)$ and the Green's tensors of Supplementary Note~\ref{note:4},
+Eqs.~(\ref{eq:note4:GE}) and (\ref{eq:note4:Gx}),
+\begin{equation}
+\vect{E}_{\mathcal{S},i}=\sum_{j\in\mathcal{S}}\Big[\varepsilon_0^{-1}\,\vect{G}_{E}(\vect{R}_{ij})\,\vect{p}_j
+-\mu_0c\,\vect{G}_{\times}(\vect{R}_{ij})\,\vect{m}_j\Big],
+\label{eq:note5:Egroup}
+\end{equation}
+so that the rescattered field is
+$\vect{E}_{\mathrm{sca},i}=\vect{E}_{\mathcal{F},i}+\vect{E}_{\mathcal{N},i}$ and the total field is
+$\vect{E}_i=\vect{E}_{\mathrm{inc}}(\vect{r}_i)+\vect{E}_{\mathrm{sca},i}$. No system is solved again;
+the dipoles are those of the tilt scan.
+
+The \emph{share} of the far group is defined on the component along the incident polarization $\ehat$,
+the component that enters the patch field of Fig.~4c, and it does not count the incident beam:
+\begin{equation}
+\eta_{\ehat}(d,\beta)=\frac{1}{N_{\mathrm{p}}}\sum_{i\in\mathrm{patch}}
+\frac{|\ehat\cdot\vect{E}_{\mathcal{F},i}|^{2}}
+{|\ehat\cdot\vect{E}_{\mathcal{F},i}|^{2}+|\ehat\cdot\vect{E}_{\mathcal{N},i}|^{2}},
+\qquad
+\eta=\tfrac12\big(\eta_{\uvec{x}}+\eta_{\uvec{y}}\big),
+\label{eq:note5:share}
+\end{equation}
+with $N_{\mathrm{p}}$ the number of thrusters of the patch. The ratio is formed per thruster, then
+averaged over the patch, and finally over the two incident polarizations, as for the unpolarized beam.
+It lies between 0 and 1 and is the quantity quoted in the main text. The second measure is the
+\emph{energy fraction} of the far group in the total electric field on the patch, the beam included and
+all field components counted,
+\begin{equation}
+\varphi_{\ehat}(d,\beta)=\frac{\sum_{i\in\mathrm{patch}}\mathrm{Re}\big(\vect{E}_{\mathcal{F},i}\cdot\vect{E}_i^{*}\big)}
+{\sum_{i\in\mathrm{patch}}|\vect{E}_i|^{2}},
+\qquad
+\varphi=\tfrac12\big(\varphi_{\uvec{x}}+\varphi_{\uvec{y}}\big).
+\label{eq:note5:energy}
+\end{equation}
+It is additive over any partition of the sources (the fractions of the far group, the near group and
+the beam sum to 1) and it is signed: it is negative where the far field is, on average, out of phase
+with the total field.
+
+The decomposition was checked against the patch field of Fig.~4c, which is obtained by a different
+route, from the dipole moments through $\vect{E}_i=\bm\alpha_{ee,i}^{-1}\vect{p}_i$ with $\bm\alpha_{ee,i}$ the
+electric $3\times3$ block of the polarizability of thruster $i$
+(Eq.~(\ref{eq:note4:Esca}) of Supplementary Note~\ref{note:4}): the sum of the incident, far and near
+parts, projected on $\ehat$, reproduces it to within $1.4\times10^{-4}$ ($\ehat=\uvec{x}$) and
+$1.8\times10^{-4}$ ($\ehat=\uvec{y}$) of its largest value, over all lattice constants and tilts. The
+dipoles of the scan are stored in single precision (Supplementary Note~\ref{note:4}).
+
+\paragraph{Maps.}
+Supplementary Fig.~\ref{fig:note5:far40um} shows $\varphi$ and $\eta$ on the grid of Fig.~4 (361
+lattice constants, $d=1.80$--$2.70\um$, and 601 tilts, $|\beta|\le15^\circ$; 216,961 cells). The share
+is small over most of the map and large in bands that follow the lines of the orders \order{-2}{0}
+and \order{-2}{\pm1}, whose grazing waves travel toward $-x$ (obliquely for \order{-2}{\pm1}) and
+therefore reach the patch, on the left, after crossing most of the sail.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../SupplementaryNote5/Results/patch_far40um.pdf}
+\caption{\textbf{Light received by the patch of Fig.~4c from thrusters more than $40\um$ away.}
+Left: energy fraction $\varphi$ of the far thrusters in the total electric field on the patch,
+Eq.~(\ref{eq:note5:energy}). Right: share $\eta$ of the far thrusters in the rescattered field along the
+incident polarization, Eq.~(\ref{eq:note5:share}). Both are averages over the two incident
+polarizations, against the sail tilt $\beta$ and the lattice constant $d$ (in units of $\lambda_0$). Dashed lines: Rayleigh
+anomalies, labeled by their orders. $R=50\um$, $w_0=300\um$, $\theta=30^\circ$,
+$\lambda_0=1064\nm$.}
+\label{fig:note5:far40um}
+\end{figure}
+
+\paragraph{Distribution over the map.}
+Over the 216,961 cells, $\eta$ has a median of 4.4\% and a mean of 9.3\%; its quartiles are 2.2\% and
+11.4\%, and its 90th and 99th percentiles are 25.8\% and 51.4\%
+(Supplementary Fig.~\ref{fig:note5:distribution}a). It exceeds 25\% on 10.5\% of the map, 50\% on
+1.15\% (2490 cells) and 75\% on 0.04\% (84 cells). The largest value is 82.8\%, at $d=2.2125\um$ and
+$\beta=+1.30^\circ$, where the two polarizations give 81.5\% ($\ehat=\uvec{x}$) and 84.1\%
+($\ehat=\uvec{y}$). This cell lies $35\nm$ above the \order{-2}{0} line, which is the nearest anomaly
+($d_{\mathrm{RA}}=2.177\um$ at that tilt). The smallest value is 0.3\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../SupplementaryNote5/Results/far_share_distribution.pdf}
+\caption{\textbf{Distribution of the far share $\eta$.}
+\textbf{a} Fraction of the cells of the map on which $\eta$ exceeds the value on the horizontal axis:
+whole map (black), cells within $10\nm$ in $d$ of the \order{-2}{0} line (green) and of the
+\order{2}{0} line (purple), and cells at least $50\nm$ from every anomaly (dashed gray).
+\textbf{b} Share across the \order{-2}{0} (green) and \order{2}{0} (purple) lines, against the lattice
+constant measured from the line, $d-d_{\mathrm{RA}}$, in bins of $10\nm$; points: median over the
+tilts; shading: interquartile range; only cells with every other anomaly at least $30\nm$ away are
+used. Dashed line: median of the whole map.}
+\label{fig:note5:distribution}
+\end{figure}
+
+\paragraph{Near and away from the anomalies.}
+The distance of a cell from an anomaly was measured in $d$ at fixed $\beta$, to the nearest Rayleigh
+line among the orders with $|m|\le6$, $0\le n\le6$. Supplementary Table~\ref{tab:note5:lines} gives
+the share within $10\nm$ of the lines of three pairs of mirror-image orders. Along the \order{-2}{0}
+line the median share is 25.1\% (30.2\% where no other line lies within $20\nm$), and along
+\order{-2}{\pm1} it is 29.0\% (33.5\%). Along their mirror images \order{2}{0} and \order{2}{\pm1},
+whose grazing waves travel toward $+x$ and reach the patch after crossing about $R/2$ of the sail instead
+of $3R/2$, it is 3.5\% and 1.9\%, below the median of the map. Across the \order{-2}{0} line, the median
+share rises from 4.9\% in the bin $40$--$50\nm$ below the line to 36.5\% in the bin $0$--$10\nm$ above
+it and falls to 7.6\% at $50$--$60\nm$ above; across \order{2}{0} it stays between 2.4\% and 4.9\%
+(Supplementary Fig.~\ref{fig:note5:distribution}b). At the six cases of Fig.~4d of the main text the
+share is 31.5\% and 19.3\% on the \order{-2}{0} line, 1.5\% and 6.7\% on the \order{2}{0} line, and
+5.1\% and 9.6\% off the anomalies. The contrast between mirror-image lines is the one found for the
+field of the patch in Supplementary Note~\ref{note:3}: the anomaly whose grazing wave has crossed more
+of the sail is both the stronger one on the patch and the one fed from farther away.
+
+Large shares are concentrated near the anomalies but are not confined to them. Of the cells with
+$\eta>50\%$, 93\% lie within $50\nm$ of a line (median distance $17\nm$); the nearest line is
+\order{-2}{\pm1} for 43\% of them, \order{-2}{0} for 42\%, \order{-1}{\pm2} for 9\% and
+\order{2}{0} for 2\%. The cells at least $50\nm$ from every line, 46\% of the map, have a median share
+of 3.2\%, a 99th percentile of 38\% and a maximum of 80\%.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Far share $\eta$ along the Rayleigh anomalies of mirror-image orders.}
+``All'': the cells within $10\nm$ in $d$ of the line. ``Isolated'': those of them for which no other
+line lies within $20\nm$. Shares in percent; the last column is the ratio of the medians of the two
+orders of each pair (all cells; isolated cells).}
+\label{tab:note5:lines}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & All & \multicolumn{4}{c}{Isolated} & \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-6}
+Order & Median & Cells & Median & 90th percentile & Maximum & Ratio of medians\\
+\midrule
+\order{-2}{0} & 25.1 & 3044 & 30.2 & 51.4 & 74.3 & \\
+\order{2}{0} & 3.5 & 3044 & 2.8 & 18.2 & 43.7 & 7.2; 10.7\\
+\midrule
+\order{-2}{\pm1} & 29.0 & 2991 & 33.5 & 51.9 & 78.2 & \\
+\order{2}{\pm1} & 1.9 & 2991 & 1.8 & 10.1 & 33.7 & 15.2; 18.5\\
+\midrule
+\order{-1}{\pm2} & 7.6 & 3423 & 9.4 & 22.0 & 56.9 & \\
+\order{1}{\pm2} & 3.5 & 3423 & 3.6 & 15.3 & 32.4 & 2.2; 2.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the quoted numbers represent.}
+The ``83\%'' of the main text is the maximum of $\eta$ over the map, 82.8\%, and the ``4\%'' is its
+median, 4.4\%. Four properties of the measure bear on their reading.
+\begin{itemize}
+\item \emph{It is an extreme value.} The maximum is reached in one cell. Typical values near the
+\order{-2}{0} and \order{-2}{\pm1} lines are the medians of
+Supplementary Table~\ref{tab:note5:lines}, 25--34\%; 1.15\% of the map exceeds 50\%.
+\item \emph{It refers to the rescattered field alone.} The incident beam is not counted in
+Eq.~(\ref{eq:note5:share}). Counted against the total field, beam included, the far thrusters
+contribute an energy fraction $\varphi$ between $-36.0\%$ and $+30.5\%$, with a median of 0.2\% and a
+median magnitude of 2.2\%; $|\varphi|$ exceeds 15\% on 1\% of the map
+(Supplementary Fig.~\ref{fig:note5:far40um}, left).
+\item \emph{It compares intensities of the two parts, not their contributions to the sum.} The
+denominator of Eq.~(\ref{eq:note5:share}) is the sum of the squared magnitudes of the far and near
+parts and omits their interference. The share therefore states how strong the far part is relative
+to the near part at each thruster; it is not the fraction of $|\ehat\cdot\vect{E}_{\mathrm{sca},i}|^{2}$
+that would be removed with the far thrusters. The additive measure is $\varphi$.
+\item \emph{It is an average over the patch and over the two polarizations, at one cutoff.} For a
+single polarization the share reaches 94.6\% ($\ehat=\uvec{x}$) and 98.4\% ($\ehat=\uvec{y}$), in cells
+where the other polarization gives 31.5\% and 21.4\%; the medians are 3.9\% and 2.7\%. All numbers
+refer to the cutoff $\ell=40\um$ and to the patch of Fig.~4c.
+\end{itemize}

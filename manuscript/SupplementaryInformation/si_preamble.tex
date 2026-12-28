@@ -1,0 +1,43 @@
+% Preamble shared by SI.tex and by the per-note test wrappers.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+% Numbering: Supplementary Notes 1, 2, ...; figures, tables and equations S1, S2, ...
+\newcounter{suppnote}
+\newcommand{\suppnote}[1]{\clearpage\refstepcounter{suppnote}%
+  \section*{Supplementary Note \thesuppnote: #1}%
+  \addcontentsline{toc}{section}{Supplementary Note \thesuppnote: #1}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\figurename}{Supplementary Fig.}
+\renewcommand{\tablename}{Supplementary Table}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+% Macros
+\newcommand{\um}{\ensuremath{\,\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\,\mathrm{nm}}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\uvec}[1]{\hat{\mathbf{#1}}}
+\newcommand{\at}{\tilde{\alpha}}
+\newcommand{\ehat}{\hat{\mathbf e}}
+\newcommand{\nhat}{\hat{\bm n}}
+\newcommand{\Frec}{\mathbf{F}_{\mathrm{rec}}}
+\newcommand{\Fext}{\mathbf{F}_{\mathrm{ext}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\order}[2]{\ensuremath{(#1,#2)}}

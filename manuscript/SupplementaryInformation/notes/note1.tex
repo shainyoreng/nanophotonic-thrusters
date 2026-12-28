@@ -1,0 +1,246 @@
+\suppnote{Dipole polarizabilities of the silicon disk}\label{note:1}
+
+This Note supports the paragraph ``Disk polarizabilities'' of the Methods and Table~1 of the main text. It
+specifies the thruster and the material data, describes the finite-element calculation of its transition
+matrix, defines how the four polarizabilities are read from it, and reports the numerical convergence, the
+independent checks, and the spectral position of the operating wavelength. All numbers are produced by
+\texttt{SupplementaryNote1/analyze\_polarizabilities.py}.
+
+\paragraph{Thruster and material.}
+The thruster is a circular disk of crystalline silicon in vacuum, of radius $r=165.4853\nm$ and height
+$h=204.9861\nm$ (Supplementary Fig.~\ref{fig:note1:geometry}a); the main text quotes these as $165.5\nm$
+and $205\nm$. Its volume is $V=\pi r^2h=17.64\times10^{6}\nm^3$. The vacuum wavelength is
+$\lambda_0=1064\nm$, $k=2\pi/\lambda_0$, and the time dependence is $e^{-\ii\omega t}$. The
+refractive index is taken from the tabulated data of Green and Keevers~\cite{Green1995}, with the real part
+interpolated linearly and the absorption coefficient log-linearly between the tabulated wavelengths, which
+gives $n_\mathrm{Si}=3.5498+8.24\times10^{-5}\,\ii$ at $\lambda_0$. All results of this Note and all
+polarizabilities used in the paper refer to this value.
+
+\begin{figure}[t]
+\centering
+\includegraphics{../SupplementaryNote1/Results/fig_geometry.pdf}
+\caption{\textbf{Thruster and computational domain.} \textbf{a} Cross-section of the silicon disk through
+its symmetry axis $\nhat$. The dipole response is referred to the disk center (dot) and distinguishes the
+directions perpendicular ($\perp$) and parallel ($\parallel$) to the axis. \textbf{b} Meridian half-plane
+$(\rho,z)$ of the axisymmetric finite-element model for the reference setting: the disk, a vacuum region,
+and a spherical perfectly matched layer (PML) terminated by a perfect conductor. Drawn to scale.}
+\label{fig:note1:geometry}
+\end{figure}
+
+\paragraph{Transition matrix.}
+The disk is characterized by its transition matrix $T$~\cite{Waterman1965,Mishchenko2002}, which relates
+the coefficients $a_n$ of the incident field in regular vector spherical wave functions
+$\boldsymbol{\Psi}^{(1)}_n$ to the coefficients $b_n$ of the scattered field in outgoing ones, $b=Ta$. The
+index $n=(\tau,l,m)$ collects the type ($\tau=1$ electric, $\tau=0$ magnetic), the multipole order $l$,
+and the azimuthal number $m$. We use the wave functions and the normalization of
+Ref.~\cite{Egel2021}, in which a sphere has $T=-a_l$ for $\tau=1$ and $T=-b_l$ for $\tau=0$, with $a_l$,
+$b_l$ the Mie coefficients~\cite{Bohren1983}. The origin is the center of the disk, the polar axis is
+$\nhat$, and all orders $l\le5$ are retained (a $70\times70$ matrix).
+
+\paragraph{Finite-element method.}
+Because the disk is a body of revolution, the fields separate into azimuthal harmonics
+$e^{\ii m\varphi}$, and each $m$ requires only a two-dimensional problem in the meridian
+half-plane~\cite{Lacoste2000,Greenwood1999}. For each $m=0,\dots,5$ we solve for the scattered field
+$\vect{E}_\mathrm{s}$,
+\begin{equation}
+\nabla\times\nabla\times\vect{E}_\mathrm{s}-k^2\varepsilon\,\vect{E}_\mathrm{s}
+=k^2(\varepsilon-1)\,\vect{E}_\mathrm{inc},
+\label{eq:note1:pde}
+\end{equation}
+with $\varepsilon=n_\mathrm{Si}^2$ inside the disk and $\varepsilon=1$ outside, taking as
+$\vect{E}_\mathrm{inc}$ one regular wave $\boldsymbol{\Psi}^{(1)}_{\tau lm}$ at a time. The meridional
+components $(E_\rho,E_z)$ are discretized with curl-conforming (N\'ed\'elec) elements of order $p$ and the
+azimuthal component, through $\rho E_\varphi$, with nodal elements of order $p+1$ on a triangular mesh with
+curved elements of order $p$, refined toward the two edges of the disk. The vacuum region is a sphere that
+extends a distance $g$ beyond the circumscribed sphere of the disk (radius $194.7\nm$) and is surrounded by
+a spherical perfectly matched layer~\cite{Berenger1994} of thickness $d_\mathrm{PML}$, implemented as the
+complex radial stretching $s(\xi)=1+\ii\sigma\xi^2$ with $\sigma=10$ and $\xi$ the depth in the layer
+divided by $d_\mathrm{PML}$, and backed by a perfect conductor
+(Supplementary Fig.~\ref{fig:note1:geometry}b). The linear systems are solved with a sparse direct
+solver. The implementation uses NGSolve~\cite{Schoberl2014}.
+
+The column of $T$ belonging to the incident wave $n$ follows from the total field
+$\vect{E}=\vect{E}_\mathrm{inc}+\vect{E}_\mathrm{s}$ inside the disk through the volume integral
+\begin{equation}
+T_{n'n}=\frac{\ii k^3}{\pi}\int_V(\varepsilon-1)\,\bar{\boldsymbol{\Psi}}_{n'}\cdot\vect{E}\,\dd V,
+\qquad\bar{\boldsymbol{\Psi}}_{\tau lm}=\boldsymbol{\Psi}^{(1)}_{\tau,l,-m},
+\label{eq:note1:volume}
+\end{equation}
+which is exact for the solution of Eq.~\eqref{eq:note1:pde} and avoids evaluating the scattered field in
+the vacuum region. Three settings of the discretization are used (Supplementary
+Table~\ref{tab:note1:settings}). The values of Table~1 of the main text are those of the reference setting.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Settings of the finite-element model.} Polynomial order $p$, largest element size in the
+silicon, in the vacuum region and the PML, and at the edges of the disk, width $g$ of the vacuum region,
+thickness $d_\mathrm{PML}$ of the PML, and run time for all $m$ on one processor core. Lengths in nm.}
+\label{tab:note1:settings}
+\small
+\begin{tabular}{l c c c c c c c}
+\toprule
+Setting & $p$ & silicon & vacuum, PML & edges & $g$ & $d_\mathrm{PML}$ & time (s) \\
+\midrule
+fast      & 3 & 50 & 160 & 6   & 100 & 500 & 1.2 \\
+accurate  & 5 & 35 & 110 & 2   & 150 & 600 & 5.0 \\
+reference & 6 & 25 & 90  & 0.3 & 300 & 900 & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{From the transition matrix to the polarizabilities.}
+The $l=1$ block of $T$ describes the response of the electric ($\tau=1$) and magnetic ($\tau=0$) dipole
+moments to the electric and magnetic fields at the origin. For the point group $D_{\infty h}$ this block
+is diagonal~\cite{Bobylev2020}, the elements with $m=\pm1$ being equal and describing the response
+perpendicular to the axis and the element with $m=0$ the response along it. In the computed matrix the
+largest off-diagonal element of the block is $5.6\times10^{-9}$. We define the normalized polarizabilities
+\begin{equation}
+\at_{e\perp}=-\ii\,T_{(1,1,\pm1)},\quad\at_{e\parallel}=-\ii\,T_{(1,1,0)},\quad
+\at_{m\perp}=-\ii\,T_{(0,1,\pm1)},\quad\at_{m\parallel}=-\ii\,T_{(0,1,0)},
+\label{eq:note1:alphatilde}
+\end{equation}
+where $T_n$ denotes the diagonal element. For a sphere, Eq.~\eqref{eq:note1:alphatilde} reduces to the
+familiar $\at_e=\ii a_1$ and $\at_m=\ii b_1$~\cite{NietoVesperinas2010}. The polarizabilities in volume
+units, $\alpha$, and those entering Eq.~(1) of the main text in SI units, with $\vect{p}=\alpha_{ee}\vect{E}$
+and $\vect{m}=\alpha_{mm}\vect{B}$, are
+\begin{equation}
+\alpha=\frac{3}{2k^3}\,\at,\qquad
+\alpha_{ee}=4\pi\varepsilon_0\,\alpha=\frac{6\pi\varepsilon_0}{k^3}\,\at,\qquad
+\alpha_{mm}=\frac{4\pi}{\mu_0}\,\alpha=\frac{6\pi}{\mu_0k^3}\,\at .
+\label{eq:note1:units}
+\end{equation}
+Supplementary Table~\ref{tab:note1:alpha} lists the four polarizabilities in all three forms; Table~1 of
+the main text lists these values to four digits (agreeing to within one unit in the last digit). Relative to the volume of the disk, $|\alpha|/V$ is
+between $0.18$ and $0.36$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Dipole polarizabilities of the thruster at $\lambda_0=1064\nm$} (reference setting).
+Normalized polarizability $\at$, its modulus and phase, polarizability volume $\alpha$, SI
+polarizabilities of Eq.~\eqref{eq:note1:units} ($\alpha_{ee}$ in $10^{-31}\,\mathrm{F\,m^2}$ for the
+electric and $\alpha_{mm}$ in $10^{-14}\,\mathrm{A\,m^2\,T^{-1}}$ for the magnetic components), and the
+quantity $\operatorname{Im}(1/\at)$ of Eq.~\eqref{eq:note1:passivity}.}
+\label{tab:note1:alpha}
+\small\setlength{\tabcolsep}{3.5pt}
+\input{../SupplementaryNote1/Results/table_polarizabilities.tex}
+\end{table}
+
+\paragraph{Radiation reaction.}
+The polarizabilities defined by Eq.~\eqref{eq:note1:alphatilde} relate the dipole moments to the incident
+field and therefore contain the reaction of the dipole's own radiation. Energy conservation requires
+\begin{equation}
+\operatorname{Im}\!\left(\frac{1}{\at}\right)\le-1,
+\qquad\text{equivalently}\qquad\operatorname{Im}\!\left(\frac{1}{\alpha}\right)\le-\frac{2k^3}{3},
+\label{eq:note1:passivity}
+\end{equation}
+with equality for a dipole that neither absorbs nor feeds other
+channels~\cite{NietoVesperinas2010}; the values $\at$ of such a dipole lie on the circle
+$|\at-\ii/2|=1/2$, and $\at=\ii$ at resonance. The four computed values give
+$\operatorname{Im}(1/\at)$ between $-1.0003$ and $-1.0015$ (Supplementary Table~\ref{tab:note1:alpha}).
+The small excess over the bound has two contributions, which we separate with the scattering matrix
+$S=1+2T$: absorption in the silicon contributes $7\times10^{-5}$ to $4\times10^{-4}$, and the power that a
+dipolar excitation of the disk radiates into multipoles of order $l\ge2$ contributes $2\times10^{-5}$ to
+$1.1\times10^{-3}$, the largest value belonging to $\at_{m\perp}$. No radiative correction is therefore to
+be added when these polarizabilities are used in Eq.~(3) of the main text. As a check of the calculation,
+the matrix computed with the absorption switched off ($n_\mathrm{Si}=3.5498$) is unitary, $S^\dagger S=1$, to
+$4\times10^{-11}$.
+
+\paragraph{Numerical convergence and independent checks.}
+We measure the difference between two transition matrices by the largest modulus of the element-wise
+difference, relative to the largest element of the reference matrix ($0.877$). The three settings of
+Supplementary Table~\ref{tab:note1:settings} agree to $1.1\times10^{-4}$ (order 3) and $8.9\times10^{-6}$
+(order 5) with the reference (Supplementary Fig.~\ref{fig:note1:convergence}a); the polarizabilities
+$\at$ change by at most $9.6\times10^{-5}$ and $7.8\times10^{-6}$, respectively. The following
+independent checks were made.
+
+\emph{Mie theory.} For silicon spheres of radius $150\nm$ and $200\nm$, the same code (setting
+``accurate'') reproduces the Mie coefficients of all orders $l\le5$ with a relative error below
+$1.2\times10^{-7}$ and $5\times10^{-8}$, respectively, and off-diagonal elements of at most $1.0\times10^{-9}$.
+
+\emph{Three-dimensional finite elements.} Transition matrices of the same disk obtained with a separate,
+fully three-dimensional finite-element calculation on two meshes differ from the reference by
+$3.1\times10^{-5}$ (coarse) and $3.6\times10^{-7}$ (fine). Only the resulting matrices of this calculation
+are deposited with the code of this Note.
+
+\emph{Extended boundary condition method.} The null-field method~\cite{Waterman1965} in the
+implementation of Ref.~\cite{Doicu2006}, as distributed with Ref.~\cite{Egel2021}, approaches the
+reference as the expansion rank increases, from $6.5\times10^{-3}$ at rank 16 to $1.1\times10^{-3}$ at
+rank 48 (Supplementary Fig.~\ref{fig:note1:convergence}b). At rank 64 the method becomes numerically
+unstable for this flat-ended cylinder, in double and in quadruple precision. It therefore confirms the
+reference only at the level of $10^{-3}$.
+
+\emph{Commercial finite-element solver.} A three-dimensional scattered-field model in COMSOL
+Multiphysics, with a spherical PML, was solved for three plane waves (propagation along the axis, and
+perpendicular to it with the electric field along and perpendicular to the axis) on two meshes. This model
+used the nominal dimensions $r=165.5\nm$, $h=205\nm$ and the index $3.5518+8.3\times10^{-5}\,\ii$. The
+electric and magnetic dipole moments of the induced polarization, evaluated with the exact
+expressions of Ref.~\cite{Alaee2018}, agree with those predicted by the reference transition matrix for
+the same plane waves to within $1.23\%$ on the finer mesh ($0.27$--$0.45\%$ for the electric and
+$0.41$--$1.23\%$ for the magnetic moments; the two meshes differ by at most $0.35\%$), and the scattering
+cross sections agree to within $0.8\%$. From the dispersion of the polarizabilities, the difference of
+$0.002$ in the index alone is estimated to change $\at$ by $0.2$--$0.8\%$, so the remaining difference is
+comparable to what the different material data, the nominal dimensions and the mesh ($0.35\%$) account for. We note that the moments induced by a plane wave are not
+identical to $\alpha\vect{E}$ and $\alpha\vect{B}$ with the fields at the center; this difference belongs to
+the validity of the dipole description and is quantified in Supplementary Note~\ref{note:2}.
+
+\begin{figure}[t]
+\centering
+\includegraphics{../SupplementaryNote1/Results/fig_convergence.pdf}
+\caption{\textbf{Convergence and independent checks of the transition matrix.} \textbf{a} Largest
+element-wise difference from the reference matrix $T_\mathrm{ref}$ (axisymmetric finite elements, order
+6), relative to its largest element, for the two coarser settings of the same method, for the
+three-dimensional finite-element calculation on two meshes, and for the extended boundary condition method
+(EBCM) at three expansion ranks. \textbf{b} The same quantity for the EBCM as a function of the expansion
+rank, in double and quadruple precision. Crosses mark the rank at which the method is unstable.}
+\label{fig:note1:convergence}
+\end{figure}
+
+\paragraph{Spectral position of the operating wavelength.}
+Supplementary Fig.~\ref{fig:note1:spectrum} shows the four polarizabilities between $900\nm$ and
+$1300\nm$ (setting ``fast'', $l\le4$, steps of $5\nm$, with the dispersion of
+Ref.~\cite{Green1995}). A dipole resonance corresponds to $\operatorname{Re}\at=0$ with
+$\operatorname{Im}\at\approx1$. The in-plane electric resonance lies at $952\nm$, the in-plane magnetic
+resonance at $1095\nm$ and the axial magnetic resonance at $1232\nm$; the axial electric resonance lies
+below $900\nm$. The operating wavelength thus falls between the in-plane electric and magnetic
+resonances, so that $\operatorname{Re}\at>0$ for both electric and $\operatorname{Re}\at<0$ for both
+magnetic components (Supplementary Table~\ref{tab:note1:alpha}), and electric and magnetic dipoles of
+comparable strength and different phase are excited together~\cite{Bobylev2020}. In the complex plane the
+polarizabilities follow the circle of Eq.~\eqref{eq:note1:passivity}
+(Supplementary Fig.~\ref{fig:note1:spectrum}c); $\at_{e\perp}$ leaves it toward the short-wavelength end,
+where the disk radiates an increasing share into quadrupoles. At $\lambda_0$ and normal incidence the
+extinction cross section is $0.723\um^2$, $8.4$ times the geometric cross section $\pi r^2$; absorption
+accounts for $0.02\%$ of it, and multipoles with $l\ge2$ carry $0.25\%$ of the scattered power
+(Supplementary Note~\ref{note:2}).
+
+\begin{figure}[t]
+\centering
+\includegraphics{../SupplementaryNote1/Results/fig_spectrum.pdf}
+\caption{\textbf{Polarizabilities and scattering around the operating wavelength.} \textbf{a},
+\textbf{b} Imaginary and real parts of the four normalized polarizabilities versus vacuum wavelength.
+The dotted line marks $\lambda_0=1064\nm$ and the circles the values of Supplementary
+Table~\ref{tab:note1:alpha}. \textbf{c} The same data in the complex plane. The gray circle is the locus
+of a dipole without absorption, Eq.~\eqref{eq:note1:passivity}. \textbf{d} Scattering cross section at
+normal incidence and its electric-dipole, magnetic-dipole and quadrupole parts.}
+\label{fig:note1:spectrum}
+\end{figure}
+
+\paragraph{Values used in the sail simulations.}
+The coupled-dipole calculations of the paper use the polarizability volumes rounded to three significant
+figures (Supplementary Table~\ref{tab:note1:simulation}). These differ from the values of
+Supplementary Table~\ref{tab:note1:alpha} by $0.07$--$0.16\%$ (for the imaginary part of
+$\alpha_{e\parallel}$, $2.0750$, the value $2.08$ is used). After rounding, $\operatorname{Im}(1/\at)$
+lies between $-1.0022$ and $-0.9976$: for two components it exceeds the bound of
+Eq.~\eqref{eq:note1:passivity} by $0.06\%$ and $0.24\%$, which corresponds to a gain of the same relative
+size in the extinction of that dipole and is of the order of the rounding itself. The force on a single
+thruster changes by at most $0.09\%$ (Supplementary Note~\ref{note:2}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Polarizabilities used in the sail simulations.} Polarizability volumes rounded to three
+significant figures, the corresponding normalized polarizabilities, the relative deviation
+$|\alpha-\alpha_\mathrm{ref}|/|\alpha_\mathrm{ref}|$ from Supplementary Table~\ref{tab:note1:alpha}, and
+$\operatorname{Im}(1/\at)$.}
+\label{tab:note1:simulation}
+\small
+\input{../SupplementaryNote1/Results/table_simulation_values.tex}
+\end{table}
