@@ -93,7 +93,7 @@ def schematic(a):
     a.text(1.30, -1.25, r"$x$", va="center")
     arrow((0.80, -1.25), (0.80, -0.80))
     a.text(0.80, -0.76, r"$z$", ha="center", va="bottom")
-    a.set_xlim(-1.25, 1.45)
+    a.set_xlim(-1.40, 1.80)
     a.set_ylim(-3.1, 1.8)
     a.set_aspect("equal")
     a.axis("off")
@@ -103,26 +103,32 @@ def fig_forces(d):
     TH, CHI = d["TH"], list(d["CHI"])
     jp, js_ = CHI.index(0.0), CHI.index(90.0)
     cm = comsol_points()
-    fig = plt.figure(figsize=(WIDTH, 4.9))
-    gs = fig.add_gridspec(3, 3, width_ratios=[0.60, 1, 1], wspace=0.40, hspace=0.12)
-    a0 = fig.add_subplot(gs[0:2, 0])
+    fig = plt.figure(figsize=(WIDTH, 4.6))
+    outer = fig.add_gridspec(1, 2, width_ratios=[0.24, 1], wspace=0.27)
+    gs = outer[1].subgridspec(3, 3, wspace=0.12, hspace=0.12)
+    a0 = fig.add_subplot(outer[0])
     schematic(a0)
+    a0.set_anchor((0.5, 0.80))
     a0.text(0.0, 0.97, "a", transform=a0.transAxes, fontweight="bold", fontsize=9, ha="left", va="top")
     rows = [(d["ext"], d["ext_d"], r"$\sigma_\mathrm{ext}$ [$\mu$m$^2$]", 0),
             (d["F"][..., 2], d["F_d"][..., 2], r"$F_z\,c/I_0$ [$\mu$m$^2$]", 2),
             (d["F"][..., 0], d["F_d"][..., 0], r"$F_x\,c/I_0$ [$\mu$m$^2$]", 1)]
-    letters = iter("bcdefg")
+    # columns: the two principal polarizations and unpolarized light, which is their average
+    cols = (((jp,), (0,), "$\\chi=0$\n($\\mathbf{E}$ in the plane of tilt)"),
+            ((js_,), (90,), "$\\chi=90^\\circ$\n($\\mathbf{E}$ perpendicular to it)"),
+            ((jp, js_), (0, 90), "unpolarized\n(average of the two)"))
+    letters = iter("bcdefghij")
     for r_, (X, Xd, yl, ic) in enumerate(rows):
-        for c_, (j, chi, ttl) in enumerate(((jp, 0, r"$\chi=0$ ($\mathbf{E}$ in the plane of tilt)"),
-                                            (js_, 90, r"$\chi=90^\circ$ ($\mathbf{E}$ perpendicular to it)"))):
-            a = fig.add_subplot(gs[r_, c_ + 1])
-            a.plot(TH, X[:, j] * U, color="black", label="full wave ($T$-matrix)")
-            a.plot(TH, Xd[:, j] * U, color=VERM, ls="--", label="dipole model")
-            xs = sorted(t for (t, p) in cm if p == chi)
-            a.plot(xs, [cm[(t, chi)][ic] for t in xs], "o", mfc="white", mec=BLUE, mew=1.0, ms=4.5, label="COMSOL", zorder=5,
-                   clip_on=False)
+        for c_, (js, chis, ttl) in enumerate(cols):
+            a = fig.add_subplot(gs[r_, c_])
+            a.plot(TH, X[:, js].mean(axis=1) * U, color="black", label="full wave")
+            a.plot(TH, Xd[:, js].mean(axis=1) * U, color=VERM, ls="--", label="dipole model")
+            xs = sorted(t for (t, p) in cm if p == chis[0] and all((t, q) in cm for q in chis))
+            a.plot(xs, [np.mean([cm[(t, q)][ic] for q in chis]) for t in xs], "o", mfc="white", mec=BLUE, mew=1.0, ms=4.0,
+                   label="COMSOL", zorder=5, clip_on=False)
             a.set_xlim(0, 90)
-            a.set_xticks(np.arange(0, 91, 15))
+            a.set_xticks(np.arange(0, 91, 30))
+            a.set_xticks(np.arange(15, 90, 30), minor=True)
             if r_ == 0:
                 a.set_title(ttl)
                 a.set_ylim(0.40, 0.80)
@@ -136,10 +142,12 @@ def fig_forces(d):
                 a.set_xticklabels([])
             if c_ == 0:
                 a.set_ylabel(yl)
-            a.text(0.965, 0.93 if r_ < 2 else 0.14, next(letters), transform=a.transAxes, fontweight="bold", fontsize=9, ha="right",
+            else:
+                a.set_yticklabels([])
+            a.text(0.955, 0.93 if r_ < 2 else 0.14, next(letters), transform=a.transAxes, fontweight="bold", fontsize=9, ha="right",
                    va="top")
             if r_ == 0 and c_ == 0:
-                a.legend(frameon=False, loc="lower left", handlelength=2.2)
+                a.legend(frameon=False, loc="lower left", handlelength=1.8, borderpad=0.2, borderaxespad=0.3)
     save(fig, "fig_forces")
 
 
