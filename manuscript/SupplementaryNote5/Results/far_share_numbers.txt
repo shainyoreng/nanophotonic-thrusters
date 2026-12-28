@@ -1,0 +1,49 @@
+Supplementary Note 5: light rescattered onto the patch from thrusters more than 40 um away (far_share_statistics.py)
+data: fig4r50_far40um_share_l50r10_unpolcorr_theta30.npz (401 lattice constants in the file); used: 361 lattice constants d = 1.8000..2.7000 um x 601 tilts beta = -15.00..15.00 deg = 216961 cells
+patch: centre (x, y) = (-0.5 R, 0), radius 10 um, R = 50 um; 41..97 thrusters (depends on d)
+far thrusters (in-plane distance > 40 um), per patch thruster, mean over the patch: 534..1195; as a fraction of the other N - 1 thrusters of the sail: 48.5..50.1 % (N = 1084..2416)
+cutoff: 40 um = 37.6 wavelengths = 14.8..22.2 lattice constants = 0.8 R; patch diameter 20 um
+share: per patch thruster |r_far|^2 / (|r_far|^2 + |r_near|^2), r = (E_part . e)/(E_inc . e) of the rescattered field, mean over the patch thrusters, then mean of the two polarizations [%]
+decomposition check, max over lattice constants and tilts of |1 + sum_g r_g - f_E| / max |f_E|: E along x 1.39e-04, E along y 1.84e-04 (mean of the two, as stored: 1.45e-04)
+
+A. DISTRIBUTION OVER THE MAP (polarization-averaged share)
+  median 4.44 %   mean 9.35 %   min 0.32 %   max 82.82 %
+  25th / 75th / 90th / 99th percentile: 2.16 / 11.40 / 25.8 / 51.4 %
+  fraction of the map above 25 %: 10.50 %;  above 50 %: 1.15 % (2490 cells);  above 75 %: 0.039 % (84 cells)
+  maximum at d = 2.2125 um, beta = +1.30 deg; nearest anomaly (-2,0) at d = 2.1774 um, 35 nm away (d - d_RA = +35 nm); the two polarizations there: E along x 81.5 %, E along y 84.1 %
+  one polarization, E along x: median 3.95 %, max 94.6 % at d = 2.0025 um, beta = -13.25 deg (the other polarization there: 31.5 %)
+  one polarization, E along y: median 2.74 %, max 98.4 % at d = 2.4525 um, beta = +2.85 deg (the other polarization there: 21.4 %)
+
+B. NEAR AND AWAY FROM THE RAYLEIGH ANOMALIES (distance in d at fixed beta to the nearest line, |m| <= 6, 0 <= n <= 6)
+  within 10 nm of a line: 13.8 % of the map, median share 5.71 %
+  at least 50 nm from every line: 45.8 % of the map, median share 3.21 %, 99th percentile 38.2 %, max 80.1 %
+  cells with share > 50 %: median distance to the nearest line 17 nm; 93 % of them within 50 nm of a line; nearest line: (-2,+-1) 43 %, (-2,0) 42 %, (-1,+-2) 9 %, (2,0) 2 %
+
+C. ALONG INDIVIDUAL ANOMALIES: cells within 10 nm of the line (all), and those with no other line within 20 nm (isolated); mirror-image orders side by side
+  order        cells   median [%]   |  isolated cells   median [%]   90th pct [%]   max [%]
+  (-2,0)        3648       25.1     |        3044           30.2          51.4       74.3
+  (2,0)         3648        3.5     |        3044            2.8          18.2       43.7
+  (-2,+-1)      3612       29.0     |        2991           33.5          51.9       78.2
+  (2,+-1)       3612        1.9     |        2991            1.8          10.1       33.7
+  (-1,+-2)      4456        7.6     |        3423            9.4          22.0       56.9
+  (1,+-2)       4456        3.5     |        3423            3.6          15.3       32.4
+  ratio of medians (-2,0) / (2,0): 7.2 (all), 10.7 (isolated)
+  ratio of medians (-2,+-1) / (2,+-1): 15.2 (all), 18.5 (isolated)
+  ratio of medians (-1,+-2) / (1,+-2): 2.2 (all), 2.6 (isolated)
+
+D. SHARE ACROSS THE LINES (figure panel b): bins of d - d_RA, cells with every other line at least 30 nm away; median [25th, 75th percentile] in %
+  (-2,0): -60..-50 nm: 5.7 [2.4, 13.6]; -50..-40 nm: 4.9 [2.7, 16.3]; -40..-30 nm: 7.3 [3.7, 19.7]; -30..-20 nm: 12.6 [5.4, 28.8]; -20..-10 nm: 22.2 [9.6, 35.5]; -10..+0 nm: 28.6 [16.4, 40.8]; +0..+10 nm: 36.5 [21.9, 45.5]; +10..+20 nm: 33.1 [21.2, 44.8]; +20..+30 nm: 26.8 [15.4, 43.0]; +30..+40 nm: 18.4 [10.2, 34.9]; +40..+50 nm: 13.4 [6.1, 24.8]; +50..+60 nm: 7.6 [3.9, 23.9]
+    largest median 36.5 % in the bin centred at +5 nm; smallest 4.9 %
+  (2,0): -60..-50 nm: 3.5 [1.8, 7.5]; -50..-40 nm: 2.8 [1.7, 7.0]; -40..-30 nm: 2.6 [1.6, 6.9]; -30..-20 nm: 2.4 [1.6, 6.5]; -20..-10 nm: 2.4 [1.6, 5.8]; -10..+0 nm: 2.6 [1.7, 6.3]; +0..+10 nm: 2.7 [1.6, 6.5]; +10..+20 nm: 3.3 [1.6, 7.4]; +20..+30 nm: 4.1 [1.7, 9.0]; +30..+40 nm: 4.6 [1.9, 9.6]; +40..+50 nm: 4.5 [2.1, 10.9]; +50..+60 nm: 4.9 [2.2, 13.8]
+    largest median 4.9 % in the bin centred at +55 nm; smallest 2.4 %
+
+E. THE CASES OF FIG. 4d (share at the grid cell)
+  beta =  +6.15 deg, d = 2.3825 um (on (-2,0)): 31.5 %
+  beta =  -3.65 deg, d = 2.0000 um (on (-2,0)): 19.3 %
+  beta =  +3.65 deg, d = 2.0000 um (on (2,0)): 1.5 %
+  beta =  -6.15 deg, d = 2.3825 um (on (2,0)): 6.7 %
+  beta = +11.55 deg, d = 2.2875 um (off anomaly): 5.1 %
+  beta =  +0.00 deg, d = 2.2500 um (off anomaly): 9.6 %
+
+F. ENERGY FRACTION (left-hand map): f = sum_i Re(E_far,i . conj E_i) / sum_i |E_i|^2 over the patch, E the total field (beam included), all components; polarization average
+  range -36.0..30.5 %, median 0.15 %, median of |f| 2.16 %, 99th percentile of |f| 15.0 %

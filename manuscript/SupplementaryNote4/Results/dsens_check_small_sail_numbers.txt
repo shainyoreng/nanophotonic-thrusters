@@ -1,0 +1,31 @@
+lattice_sensitivity check: R = 8 um, d = 2 um, beta = 3.65 deg, thrusters tilted 30 deg inward, w0 = 300 um
+
+polarization 0 deg, N = 48
+  1. R dG/dR G_EE: analytic vs numeric dilation, max rel diff 1.6e-09
+  1. R dG/dR G_cross: analytic vs numeric dilation, max rel diff 1.6e-09
+  2. p re-solved vs cda_solver.solve_cda: max rel diff 1.6e-09
+  3. E_sca from dipoles vs Green's product: max rel diff 2.5e-09
+  4. fixed thruster set, central difference vs analytic d/da (max |diff| / max |analytic|):
+       h =  5.00 nm: 3.09e-03
+       h =  2.50 nm: 7.75e-04   ratio to previous 3.99
+       h =  1.25 nm: 1.94e-04   ratio to previous 4.00
+     max |dE_sca/da . e| / |E_inc . e| = 5.87 /um
+  5. thruster set re-drawn at each lattice constant (fixed sail radius), same difference:
+       h =  5.00 nm: N = 48 / 44, 44 matched; max |diff| / max |analytic| = 2.23e+00
+       h =  2.50 nm: N = 48 / 44, 44 matched; max |diff| / max |analytic| = 4.51e+00
+       h =  1.25 nm: N = 48 / 44, 44 matched; max |diff| / max |analytic| = 9.07e+00
+
+polarization 90 deg, N = 48
+  1. R dG/dR G_EE: analytic vs numeric dilation, max rel diff 1.6e-09
+  1. R dG/dR G_cross: analytic vs numeric dilation, max rel diff 1.6e-09
+  2. p re-solved vs cda_solver.solve_cda: max rel diff 1.9e-09
+  3. E_sca from dipoles vs Green's product: max rel diff 1.1e-08
+  4. fixed thruster set, central difference vs analytic d/da (max |diff| / max |analytic|):
+       h =  5.00 nm: 3.64e-03
+       h =  2.50 nm: 9.10e-04   ratio to previous 4.00
+       h =  1.25 nm: 2.28e-04   ratio to previous 4.00
+     max |dE_sca/da . e| / |E_inc . e| = 5.82 /um
+  5. thruster set re-drawn at each lattice constant (fixed sail radius), same difference:
+       h =  5.00 nm: N = 48 / 44, 44 matched; max |diff| / max |analytic| = 3.44e+00
+       h =  2.50 nm: N = 48 / 44, 44 matched; max |diff| / max |analytic| = 6.99e+00
+       h =  1.25 nm: N = 48 / 44, 44 matched; max |diff| / max |analytic| = 1.41e+01

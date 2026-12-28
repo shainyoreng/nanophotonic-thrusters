@@ -1,0 +1,58 @@
+Supplementary Note 4: exact d/dd of the coupled-dipole solution against fixed-set central differences, full sail (dsens_full_sail_comparison.py)
+data: fig4r50_dsens_unpolcorr_theta30.npz; unit % per nm of d (stored value [1/m] x 1e-07); R = 50 um
+per thruster: s_i = d(E_sca,i . e)/dd / (E_inc,i . e), complex, one per incident polarization (0: E along x, 90: E along y)
+curve of Fig. 4d: mean over the two polarizations of |s_i|, then mean over the thrusters of each column x = const
+FD_h: central difference of two complete solutions at d -+ h, same thrusters; Richardson = (4 FD_2.5 - FD_5)/3
+
+finite-difference steps in the file: 5 nm, 2.5 nm; polarizations [0, 90] deg
+
+A. PER THRUSTER (complex): max_i |FD - exact| / max_i |exact|, and the same with the root-mean-square over the thrusters
+  beta =  +6.15 deg, d = 2.3825 um (on (-2,0)): N = 1368
+    pol  0: max |exact| =  1.039 %/nm;  max: FD 5 nm 0.0858, FD 2.5 nm 0.0232 (ratio 3.70), Richardson 3.19e-03;  rms: 0.0856, 0.0229 (ratio 3.74), 2.44e-03;  dipoles re-solved vs stored 2.4e-05
+    pol 90: max |exact| =  3.414 %/nm;  max: FD 5 nm 0.0940, FD 2.5 nm 0.0243 (ratio 3.87), Richardson 1.20e-03;  rms: 0.0573, 0.0147 (ratio 3.90), 7.18e-04;  dipoles re-solved vs stored 3.2e-05
+  beta =  -3.65 deg, d = 2.0000 um (on (-2,0)): N = 1952
+    pol  0: max |exact| =  1.378 %/nm;  max: FD 5 nm 0.1108, FD 2.5 nm 0.0301 (ratio 3.69), Richardson 3.74e-03;  rms: 0.0988, 0.0261 (ratio 3.79), 2.29e-03;  dipoles re-solved vs stored 2.5e-05
+    pol 90: max |exact| =  6.109 %/nm;  max: FD 5 nm 0.1423, FD 2.5 nm 0.0375 (ratio 3.79), Richardson 2.71e-03;  rms: 0.0896, 0.0233 (ratio 3.84), 1.38e-03;  dipoles re-solved vs stored 4.6e-05
+  beta =  +3.65 deg, d = 2.0000 um (on (2,0)): N = 1952
+    pol  0: max |exact| =  1.378 %/nm;  max: FD 5 nm 0.1107, FD 2.5 nm 0.0300 (ratio 3.69), Richardson 3.29e-03;  rms: 0.0988, 0.0261 (ratio 3.79), 2.15e-03;  dipoles re-solved vs stored 1.1e-05
+    pol 90: max |exact| =  6.109 %/nm;  max: FD 5 nm 0.1423, FD 2.5 nm 0.0375 (ratio 3.79), Richardson 2.65e-03;  rms: 0.0896, 0.0233 (ratio 3.84), 1.38e-03;  dipoles re-solved vs stored 3.0e-05
+  beta =  -6.15 deg, d = 2.3825 um (on (2,0)): N = 1368
+    pol  0: max |exact| =  1.039 %/nm;  max: FD 5 nm 0.0857, FD 2.5 nm 0.0231 (ratio 3.71), Richardson 2.48e-03;  rms: 0.0856, 0.0229 (ratio 3.74), 2.28e-03;  dipoles re-solved vs stored 8.6e-06
+    pol 90: max |exact| =  3.414 %/nm;  max: FD 5 nm 0.0940, FD 2.5 nm 0.0241 (ratio 3.89), Richardson 1.11e-03;  rms: 0.0573, 0.0147 (ratio 3.90), 6.66e-04;  dipoles re-solved vs stored 1.9e-05
+  beta = +11.55 deg, d = 2.2875 um (off anomaly): N = 1488
+    pol  0: max |exact| =  1.390 %/nm;  max: FD 5 nm 0.0756, FD 2.5 nm 0.0201 (ratio 3.76), Richardson 1.97e-03;  rms: 0.0729, 0.0190 (ratio 3.83), 1.61e-03;  dipoles re-solved vs stored 3.7e-05
+    pol 90: max |exact| =  0.742 %/nm;  max: FD 5 nm 0.0731, FD 2.5 nm 0.0199 (ratio 3.68), Richardson 2.91e-03;  rms: 0.0665, 0.0176 (ratio 3.77), 2.60e-03;  dipoles re-solved vs stored 2.9e-05
+  beta =  +0.00 deg, d = 2.2500 um (off anomaly): N = 1564
+    pol  0: max |exact| =  1.218 %/nm;  max: FD 5 nm 0.0837, FD 2.5 nm 0.0224 (ratio 3.73), Richardson 2.71e-03;  rms: 0.0884, 0.0235 (ratio 3.76), 2.80e-03;  dipoles re-solved vs stored 1.7e-05
+    pol 90: max |exact| =  1.218 %/nm;  max: FD 5 nm 0.0838, FD 2.5 nm 0.0223 (ratio 3.75), Richardson 2.73e-03;  rms: 0.0884, 0.0235 (ratio 3.76), 2.85e-03;  dipoles re-solved vs stored 2.1e-05
+
+B. COLUMN MEANS (the curves of Fig. 4d): max over x of |curve_FD - curve_exact| / peak of the exact curve
+   case                                                     N    peak [%/nm]  at x [um]   FD 5 nm  FD 2.5 nm  ratio  Richardson   per-thruster max (worse polarization): FD 5 nm, FD 2.5 nm, Richardson
+   beta =  +6.15 deg, d = 2.3825 um (on (-2,0))              1368     1.975      -47.6     0.087     0.022    3.89   7.8e-04      0.094, 0.024, 3.2e-03
+   beta =  -3.65 deg, d = 2.0000 um (on (-2,0))              1952     3.271      -50.0     0.134     0.036    3.78   2.3e-03      0.142, 0.038, 3.7e-03
+   beta =  +3.65 deg, d = 2.0000 um (on (2,0))               1952     3.271      +50.0     0.134     0.036    3.78   2.4e-03      0.142, 0.038, 3.3e-03
+   beta =  -6.15 deg, d = 2.3825 um (on (2,0))               1368     1.975      +47.6     0.087     0.022    3.89   7.6e-04      0.094, 0.024, 2.5e-03
+   beta = +11.55 deg, d = 2.2875 um (off anomaly)            1488     0.624      -43.5     0.045     0.012    3.84   5.3e-04      0.076, 0.020, 2.9e-03
+   beta =  +0.00 deg, d = 2.2500 um (off anomaly)            1564     0.621       +0.0     0.050     0.013    3.87   9.2e-04      0.084, 0.022, 2.7e-03
+
+   on-anomaly cases: FD 5 nm 0.087..0.134, FD 2.5 nm 0.022..0.036, Richardson 7.6e-04..2.4e-03 of the peak
+   all six cases: Richardson, column means, at most 2.4e-03 of the peak; per thruster at most 3.7e-03 of the largest value
+   all six cases: per thruster FD 5 nm at most 0.142, FD 2.5 nm at most 0.038
+   dipoles re-solved in double precision against the scan's stored (single-precision) dipoles: 8.6e-06..4.6e-05
+
+C. FIG. 4d ON THE PATCH (centre x = -25 um, radius 10 um), exact derivative [% per nm]
+   beta =  +6.15 deg, d = 2.3825 um (on (-2,0)): columns with |x - x_patch| <= 10 um: mean 1.216 (range 1.038..1.409); the 56 patch thrusters: mean 1.433; whole diameter: mean 0.788, peak 1.975 at x = -47.6 um
+   beta =  -3.65 deg, d = 2.0000 um (on (-2,0)): columns with |x - x_patch| <= 10 um: mean 2.284 (range 1.928..2.610); the 78 patch thrusters: mean 2.455; whole diameter: mean 1.511, peak 3.271 at x = -50.0 um
+   beta =  +3.65 deg, d = 2.0000 um (on (2,0)): columns with |x - x_patch| <= 10 um: mean 0.639 (range 0.443..0.840); the 78 patch thrusters: mean 0.817; whole diameter: mean 1.511, peak 3.271 at x = +50.0 um
+   beta =  -6.15 deg, d = 2.3825 um (on (2,0)): columns with |x - x_patch| <= 10 um: mean 0.292 (range 0.223..0.393); the 56 patch thrusters: mean 0.371; whole diameter: mean 0.788, peak 1.975 at x = +47.6 um
+   beta = +11.55 deg, d = 2.2875 um (off anomaly): columns with |x - x_patch| <= 10 um: mean 0.430 (range 0.353..0.500); the 61 patch thrusters: mean 0.398; whole diameter: mean 0.344, peak 0.624 at x = -43.5 um
+   beta =  +0.00 deg, d = 2.2500 um (off anomaly): columns with |x - x_patch| <= 10 um: mean 0.427 (range 0.337..0.528); the 65 patch thrusters: mean 0.455; whole diameter: mean 0.411, peak 0.621 at x = +0.0 um
+   d = 2.0000 um: (-2,0) over (2,0) on the patch: 3.58 (columns), 3.01 (patch thrusters)
+   d = 2.3825 um: (-2,0) over (2,0) on the patch: 4.17 (columns), 3.87 (patch thrusters)
+   off-anomaly curves: peak 0.624, on the patch columns 0.427..0.430
+
+D. PHASE ADDED BY A STEP h OF THE LATTICE CONSTANT BETWEEN THRUSTERS ONE SAIL DIAMETER APART, phi = k 2R h / d (leading relative error of a central difference of e^{ikR}: phi^2 / 6)
+   R = 50 um, d = 2 um, h = 5 nm: phi = 1.48 rad, phi^2/6 = 3.6e-01
+   R = 50 um, d = 2 um, h = 2.5 nm: phi = 0.74 rad, phi^2/6 = 9.1e-02
+   R = 8 um, d = 2 um, h = 5 nm: phi = 0.24 rad, phi^2/6 = 9.3e-03
+   R = 8 um, d = 2 um, h = 1.25 nm: phi = 0.06 rad, phi^2/6 = 5.8e-04

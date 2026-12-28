@@ -1,0 +1,44 @@
+Supplementary Note 3: strength of the mirror-image anomalies (mirror_anomaly_strength.py)
+sail: R = 50 um, w0 = 300 um, thruster tilt theta = 30 deg, unpolarized (mean of the two linear polarizations), lambda0 = 1064 nm
+grid: 361 lattice constants d = 1.8000..2.7000 um (step 2.5 nm), 601 tilts beta = -15.00..15.00 deg (step 0.05 deg)
+patch: 'l50r10', centre (x, y) = (-0.5 R, 0), radius 10 um, 41..97 thrusters
+map: mean over the patch thrusters of |E.e|/|E_inc.e| (key l50r10_absE), range 0.403..2.196
+orders checked for crossings: |m| <= 6, 0 <= n <= 6
+
+BASELINE (window +-10 nm, linear detrend, patch field |E.e|/|E_inc.e|, unpolarized)
+  ratio S_(-2,0)(+beta) / S_(2,0)(-beta): n = 373 tilts, beta = -10.10..10.75 deg for (-2,0)
+  median 9.458   interquartile range 4.835 .. 13.675
+  min 0.14   10th percentile 1.97   90th percentile 19.32   max 70.3   fraction of tilts with ratio > 1: 95.4 %
+  median strengths: S_(-2,0) = 0.0468, S_(2,0) = 0.0053; their ratio 8.77
+  lattice constants of the lines used: d = 1.8105..2.6159 um
+  grid spacings inside the window: 8
+  tilts with ratio < 1: 17, at beta = -1.40..-1.25 (4), -0.70..-0.55 (4), 4.05..4.05 (1), 10.25..10.45 (5), 10.65..10.75 (3)
+  tilts not used: 228 of 601; window outside the range of d: 157 (beta -15.00..-10.15, 12.10..15.00); another line within 20 nm: 71, of which 45 inside the range used
+    crossing with (0,+-2): beta -0.50..-0.30 (5), 0.30..0.50 (5)
+    crossing with (0,+-2), (2,0): beta -0.25..0.25 (11)
+    crossing with (2,+-1): beta 3.15..3.60 (10)
+    crossing with (1,+-2): beta 4.10..4.75 (14)
+    crossing with (-1,+-2): beta 10.80..11.25 (10), 11.80..12.05 (6)
+    crossing with (-1,+-2), (2,+-2): beta 11.30..11.30 (1), 11.75..11.75 (1)
+    crossing with (-1,+-2), (2,+-2), (3,0): beta 11.35..11.70 (8)
+
+ROBUSTNESS (each line: one analysis choice changed from the baseline)
+  window +-7.5 nm                                            median  9.254   IQR  4.045 .. 14.617   n = 389
+  window +-10 nm (baseline)                                  median  9.458   IQR  4.835 .. 13.675   n = 373
+  window +-15 nm                                             median  8.310   IQR  5.763 .. 10.851   n = 336
+  window +-20 nm                                             median  6.309   IQR  4.656 ..  8.255   n = 305
+  window +-30 nm                                             median  3.315   IQR  2.452 ..  4.288   n = 249
+  no linear detrend (plain peak-to-peak range)               median  2.624   IQR  1.941 ..  4.079   n = 373
+  field measure: all field components, sqrt(u/u_inc) ('absEM') median  3.769   IQR  2.374 ..  6.436   n = 373
+  field measure: magnetic field |B.b|/|B_inc.b| ('absB')     median  4.809   IQR  3.940 ..  7.721   n = 373
+  one incident polarization: E along x                       median  4.216   IQR  1.285 .. 12.172   n = 373
+  one incident polarization: E along y                       median 12.698   IQR  8.477 .. 18.436   n = 373
+  mirrored patch at (+0.5 R, 0): S_(2,0)(+beta)/S_(-2,0)(-beta) median  9.459   IQR  4.835 .. 13.675   n = 373
+  control: whole-sail torque tau_y (mirror-symmetric)        median  1.000   IQR  1.000 ..  1.000   n = 373
+    whole-sail torque: ratios between 0.99992 and 1.00004
+
+MIRROR SYMMETRY OF THE COMPUTED MAPS (x -> -x: beta -> -beta, left patch <-> right patch)
+  patch field, left patch at +beta against right patch at -beta, relative difference element by element: max 1.23e-05 (median 7.9e-07)
+  whole-sail torque, tau_y(beta) + tau_y(-beta): max / max |tau_y| = 3.1e-05
+
+EXAMPLE (figure panel a): beta = +6.15 deg for (-2,0), -6.15 deg for (2,0); line at d = 2.3833 um; S_(-2,0) = 0.0396, S_(2,0) = 0.0025, ratio 15.99

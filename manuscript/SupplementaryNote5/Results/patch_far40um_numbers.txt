@@ -1,0 +1,4 @@
+patch l50r10 (centre x = -0.5 R, radius 10 um), R = 50 um, theta = 30 deg, unpolarized; far = thrusters > 40 um away; max |1 + sum r_g - f_E| / max |f_E| = 1.45e-04
+patch thrusters 41..97; far sources per patch thruster (mean) 534..1195
+fen_far40: range -36.0..30.5 %, median 0.2 %
+ishare_far40: range 0.3..82.8 %, median 4.4 %
