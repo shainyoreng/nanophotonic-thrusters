@@ -1,0 +1,107 @@
+Supplementary Note 6 -- numbers (written by recoil_directionality.py)
+====================================================================================================
+P = max_n <F_rec.n>_H(n) / <|F_rec|>_H(n); the bars of Fig. 1c show 2P - 1.
+n*: polar angle from +z and azimuth from +x in the frame of each structure (deg).
+
+[analytic limits, evaluated with the code and the angular grids used for every structure]
+sphere: P = 0.49997 (exact 0.5); P - exact = -2.8e-05; 2P - 1 = -0.0001
+inplane: P = 0.99989 (exact 1); P - exact = -1.1e-04; 2P - 1 = 0.9998
+inplane: n* at polar angle 0.00 deg (the axis; +z and -z are equivalent)
+
+[nanophotonic thruster, unpolarized light]
+dipole model (polarizabilities of the sail simulations): P = 0.9815, 2P - 1 = 0.9630; n* at 0.00 deg from the axis
+   recoil against Fig. 1d (panel_d_scattering.scatter), largest relative difference: 0.0e+00
+dipole model (dipole block of the reference T-matrix, 1 deg scan): P = 0.9815, 2P - 1 = 0.9630
+full wave (T-matrix, l <= 5, 1 deg scan): P = 0.9938, 2P - 1 = 0.9875; n* at 0.00 deg from the axis
+full wave minus dipole model: dP = +0.0123, d(2P - 1) = +0.0246
+
+[Wu et al. type I motor, circularly polarized light]
+wavelength 830 nm; gold meshes 7 and 10 nm; 182 solves per mesh (91 directions x 2 helicities)
+helicity -1 (quoted): P = 0.8719 (7 nm), 0.8723 (10 nm); |difference| = 0.0004; 2P - 1 = 0.7439 +- 0.0007
+   n* = (-0.958, +0.028, +0.284): polar 73.5 deg, azimuth 178.3 deg; equivalent: (x, z) -> (-x, -z)
+   n* between the two meshes: 0.50 deg
+helicity +1: P = 0.8720; n* = (-0.958, +0.028, -0.284); angle to the mirror image (x -> -x) of the quoted direction: 0.00 deg
+helicity average (unpolarized light, not plotted): P = 0.9437, 2P - 1 = 0.8874
+angular sampling: P = 0.8719 with 10 deg polar steps (change -0.0000), 0.9244 with 90 deg azimuth steps (change +0.0525)
+symmetry residual of redundant solves (82 pairs), max |g F(k) - F(g k)| / mean |F|: 4.2e-03
+momentum balance, max |F - F_rec - (n/c)(P_abs + P_sca) k| / ((n/c)(P_abs + P_sca)) over all solves: 1.5e-02
+lateral force at normal incidence, |F_x|: 0.1175 (helicity +1), 0.1178 (helicity -1) pN per mW/um^2
+   mean of the two / peak of the type I curve in Fig. 2b of the source (0.146, read from the figure): 0.81
+
+[Paniagua-Domínguez et al., unpolarized light]
+wavelength 715 nm; 182 solves, 91 solved incidence directions; symmetry group of order 4
+mesh level m2: P = 0.7502, 2P - 1 = 0.5005; largest power-balance error 6.8e-03
+mesh level m1: P = 0.7489, 2P - 1 = 0.4978; largest power-balance error 1.1e-02
+   |difference| between the two finest: 0.0013 in P, 0.0026 in 2P - 1; n* shift 0.10 deg
+   n* = (-0.508, +0.000, +0.862): polar 30.5 deg, azimuth 180.0 deg (representative of 4 symmetry-equivalent directions)
+angular sampling: P = 0.7503 with 10 deg polar steps (change +0.0000), 0.7422 with 90 deg azimuth steps (change -0.0081)
+symmetry residual of redundant solves (44 pairs), max |g F(k) - F(g k)| / mean |F|: 1.9e-03
+
+[Norder et al., unpolarized light]
+wavelength 1550 nm; 290 solves, 145 solved incidence directions; symmetry group of order 2
+d = 20 nm: P = 0.6446, 2P - 1 = 0.2891; largest power-balance error 6.4e-06; N = 119980 dipoles, largest residual 1.0e-05, at most 22 iterations
+d = 25 nm: P = 0.6443, 2P - 1 = 0.2886; largest power-balance error 5.8e-06; N = 61192 dipoles, largest residual 1.0e-05, at most 21 iterations
+   |difference| between the two finest: 0.0003 in P, 0.0005 in 2P - 1; n* shift 0.00 deg
+   n* = (+0.559, -0.829, +0.000): polar 90.0 deg, azimuth 304.0 deg (representative of 2 symmetry-equivalent directions)
+angular sampling: P = 0.6445 with 10 deg polar steps (change -0.0000), 0.6490 with 90 deg azimuth steps (change +0.0044)
+symmetry residual of redundant solves (8 pairs), max |g F(k) - F(g k)| / mean |F|: 0.0e+00
+
+[Andrén et al., linear polarization, E along x]
+wavelength 1064 nm; 93 solves, 91 solved incidence directions; symmetry group of order 4
+mesh level m1: P = 0.6208, 2P - 1 = 0.2416; largest power-balance error 1.3e-02
+   single discretization
+   n* = (-0.084, +0.000, +0.996): polar 4.8 deg, azimuth 180.0 deg (representative of 4 symmetry-equivalent directions)
+angular sampling: P = 0.6182 with 10 deg polar steps (change -0.0026), 0.6216 with 90 deg azimuth steps (change +0.0008)
+symmetry residual of redundant solves (44 pairs), max |g F(k) - F(g k)| / mean |F|: 1.1e-03
+
+[Gao et al., linear polarization, E along y]
+wavelength 1064 nm; 178 solves, 177 solved incidence directions; symmetry group of order 2
+mesh level m1: P = 0.6083, 2P - 1 = 0.2166; largest power-balance error 1.8e-02
+   single discretization
+   n* = (-0.016, +0.000, +1.000): polar 0.9 deg, azimuth 180.0 deg (representative of 2 symmetry-equivalent directions)
+angular sampling: P = 0.6075 with 10 deg polar steps (change -0.0008), 0.6365 with 90 deg azimuth steps (change +0.0282)
+symmetry residual of redundant solves (72 pairs), max |g F(k) - F(g k)| / mean |F|: 2.8e-03
+
+[Srivastava et al., linear polarization, E along x]
+wavelength 1200 nm; 179 solves, 177 solved incidence directions; symmetry group of order 2
+mesh level m1: P = 0.6077, 2P - 1 = 0.2154; largest power-balance error 1.7e-02
+   single discretization
+   n* = (+0.094, +0.995, +0.023): polar 88.7 deg, azimuth 84.6 deg (representative of 2 symmetry-equivalent directions)
+angular sampling: P = 0.6071 with 10 deg polar steps (change -0.0006), 0.5590 with 90 deg azimuth steps (change -0.0487)
+symmetry residual of redundant solves (72 pairs), max |g F(k) - F(g k)| / mean |F|: 9.4e-04
+   angle between n* and the y axis (direction of the ridges): 5.6 deg
+
+[Decker et al., linear polarization, E along x]
+wavelength 1330 nm; 56 solves, 55 solved incidence directions; symmetry group of order 8
+d = 7.333 nm: P = 0.5997, 2P - 1 = 0.1993; largest power-balance error 2.0e-07; N = 102270 dipoles, largest residual 1.0e-05, at most 27 iterations
+d = 11 nm: P = 0.6000, 2P - 1 = 0.2000; largest power-balance error 2.1e-07; N = 30560 dipoles, largest residual 9.9e-06, at most 27 iterations
+   |difference| between the two finest: 0.0003 in P, 0.0007 in 2P - 1; n* shift 0.00 deg
+   n* = (+0.000, +1.000, +0.000): polar 90.0 deg, azimuth 90.0 deg (representative of 8 symmetry-equivalent directions)
+angular sampling: P = 0.5989 with 10 deg polar steps (change -0.0007), 0.6033 with 90 deg azimuth steps (change +0.0036)
+symmetry residual of redundant solves (44 pairs), max |g F(k) - F(g k)| / mean |F|: 3.0e-13
+
+[comparison with the bars printed in Fig. 1c of the main text]
+Ideal in-plane Kerker particle: 2P - 1 = 0.9998 -> 1.00; printed 1.00: agrees
+Nanophotonic thruster: 2P - 1 = 0.9630 -> 0.96; printed 0.96: agrees
+Paniagua-Domínguez et al.: 2P - 1 = 0.5005 -> 0.50; printed 0.50: agrees
+Norder et al.: 2P - 1 = 0.2891 -> 0.29; printed 0.29: agrees
+Andrén et al.: 2P - 1 = 0.2416 -> 0.24; printed 0.24: agrees
+Gao et al.: 2P - 1 = 0.2166 -> 0.22; printed 0.22: agrees
+Srivastava et al.: 2P - 1 = 0.2154 -> 0.22; printed 0.22: agrees
+Decker et al.: 2P - 1 = 0.1993 -> 0.20; printed 0.20: agrees
+Ideal Kerker particle: 2P - 1 = -0.0001 -> 0.00; printed 0.00: agrees
+Wu et al.: 2P - 1 = 0.7439 -> 0.74 (compared through Fig1/Results/directionality_numbers.txt below)
+all nine: agree
+
+[comparison with Fig1/Results/directionality_numbers.txt]
+Ideal in-plane Kerker particle: P here 0.9999; in that file 0.9999; difference 1.4e-05
+Nanophotonic thruster: P here 0.9815; in that file 0.9815; difference 1.3e-05
+Wu et al.: P here 0.8719; in that file 0.8719; difference 3.8e-05
+Paniagua-Domínguez et al.: P here 0.7502; in that file 0.7502; difference 4.3e-05
+Norder et al.: P here 0.6446; in that file 0.6446; difference 2.9e-05
+Andrén et al.: P here 0.6208; in that file 0.6208; difference 8.5e-07
+Gao et al.: P here 0.6083; in that file 0.6083; difference 5.9e-06
+Srivastava et al.: P here 0.6077; in that file 0.6077; difference 1.4e-05
+Decker et al.: P here 0.5997; in that file 0.5997; difference 3.3e-05
+Ideal Kerker particle: P here 0.5000; in that file 0.5000; difference 2.8e-05
+largest difference over the 10 rows found: 4.3e-05

@@ -1,0 +1,37 @@
+Supplementary Note 7, Section 6: independent-thruster sail versus thruster tilt (uncoupled_theta_range.py)
+
+scan: R = 50 um, w0 = 300 um, E along y (field angle 90 deg), tilt step 0.05 deg, 217 values of theta from 0 to 90 deg (step 1 deg; 0.1 deg in 30-36 and 54-62 deg)
+
+d = 2.08 um (N = 1800), unpolarized block K_x = (K_x^(y) + S K_y^(y) S) / 2:
+  stable on the scan grid for theta = 26 ... 57 deg; unstable at 25 deg and at 57.1 deg
+  tr K < 0 at every theta in (0, 90): True; K_xx < 0 and K_bb < 0 at every theta in (0, 90): True
+  below the range: discriminant < 0 with det > 0 (complex mu, oscillatory growth): True
+  above the range: det < 0 with discriminant > 0 (one mu > 0, monotonic growth): True
+  K_xb changes sign between theta = 54.7 and 54.8 deg; K_bx > 0 at every theta: True
+  theta = 22 deg: K_xx = -4.259e+05 s^-2, K_xb = -1.317e+03 m s^-2 rad^-1, K_bx = 2.711e+11 rad m^-1 s^-2, K_bb = -3.192e+07 s^-2; tr = -3.235e+07 s^-2, det = 3.706e+14 s^-4, disc = -4.361e+14 s^-4; K_xb K_bx / (K_xx K_bb) = -26.26; mu = -1.617e+07+1.044e+07i, -1.617e+07-1.044e+07i s^-2
+  theta = 30 deg: K_xx = -5.308e+05 s^-2, K_xb = -1.042e+03 m s^-2 rad^-1, K_bx = 2.668e+11 rad m^-1 s^-2, K_bb = -3.984e+07 s^-2; tr = -4.037e+07 s^-2, det = 2.992e+14 s^-4, disc = 4.327e+14 s^-4; K_xb K_bx / (K_xx K_bb) = -13.15; mu = -9.783e+06+0.000e+00i, -3.059e+07+0.000e+00i s^-2
+  theta = 45 deg: K_xx = -6.128e+05 s^-2, K_xb = -4.170e+02 m s^-2 rad^-1, K_bx = 2.568e+11 rad m^-1 s^-2, K_bb = -4.606e+07 s^-2; tr = -4.667e+07 s^-2, det = 1.353e+14 s^-4, disc = 1.637e+15 s^-4; K_xb K_bx / (K_xx K_bb) = -3.79; mu = -3.106e+06+0.000e+00i, -4.356e+07+0.000e+00i s^-2
+
+d = 2.13 um (N = 1740), unpolarized block K_x = (K_x^(y) + S K_y^(y) S) / 2:
+  stable on the scan grid for theta = 26 ... 57 deg; unstable at 25 deg and at 57.1 deg
+  tr K < 0 at every theta in (0, 90): True; K_xx < 0 and K_bb < 0 at every theta in (0, 90): True
+  below the range: discriminant < 0 with det > 0 (complex mu, oscillatory growth): True
+  above the range: det < 0 with discriminant > 0 (one mu > 0, monotonic growth): True
+  K_xb changes sign between theta = 54.7 and 54.8 deg; K_bx > 0 at every theta: True
+  theta = 22 deg: K_xx = -4.143e+05 s^-2, K_xb = -1.272e+03 m s^-2 rad^-1, K_bx = 2.655e+11 rad m^-1 s^-2, K_bb = -3.105e+07 s^-2; tr = -3.147e+07 s^-2, det = 3.507e+14 s^-4, disc = -4.126e+14 s^-4; K_xb K_bx / (K_xx K_bb) = -26.26; mu = -1.573e+07+1.016e+07i, -1.573e+07-1.016e+07i s^-2
+  theta = 30 deg: K_xx = -5.163e+05 s^-2, K_xb = -1.007e+03 m s^-2 rad^-1, K_bx = 2.613e+11 rad m^-1 s^-2, K_bb = -3.875e+07 s^-2; tr = -3.927e+07 s^-2, det = 2.832e+14 s^-4, disc = 4.096e+14 s^-4; K_xb K_bx / (K_xx K_bb) = -13.15; mu = -9.517e+06+0.000e+00i, -2.975e+07+0.000e+00i s^-2
+  theta = 45 deg: K_xx = -5.961e+05 s^-2, K_xb = -4.029e+02 m s^-2 rad^-1, K_bx = 2.515e+11 rad m^-1 s^-2, K_bb = -4.480e+07 s^-2; tr = -4.540e+07 s^-2, det = 1.280e+14 s^-4, disc = 1.549e+15 s^-4; K_xb K_bx / (K_xx K_bb) = -3.79; mu = -3.022e+06+0.000e+00i, -4.238e+07+0.000e+00i s^-2
+
+largest relative difference between the two lattice constants over 0 < theta < 90 deg: K_xx 2.7 %, K_xb 3.4 %, K_bx 2.1 %, K_bb 2.7 % of the largest magnitude of the entry (thruster number ratio 1.034)
+
+ends of the stable range by bisection with the solver (24 halvings of a 2-degree bracket):
+  d = 2.08 um: stable for 25.996 < theta < 57.069 deg
+  d = 2.09 um: stable for 25.996 < theta < 57.069 deg
+  d = 2.12 um: stable for 25.996 < theta < 57.070 deg
+  d = 2.13 um: stable for 25.996 < theta < 57.069 deg
+  all four lattice constants: lower end 25.996-25.996 deg, upper end 57.069-57.070 deg; to one decimal 26.0 and 57.1 deg
+  Fig. 3c: theta_c = 25.9375 deg, centre of the final bracket [25.875, 26.000] deg; the refined lower end lies inside this bracket: True; refined minus Fig. 3c value = +0.059 deg
+
+check at d = 2.09 um, theta = 10, 22, 30, 45, 60, 80 deg: largest relative difference (element by element) between K_x, S K_y S of polarization = 'unpolarized' and the block formed from one linear polarization = 1.8e-11
+
+figure: shaded range = 25.996-57.069 deg (d = 2.08 um)

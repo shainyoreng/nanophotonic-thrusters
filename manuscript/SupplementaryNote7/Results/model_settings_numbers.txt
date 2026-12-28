@@ -1,0 +1,99 @@
+Supplementary Note 7: model settings and run statistics (model_settings.py)
+
+== Beam (as coded in simulation/fields.py, beam_model = collimated_gaussian) ==
+wavelength lambda0 = 1064.0 nm; k = 2 pi / lambda0 = 5.905249e+06 1/m; omega = 1.770349e+15 rad/s
+1/e^2 intensity radius w0 = 300.0 um; power P = 628.3185 W
+peak intensity I0 = 2 P / (pi w0^2) = 4.4444e+09 W/m^2
+field amplitude E0 = sqrt(4 P / (pi w0^2 eps0 c)) = 1.8299e+06 V/m  (check: eps0 c E0^2 / 2 = 4.4444e+09 W/m^2)
+intensity at the sail rim relative to the axis, exp(-2 R^2 / w0^2) = 0.9460  (5.4 % lower)
+Rayleigh range of a focused beam of this radius, pi w0^2 / lambda0 = 0.266 m (not modelled: the beam is collimated)
+finite-difference step of the incident-field gradient = 1.0 nm; k * step = 5.91e-03
+finite-difference step of the gradient of the Green's tensors (default of cda_solver.green_gradient_flat) = 0.2 nm
+
+== Sail ==
+membrane: thickness 100 nm, density 3150 kg/m^3, areal density 3.150e-04 kg/m^2
+R = 50.0 um; m = areal density * pi R^2 = 2.4740e-12 kg
+I_xx = I_yy = m R^2 / 4 = 1.5463e-21 kg m^2 (ratio to m R^2 / 4: 1.000000000000); I_zz = m R^2 / 2 = 3.0925e-21 kg m^2
+thruster: radius 165.5 nm, height 205.0 nm, volume 17.64e6 nm^3; with rho_Si = 2329 kg/m^3 (assumed) mass per thruster = 4.108e-17 kg
+d = 2.12 um: N = 1748; N is a multiple of 4: True; mass of the thrusters = 7.181e-14 kg = 2.90 % of m; neglecting it changes the rates by about 1.4 % (rates scale as m^-1/2)
+d = 2.09 um: N = 1788; N is a multiple of 4: True; mass of the thrusters = 7.346e-14 kg = 2.97 % of m; neglecting it changes the rates by about 1.5 % (rates scale as m^-1/2)
+
+== Polarizabilities used by the solver (volume units, 1e6 nm^3) against Table 1 ==
+alpha_ee_perp: solver +3.540+4.510i; Table 1 +3.537+4.506i; |difference| / |Table 1| = 0.09 %; (2 k^3 / 3) alpha = +0.4860+0.6192i
+alpha_ee_parallel: solver +3.290+2.080i; Table 1 +3.286+2.075i; |difference| / |Table 1| = 0.16 %; (2 k^3 / 3) alpha = +0.4517+0.2856i
+alpha_mm_perp: solver -3.050+5.610i; Table 1 -3.053+5.613i; |difference| / |Table 1| = 0.07 %; (2 k^3 / 3) alpha = -0.4187+0.7702i
+alpha_mm_parallel: solver -2.890+1.420i; Table 1 -2.886+1.421i; |difference| / |Table 1| = 0.13 %; (2 k^3 / 3) alpha = -0.3968+0.1949i
+largest relative difference = 0.16 % (the solver uses the values rounded to three significant figures)
+
+== Time-domain runs of Fig. 3 (../Fig3/Data) ==
+automatic stop: lateral distance > 10 w0 + R = 3.05 mm, tested after every step
+launch state: x = 5.0 um, y = z = 0, at rest, sail turned by 0.5 deg about +y (normal = (sin, 0, cos) of 0.5 deg: leans toward +x, the side of the displacement)
+tilt over which the incident phase across one sail radius changes by 2 pi: lambda0 / R = 1.22 deg; launch tilt = 0.41 of it; tilt step of the stiffness = 0.041 of it; launch displacement = 0.10 R = 0.0167 w0; displacement step of the stiffness = 0.06 R
+sail 1 without coupling: d = 2.12 um, theta = 22 deg, N = 1748, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 2600 steps, 130 stored samples, first at 0.1 ms; automatic stop after the sample at 13.0 ms (last stored distance 3.045 mm, lateral speed 0.28 m/s)
+    first stored sample (t = 0.1 ms): x = 4.93 um, |y| = 3.4e-16 um, beta = +0.79 deg
+    first stored sample beyond each threshold, time since launch [time since the first stored sample]: tilt > 45 deg: 2.0 ms [1.9 ms]; tilt > 90 deg: 2.6 ms [2.5 ms]; distance > R: 2.4 ms [2.3 ms]; distance > 2R: 2.6 ms [2.5 ms]; distance > 3R: 2.7 ms [2.6 ms]; distance > w0: 3.2 ms [3.1 ms]
+    at the first sample with tilt > 45 deg: tilt = 45.1 deg, distance = 30.0 um = 0.60 R; previous sample: tilt = 38.1 deg
+    largest |x| = 3045 um, largest |y| = 1.7e-08 um over the stored run
+sail 1 with coupling: d = 2.12 um, theta = 22 deg, N = 1748, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 4660 steps, 233 stored samples, first at 0.1 ms; automatic stop after the sample at 23.3 ms (last stored distance 3.041 mm, lateral speed 0.13 m/s)
+    first stored sample (t = 0.1 ms): x = 0.71 um, |y| = 2.0e-05 um, beta = +2.94 deg
+    first stored sample beyond each threshold, time since launch [time since the first stored sample]: tilt > 45 deg: 0.7 ms [0.6 ms]; tilt > 90 deg: 0.9 ms [0.8 ms]; distance > R: 0.5 ms [0.4 ms]; distance > 2R: 0.8 ms [0.7 ms]; distance > 3R: 1.3 ms [1.2 ms]; distance > w0: 2.5 ms [2.4 ms]
+    at the first sample with tilt > 45 deg: tilt = 48.6 deg, distance = 94.3 um = 1.89 R; previous sample: tilt = 30.2 deg
+    largest |x| = 615 um, largest |y| = 3.0e+03 um over the stored run
+sail 2 without coupling: d = 2.12 um, theta = 30 deg, N = 1748, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 10000 steps, 500 stored samples, first at 0.1 ms; completed 50.0 ms
+    first stored sample (t = 0.1 ms): x = 4.94 um, |y| = 7.3e-16 um, beta = +0.77 deg
+    over 50 ms: max |x| = 8.61 um, max |y| = 2.4e-07 um, max tilt = 6.49 deg; axial travel z = 7.40 m, final axial speed = 296 m/s
+sail 2 with coupling: d = 2.12 um, theta = 30 deg, N = 1748, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 1240 steps, 62 stored samples, first at 0.1 ms; ends at 6.2 ms, before the automatic stop (distance 0.893 mm = 2.98 w0): interrupted by hand
+    first stored sample (t = 0.1 ms): x = 0.68 um, |y| = 3.4e-05 um, beta = +3.00 deg
+    first stored sample beyond each threshold, time since launch [time since the first stored sample]: tilt > 45 deg: 0.8 ms [0.7 ms]; tilt > 90 deg: 1.0 ms [0.9 ms]; distance > R: 0.5 ms [0.4 ms]; distance > 2R: 0.9 ms [0.8 ms]; distance > 3R: 1.4 ms [1.3 ms]; distance > w0: 2.5 ms [2.4 ms]
+    at the first sample with tilt > 45 deg: tilt = 55.6 deg, distance = 96.1 um = 1.92 R; previous sample: tilt = 40.4 deg
+    largest |x| = 215 um, largest |y| = 8.7e+02 um over the stored run
+sail 3 without coupling: d = 2.09 um, theta = 22 deg, N = 1788, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 2300 steps, 115 stored samples, first at 0.1 ms; automatic stop after the sample at 11.5 ms (last stored distance 3.038 mm, lateral speed 0.32 m/s)
+    first stored sample (t = 0.1 ms): x = 4.93 um, |y| = 2.8e-16 um, beta = +0.80 deg
+    first stored sample beyond each threshold, time since launch [time since the first stored sample]: tilt > 45 deg: 2.0 ms [1.9 ms]; tilt > 90 deg: 2.7 ms [2.6 ms]; distance > R: 2.4 ms [2.3 ms]; distance > 2R: 2.5 ms [2.4 ms]; distance > 3R: 2.7 ms [2.6 ms]; distance > w0: 3.1 ms [3.0 ms]
+    at the first sample with tilt > 45 deg: tilt = 46.1 deg, distance = 27.8 um = 0.56 R; previous sample: tilt = 39.4 deg
+    largest |x| = 3038 um, largest |y| = 4.9e-09 um over the stored run
+sail 3 with coupling: d = 2.09 um, theta = 22 deg, N = 1788, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 10000 steps, 500 stored samples, first at 0.1 ms; completed 50.0 ms
+    first stored sample (t = 0.1 ms): x = 4.89 um, |y| = 3.9e-07 um, beta = -0.11 deg
+    over 50 ms: max |x| = 5.04 um, max |y| = 6.1e-03 um, max tilt = 0.50 deg; axial travel z = 11.09 m, final axial speed = 443 m/s
+sail 4 without coupling: d = 2.09 um, theta = 30 deg, N = 1788, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 10000 steps, 500 stored samples, first at 0.1 ms; completed 50.0 ms
+    first stored sample (t = 0.1 ms): x = 4.94 um, |y| = 5.6e-16 um, beta = +0.77 deg
+    over 50 ms: max |x| = 8.62 um, max |y| = 2.9e-07 um, max tilt = 6.48 deg; axial travel z = 7.57 m, final axial speed = 303 m/s
+sail 4 with coupling: d = 2.09 um, theta = 30 deg, N = 1788, config = note7_lib.sail_config: True, dt = 5 us, stored every 100 us; 10000 steps, 500 stored samples, first at 0.1 ms; completed 50.0 ms
+    first stored sample (t = 0.1 ms): x = 4.92 um, |y| = 3.4e-07 um, beta = -0.13 deg
+    over 50 ms: max |x| = 5.04 um, max |y| = 1.8e-03 um, max tilt = 0.50 deg; axial travel z = 10.69 m, final axial speed = 427 m/s
+
+== Stability boundaries of Fig. 3c (../Fig3/Data/stability_boundaries.npz) ==
+tilt step of the stiffness = 0.05 deg; displacement step = 0.01 w0 = 3.0 um; tolerance on max Re(lambda)/max|lambda| = 1e-06
+theta_c: 5 bisections of 7 halvings; first bracket 16 deg wide, final bracket 0.125 deg (reported value = its centre, +-0.0625 deg); both verdicts met inside every bracket: True
+d_hi: 9 bisections of 7 halvings; first bracket 16 nm wide, final bracket 0.125 nm (reported value = its centre, +-0.0625 nm); both verdicts met inside every bracket: True
+d_lo: 9 bisections of 7 halvings; first bracket 20 nm wide, final bracket 0.1562 nm (reported value = its centre, +-0.0781 nm); both verdicts met inside every bracket: True
+without coupling: theta_c = 25.9375, 25.9375, 25.9375, 25.9375, 25.9375 deg at d = 2.085, 2.095, 2.105, 2.115, 2.125 um (stable above); to two decimals 25.94 deg
+    final bracket at every d: unstable at 25.875 deg, stable at 26.000 deg (all columns identical: True)
+with coupling, theta = 18, 20, 22, 24, 26, 28, 30, 32, 34 deg:
+    upper edge d_hi = 2.1074, 2.1074, 2.1076, 2.1076, 2.1077, 2.1078, 2.1079, 2.1081, 2.1082 um  (range 2.1074-2.1082)
+    lower edge d_lo = 2.0801, 2.0805, 2.0808, 2.0811, 2.0815, 2.0820, 2.0826, 2.0833, 2.0844 um  (range 2.0801-2.0844)
+    band width d_hi - d_lo = 23.8-27.3 nm; plotted window d = 2.085-2.125 um, theta = 18-34 deg
+verdict of the map (boundaries interpolated linearly) against the outcome of the runs:
+    sail 1 (d = 2.12 um, theta = 22 deg) without coupling: map unstable, run leaves: agree
+    sail 1 (d = 2.12 um, theta = 22 deg) with coupling: map unstable, run leaves: agree
+    sail 2 (d = 2.12 um, theta = 30 deg) without coupling: map stable, run stays: agree
+    sail 2 (d = 2.12 um, theta = 30 deg) with coupling: map unstable, run leaves: agree
+    sail 3 (d = 2.09 um, theta = 22 deg) without coupling: map unstable, run leaves: agree
+    sail 3 (d = 2.09 um, theta = 22 deg) with coupling: map stable, run stays: agree
+    sail 4 (d = 2.09 um, theta = 30 deg) without coupling: map stable, run stays: agree
+    sail 4 (d = 2.09 um, theta = 30 deg) with coupling: map stable, run stays: agree
+agreement: 8 of 8
+
+== Fig. 1e (rigid sail of independent thrusters under a uniform unpolarized plane wave) ==
+source: ../Fig1/panel_e_sail_dynamics.py
+uniform intensity = 1.0e+10 W/m^2 (plane wave, E0 = sqrt(2 I / (eps0 c)) = 2.745e+06 V/m); R = 50 um; d = 2.09 um, lattice shifted by d/2: N = 1788; thruster tilt = 30 deg; m = 2.4740e-12 kg
+RK4 step = 100 ns; duration = 250 us (2500 steps); stored every 10 steps (1 us)
+
+== Fig. 4 (tilt-response maps) ==
+source: ../Fig4/Data/halftorque_unpolcorr_disk_R50um_w300um_theta30_a1.7-2.7_n401_b-15-15_n601.npz
+stored lattice constants: 401 from 1.7000 to 2.7000 um, step 2.50 nm; drawn (d >= 1.80 um): 361
+sail tilts: 601 from -15 to 15 deg, step 0.050 deg
+net torque array: shape (401, 601, 3), dtype float64
+metadata: {"per_half": true, "polarization": "unpolarized: mean of field_angle 0 and 90 deg (also kept per angle, *_fa0/_fa90)", "server": "compute-server", "server_dir": "$LIGHTSAIL_DATA_DIR/h205d331/percell_unpol_corr_R50um_w300um_theta30"}
+per-thruster output of the scan (diagnostics_runner.run_tilt_force_scan, save_path): forces float32, dipoles complex64; net force and torque float64
+

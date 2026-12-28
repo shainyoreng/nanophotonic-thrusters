@@ -1,0 +1,132 @@
+Supplementary Note 7: stiffness blocks, verdicts and rates of the Fig. 3 sails (stiffness_and_rates.py)
+
+displacement step 0.01 w0 = 3 um, tilt step 0.05 deg; RK4 step dt = 5 us, 10000 steps in 50 ms
+
+== sail 1 (d = 2.12 um, theta = 22 deg) without coupling, N = 1748 ==
+K_x, mean of two solves:        K_xx = -4.1527e+05 s^-2, K_xb = -1.2784e+03 m s^-2 rad^-1, K_bx = 2.6550e+11 rad m^-1 s^-2, K_bb = -3.1125e+07 s^-2
+K_x, from one polarization:     K_xx = -4.1527e+05 s^-2, K_xb = -1.2784e+03 m s^-2 rad^-1, K_bx = 2.6550e+11 rad m^-1 s^-2, K_bb = -3.1125e+07 s^-2
+largest element-wise relative difference between the two = 1.3e-12; between K_x and S K_y S = 3.2e-13
+tr K_x = -3.1540e+07 s^-2, det K_x = 3.5234e+14 s^-4, discriminant = -4.1455e+14 s^-4; mu = -1.5770e+07+1.02e+07i, -1.5770e+07-1.02e+07i s^-2
+measure max Re(lambda)/max|lambda| = 2.8e-01 (mean of two solves), 2.8e-01 (one polarization); verdict: unstable / unstable; Fig. 3 run: leaves
+largest growth rate = 1.2248e+03 1/s (e-folding time 816.4 us); growth rate * dt = 0.0061; RK4 factor per step 1.006143 against exp = 1.006143 (relative error -7.1e-14 per step); oscillation frequency of the growing mode = 4.1558e+03 rad/s
+for comparison, E along y alone: (x, beta) block unstable, (y, alpha) block unstable
+launch state (x = 5 um, beta = 0.5 deg): F = (-3.272e-11, 1.0e-27, 1.489e-08) N, tau = (4.1e-30, 1.632e-15, -3.6e-31) N m; |F_y/F_x| = 3.1e-17, |tau_x/tau_y| = 2.5e-15, |tau_z/tau_y| = 2.2e-16; axial acceleration F_z/m = 6019 m/s^2
+equilibrium: F_z = 1.4898e-08 N, |F_x|/F_z = 1.2e-18
+
+== sail 1 (d = 2.12 um, theta = 22 deg) with coupling, N = 1748 ==
+K_x, mean of two solves:        K_xx = 4.7856e+05 s^-2, K_xb = -1.8978e+05 m s^-2 rad^-1, K_bx = 2.2371e+11 rad m^-1 s^-2, K_bb = 5.4459e+09 s^-2
+K_x, from one polarization:     K_xx = 4.7854e+05 s^-2, K_xb = -1.8978e+05 m s^-2 rad^-1, K_bx = 2.2371e+11 rad m^-1 s^-2, K_bb = 5.4459e+09 s^-2
+largest element-wise relative difference between the two = 3.1e-05; between K_x and S K_y S = 1.3e-05
+tr K_x = 5.4463e+09 s^-2, det K_x = 4.5061e+16 s^-4, discriminant = 2.9482e+19 s^-4; mu = 8.2862e+06+0.00e+00i, 5.4381e+09+0.00e+00i s^-2
+measure max Re(lambda)/max|lambda| = 1.0e+00 (mean of two solves), 1.0e+00 (one polarization); verdict: unstable / unstable; Fig. 3 run: leaves
+largest growth rate = 7.3743e+04 1/s (e-folding time 13.6 us); growth rate * dt = 0.3687; RK4 factor per step 1.445817 against exp = 1.445877 (relative error -4.2e-05 per step)
+for comparison, E along y alone: (x, beta) block unstable, (y, alpha) block unstable
+launch state (x = 5 um, beta = 0.5 deg): F = (-2.355e-09, 1.8e-16, 1.220e-08) N, tau = (3.3e-20, 2.594e-14, 1.2e-20) N m; |F_y/F_x| = 7.6e-08, |tau_x/tau_y| = 1.3e-06, |tau_z/tau_y| = 4.6e-07; axial acceleration F_z/m = 4932 m/s^2
+equilibrium: F_z = 1.1557e-08 N, |F_x|/F_z = 4.4e-08
+
+== sail 2 (d = 2.12 um, theta = 30 deg) without coupling, N = 1748 ==
+K_x, mean of two solves:        K_xx = -5.1754e+05 s^-2, K_xb = -1.0120e+03 m s^-2 rad^-1, K_bx = 2.6124e+11 rad m^-1 s^-2, K_bb = -3.8845e+07 s^-2
+K_x, from one polarization:     K_xx = -5.1754e+05 s^-2, K_xb = -1.0120e+03 m s^-2 rad^-1, K_bx = 2.6124e+11 rad m^-1 s^-2, K_bb = -3.8845e+07 s^-2
+largest element-wise relative difference between the two = 4.9e-13; between K_x and S K_y S = 1.7e-12
+tr K_x = -3.9363e+07 s^-2, det K_x = 2.8448e+14 s^-4, discriminant = 4.1148e+14 s^-4; mu = -9.5387e+06+0.00e+00i, -2.9824e+07+0.00e+00i s^-2
+measure max Re(lambda)/max|lambda| = 1.1e-16 (mean of two solves), 1.7e-16 (one polarization); verdict: stable / stable; Fig. 3 run: stays
+oscillation frequencies = 5.4611e+03, 3.0885e+03 rad/s (periods 1.151, 2.034 ms; 230 and 407 steps per period); omega dt = 0.027, 0.0154; RK4 amplitude factor over the run = 1.0000, 1.000000; fast period / storage interval = 11.51
+for comparison, E along y alone: (x, beta) block stable, (y, alpha) block unstable
+launch state (x = 5 um, beta = 0.5 deg): F = (-2.824e-11, -4.9e-28, 1.465e-08) N, tau = (3.4e-30, 1.495e-15, -3.6e-31) N m; |F_y/F_x| = 1.7e-17, |tau_x/tau_y| = 2.3e-15, |tau_z/tau_y| = 2.4e-16; axial acceleration F_z/m = 5922 m/s^2
+equilibrium: F_z = 1.4659e-08 N, |F_x|/F_z = 1.5e-18
+
+== sail 2 (d = 2.12 um, theta = 30 deg) with coupling, N = 1748 ==
+K_x, mean of two solves:        K_xx = 3.9557e+05 s^-2, K_xb = -1.9180e+05 m s^-2 rad^-1, K_bx = 2.2520e+11 rad m^-1 s^-2, K_bb = 5.6020e+09 s^-2
+K_x, from one polarization:     K_xx = 3.9556e+05 s^-2, K_xb = -1.9180e+05 m s^-2 rad^-1, K_bx = 2.2520e+11 rad m^-1 s^-2, K_bb = 5.6020e+09 s^-2
+largest element-wise relative difference between the two = 2.3e-05; between K_x and S K_y S = 3.8e-05
+tr K_x = 5.6024e+09 s^-2, det K_x = 4.5410e+16 s^-4, discriminant = 3.1205e+19 s^-4; mu = 8.1172e+06+0.00e+00i, 5.5943e+09+0.00e+00i s^-2
+measure max Re(lambda)/max|lambda| = 1.0e+00 (mean of two solves), 1.0e+00 (one polarization); verdict: unstable / unstable; Fig. 3 run: leaves
+largest growth rate = 7.4795e+04 1/s (e-folding time 13.4 us); growth rate * dt = 0.3740; RK4 factor per step 1.453436 against exp = 1.453501 (relative error -4.5e-05 per step)
+for comparison, E along y alone: (x, beta) block unstable, (y, alpha) block unstable
+launch state (x = 5 um, beta = 0.5 deg): F = (-2.377e-09, -2.2e-16, 1.225e-08) N, tau = (8.0e-21, 2.647e-14, -1.5e-21) N m; |F_y/F_x| = 9.2e-08, |tau_x/tau_y| = 3.0e-07, |tau_z/tau_y| = 5.7e-08; axial acceleration F_z/m = 4952 m/s^2
+equilibrium: F_z = 1.1756e-08 N, |F_x|/F_z = 3.0e-08
+
+== sail 3 (d = 2.09 um, theta = 22 deg) without coupling, N = 1788 ==
+K_x, mean of two solves:        K_xx = -4.2361e+05 s^-2, K_xb = -1.3079e+03 m s^-2 rad^-1, K_bx = 2.7005e+11 rad m^-1 s^-2, K_bb = -3.1750e+07 s^-2
+K_x, from one polarization:     K_xx = -4.2361e+05 s^-2, K_xb = -1.3079e+03 m s^-2 rad^-1, K_bx = 2.7005e+11 rad m^-1 s^-2, K_bb = -3.1750e+07 s^-2
+largest element-wise relative difference between the two = 6.0e-12; between K_x and S K_y S = 4.9e-12
+tr K_x = -3.2173e+07 s^-2, det K_x = 3.6663e+14 s^-4, discriminant = -4.3140e+14 s^-4; mu = -1.6087e+07+1.04e+07i, -1.6087e+07-1.04e+07i s^-2
+measure max Re(lambda)/max|lambda| = 2.8e-01 (mean of two solves), 2.8e-01 (one polarization); verdict: unstable / unstable; Fig. 3 run: leaves
+largest growth rate = 1.2371e+03 1/s (e-folding time 808.3 us); growth rate * dt = 0.0062; RK4 factor per step 1.006205 against exp = 1.006205 (relative error -7.5e-14 per step); oscillation frequency of the growing mode = 4.1973e+03 rad/s
+for comparison, E along y alone: (x, beta) block unstable, (y, alpha) block unstable
+launch state (x = 5 um, beta = 0.5 deg): F = (-3.346e-11, -7.3e-28, 1.523e-08) N, tau = (-4.4e-31, 1.659e-15, -3.9e-31) N m; |F_y/F_x| = 2.2e-17, |tau_x/tau_y| = 2.7e-16, |tau_z/tau_y| = 2.3e-16; axial acceleration F_z/m = 6157 m/s^2
+equilibrium: F_z = 1.5242e-08 N, |F_x|/F_z = 7.0e-19
+
+== sail 3 (d = 2.09 um, theta = 22 deg) with coupling, N = 1788 ==
+K_x, mean of two solves:        K_xx = -7.3668e+04 s^-2, K_xb = -7.3297e+03 m s^-2 rad^-1, K_bx = 3.7044e+11 rad m^-1 s^-2, K_bb = -8.8880e+08 s^-2
+K_x, from one polarization:     K_xx = -7.3634e+04 s^-2, K_xb = -7.3294e+03 m s^-2 rad^-1, K_bx = 3.7042e+11 rad m^-1 s^-2, K_bb = -8.8893e+08 s^-2
+largest element-wise relative difference between the two = 4.6e-04; between K_x and S K_y S = 1.2e-04
+tr K_x = -8.8887e+08 s^-2, det K_x = 2.7807e+15 s^-4, discriminant = 7.7897e+17 s^-4; mu = -3.1395e+06+0.00e+00i, -8.8573e+08+0.00e+00i s^-2
+measure max Re(lambda)/max|lambda| = 1.4e-17 (mean of two solves), -7.6e-18 (one polarization); verdict: stable / stable; Fig. 3 run: stays
+oscillation frequencies = 2.9761e+04, 1.7718e+03 rad/s (periods 0.211, 3.546 ms; 42 and 709 steps per period); omega dt = 0.149, 0.0089; RK4 amplitude factor over the run = 0.9992, 1.000000; fast period / storage interval = 2.11
+for comparison, E along y alone: (x, beta) block unstable, (y, alpha) block stable
+launch state (x = 5 um, beta = 0.5 deg): F = (-2.684e-10, -4.2e-16, 2.159e-08) N, tau = (2.9e-20, -2.453e-14, -5.0e-21) N m; |F_y/F_x| = 1.6e-06, |tau_x/tau_y| = 1.2e-06, |tau_z/tau_y| = 2.0e-07; axial acceleration F_z/m = 8728 m/s^2
+equilibrium: F_z = 2.2067e-08 N, |F_x|/F_z = 5.0e-09
+
+== sail 4 (d = 2.09 um, theta = 30 deg) without coupling, N = 1788 ==
+K_x, mean of two solves:        K_xx = -5.2793e+05 s^-2, K_xb = -1.0354e+03 m s^-2 rad^-1, K_bx = 2.6571e+11 rad m^-1 s^-2, K_bb = -3.9625e+07 s^-2
+K_x, from one polarization:     K_xx = -5.2793e+05 s^-2, K_xb = -1.0354e+03 m s^-2 rad^-1, K_bx = 2.6571e+11 rad m^-1 s^-2, K_bb = -3.9625e+07 s^-2
+largest element-wise relative difference between the two = 1.1e-12; between K_x and S K_y S = 4.1e-12
+tr K_x = -4.0153e+07 s^-2, det K_x = 2.9602e+14 s^-4, discriminant = 4.2814e+14 s^-4; mu = -9.7305e+06+0.00e+00i, -3.0422e+07+0.00e+00i s^-2
+measure max Re(lambda)/max|lambda| = 8.2e-17 (mean of two solves), 9.1e-18 (one polarization); verdict: stable / stable; Fig. 3 run: stays
+oscillation frequencies = 5.5156e+03, 3.1194e+03 rad/s (periods 1.139, 2.014 ms; 228 and 403 steps per period); omega dt = 0.028, 0.0156; RK4 amplitude factor over the run = 1.0000, 1.000000; fast period / storage interval = 11.39
+for comparison, E along y alone: (x, beta) block stable, (y, alpha) block unstable
+launch state (x = 5 um, beta = 0.5 deg): F = (-2.887e-11, -1.7e-27, 1.499e-08) N, tau = (2.6e-30, 1.519e-15, -3.6e-31) N m; |F_y/F_x| = 5.8e-17, |tau_x/tau_y| = 1.7e-15, |tau_z/tau_y| = 2.3e-16; axial acceleration F_z/m = 6058 m/s^2
+equilibrium: F_z = 1.4997e-08 N, |F_x|/F_z = 8.6e-18
+
+== sail 4 (d = 2.09 um, theta = 30 deg) with coupling, N = 1788 ==
+K_x, mean of two solves:        K_xx = -1.6474e+05 s^-2, K_xb = -3.4238e+03 m s^-2 rad^-1, K_bx = 3.5692e+11 rad m^-1 s^-2, K_bb = -8.0716e+08 s^-2
+K_x, from one polarization:     K_xx = -1.6466e+05 s^-2, K_xb = -3.4241e+03 m s^-2 rad^-1, K_bx = 3.5688e+11 rad m^-1 s^-2, K_bb = -8.0718e+08 s^-2
+largest element-wise relative difference between the two = 5.2e-04; between K_x and S K_y S = 9.1e-04
+tr K_x = -8.0733e+08 s^-2, det K_x = 1.3550e+15 s^-4, discriminant = 6.4635e+17 s^-4; mu = -1.6819e+06+0.00e+00i, -8.0564e+08+0.00e+00i s^-2
+measure max Re(lambda)/max|lambda| = -7.8e-18 (mean of two solves), 5.9e-18 (one polarization); verdict: stable / stable; Fig. 3 run: stays
+oscillation frequencies = 2.8384e+04, 1.2969e+03 rad/s (periods 0.221, 4.845 ms; 44 and 969 steps per period); omega dt = 0.142, 0.0065; RK4 amplitude factor over the run = 0.9994, 1.000000; fast period / storage interval = 2.21
+for comparison, E along y alone: (x, beta) block unstable, (y, alpha) block stable
+launch state (x = 5 um, beta = 0.5 deg): F = (-1.904e-10, -5.6e-16, 2.085e-08) N, tau = (2.4e-20, -2.448e-14, 2.3e-20) N m; |F_y/F_x| = 3.0e-06, |tau_x/tau_y| = 9.9e-07, |tau_z/tau_y| = 9.3e-07; axial acceleration F_z/m = 8428 m/s^2
+equilibrium: F_z = 2.1264e-08 N, |F_x|/F_z = 5.5e-08
+
+== Summary ==
+two treatments of unpolarized light, largest element-wise relative difference of K_x: 6e-12 without coupling, 5e-04 with coupling
+K_y against S K_x S (mean of two solves): 5e-12 without coupling, 9e-04 with coupling
+mirror-forbidden components at the launch state relative to the allowed ones: at most 3e-15 without coupling, 3e-06 with coupling
+verdicts of both treatments equal the outcome of the run in 8 of 8 cases
+
+sail, coupling, verdict, (largest growth rate [1/s]) or (omega_fast, omega_slow [rad/s]):
+  1  without  unstable  1.225e+03  -
+  1  with     unstable  7.374e+04  -
+  2  without  stable    5.461e+03  3.088e+03
+  2  with     unstable  7.479e+04  -
+  3  without  unstable  1.237e+03  -
+  3  with     stable    2.976e+04  1.772e+03
+  4  without  stable    5.516e+03  3.119e+03
+  4  with     stable    2.838e+04  1.297e+03
+
+== Small sail (R = 10 um, d = 2.09 um, theta = 30 deg, same beam), computed here ==
+without coupling (N = 68): max relative difference, mean of two solves vs block from one polarization = 3.0e-13; K_y vs S K_x S = 2.9e-13
+with coupling (N = 68): max relative difference, mean of two solves vs block from one polarization = 7.0e-06; K_y vs S K_x S = 2.8e-06
+
+== Share of the thrusters' own torques in K_x, without coupling (computed here) ==
+sail 1: relative change of K_xx, K_xb, K_bx, K_bb when the own torques are left out = 0.0e+00, 0.0e+00, 1.1e-04, 2.9e-03; verdict unchanged: True
+sail 2: relative change of K_xx, K_xb, K_bx, K_bb when the own torques are left out = 0.0e+00, 0.0e+00, 1.4e-04, 1.8e-03; verdict unchanged: True
+sail 3: relative change of K_xx, K_xb, K_bx, K_bb when the own torques are left out = 0.0e+00, 0.0e+00, 1.1e-04, 2.9e-03; verdict unchanged: True
+sail 4: relative change of K_xx, K_xb, K_bx, K_bb when the own torques are left out = 0.0e+00, 0.0e+00, 1.4e-04, 1.9e-03; verdict unchanged: True
+largest over the four sails: K_bx 0.01 %, K_bb 0.29 % (the force entries K_xx, K_xb do not depend on the torque model: 0e+00)
+
+== Dependence of K_x on the finite-difference steps (Data/stiffness_step_convergence.json) ==
+steps of the paper: displacement 0.01 w0, tilt 0.05 deg; both halved and both doubled
+sail 1 without coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 1.5e-04, 3.7e-07, 1.5e-04, 9.3e-07; doubled 5.9e-04, 1.5e-06, 5.9e-04, 3.7e-06; verdicts (halved, paper, doubled): unstable, unstable, unstable
+sail 1 with coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 2.2e-05, 4.9e-03, 1.4e-04, 8.4e-03; doubled 5.8e-04, 1.9e-02, 5.8e-04, 3.3e-02; verdicts (halved, paper, doubled): unstable, unstable, unstable
+sail 2 without coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 1.5e-04, 3.7e-07, 1.5e-04, 9.3e-07; doubled 5.9e-04, 1.5e-06, 5.9e-04, 3.7e-06; verdicts (halved, paper, doubled): stable, stable, stable
+sail 2 with coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 2.0e-04, 4.9e-03, 1.7e-04, 8.5e-03; doubled 6.2e-04, 1.9e-02, 6.0e-04, 3.3e-02; verdicts (halved, paper, doubled): unstable, unstable, unstable
+sail 3 without coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 1.5e-04, 3.7e-07, 1.5e-04, 9.3e-07; doubled 5.9e-04, 1.5e-06, 5.9e-04, 3.7e-06; verdicts (halved, paper, doubled): unstable, unstable, unstable
+sail 3 with coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 1.8e-03, 1.6e-02, 1.5e-04, 2.8e-02; doubled 1.6e-03, 6.1e-02, 5.9e-04, 1.1e-01; verdicts (halved, paper, doubled): stable, stable, stable
+sail 4 without coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 1.5e-04, 3.7e-07, 1.5e-04, 9.3e-07; doubled 5.9e-04, 1.5e-06, 5.9e-04, 3.7e-06; verdicts (halved, paper, doubled): stable, stable, stable
+sail 4 with coupling: relative change of K_xx, K_xb, K_bx, K_bb: halved 4.3e-04, 2.4e-02, 5.5e-05, 3.1e-02; doubled 3.6e-04, 8.7e-02, 5.5e-04, 1.2e-01; verdicts (halved, paper, doubled): stable, stable, stable
+largest relative change of an entry: without coupling 0.015 % (halved), 0.059 % (doubled); with coupling 3.1 % (halved), 12.0 % (doubled)
+verdict independent of the step in all 8 cases: True
+
