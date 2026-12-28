@@ -4,7 +4,7 @@ Produces: Results/fig_forces.pdf   extinction cross section and force on one til
           Results/fig_errors.pdf   dipole-model errors and higher-multipole share versus tilt; radiation pattern at normal incidence
           (each also as .png for quick inspection)
 Reads:    ../SupplementaryNote1/Data/si_data.npz, Data/si_pattern.npz, Data/comsol/tilted_disk_results.txt,
-          Data/comsol/tilted_disk_fine_results.txt
+          Data/comsol/tilted_disk_fine_results.txt, Data/comsol/tilted_disk_scan_results.txt
 Writes:   Results/fig_*.pdf, Results/fig_*.png
 Run:      python make_figures.py      (from any folder; a few seconds; NumPy and Matplotlib only)
 """
@@ -49,7 +49,7 @@ def comsol_points():
     """COMSOL results as {(|theta|, chi): (sigma_ext, F_x, F_z)} in um^2 (F c/I0); the finer mesh where available.
     A tilt of -theta is the mirror image (x -> -x) of the tilt +theta."""
     pts = {}
-    for fname in ("tilted_disk_results.txt", "tilted_disk_fine_results.txt"):
+    for fname in ("tilted_disk_results.txt", "tilted_disk_fine_results.txt", "tilted_disk_scan_results.txt"):
         res = {}
         for ln in open(HERE / "Data" / "comsol" / fname):
             mm = re.match(r"RESULT theta=(-?\d+) pol=(\d+) (\w+) (\S+)", ln)

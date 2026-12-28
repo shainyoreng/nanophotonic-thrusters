@@ -25,7 +25,7 @@ python manuscript/SupplementaryNote2/make_figures.py              # Results/fig_
 |---|---|
 | `../SupplementaryNote1/Data/si_data.npz` | reference T-matrix and the tilt (0-90 deg, 1 deg) x polarization (0-90 deg, 15 deg) scans: `ext`, `F`, `Frec_body`, `phi_scan` (full wave) and `ext_d`, `F_d`, `Frec_body_d` (dipole model); cross sections in nm^2, forces in (I0/c) nm^2. Written by `../SupplementaryNote1/data_generation/compute_tmatrix_data.py` |
 | `Data/si_pattern.npz` | differential scattering cross section (nm^2/sr) at normal incidence in the xz and yz planes, full wave and dipole model; written by `data_generation/compute_radiation_pattern.py` |
-| `Data/comsol/tilted_disk_results.txt`, `tilted_disk_fine_results.txt` | printed results of `data_generation/comsol/TiltedDisk.java` and `TiltedDiskFine.java` (SI units, E0 = 1 V/m): force from the Maxwell stress tensor, cross sections. The dipole-moment lines of these two files are long-wavelength integrals and are not used |
+| `Data/comsol/tilted_disk_results.txt`, `tilted_disk_fine_results.txt`, `tilted_disk_scan_results.txt` | printed results of `data_generation/comsol/TiltedDisk.java` (tilts -30, 0, 30 deg), `TiltedDiskFine.java` (30 deg, finer mesh) and `TiltedDiskScan.java` (15, 45, 60, 75, 90 deg, finer mesh), in SI units with E0 = 1 V/m: force from the Maxwell stress tensor, cross sections. The dipole-moment lines of these files are long-wavelength integrals and are not used |
 
 Conventions of the scans: beam along +z; thruster axis n = cos(theta) z + sin(theta) x;
 E = cos(chi) x + sin(chi) y.
@@ -35,7 +35,7 @@ E = cos(chi) x + sin(chi) y.
 Not needed to reproduce the Note. `compute_radiation_pattern.py` needs SMUTHI 2.2.4 and the modules of
 `../SupplementaryNote1/data_generation/`; the COMSOL models need a COMSOL installation with the Wave
 Optics module. As for Supplementary Note 1, the data files are distributed as generated and these
-scripts have been syntax-checked but not re-run in this layout. The COMSOL models use the nominal
+scripts have been syntax-checked but not re-run in this layout, except `TiltedDiskScan.java`, which was run as it is here. The COMSOL models use the nominal
 dimensions r = 165.5 nm, h = 205 nm and the index 3.5518 + 8.34e-5 i.
 
 **Warning:** `compute_radiation_pattern.py` writes `Data/si_pattern.npz` and replaces the shipped file; a

@@ -7,7 +7,7 @@ Produces: every number quoted in Supplementary Note 2 -- share of the scattered 
           of the force routine of the sail simulations with the dipole model of the Note; the COMSOL cross-check.
 Reads:    ../SupplementaryNote1/Data/si_data.npz, si_data.json   (reference T-matrix; tilt x polarization scans)
           Data/si_pattern.npz                                    (radiation patterns at normal incidence)
-          Data/comsol/tilted_disk_results.txt, tilted_disk_fine_results.txt
+          Data/comsol/tilted_disk_results.txt, tilted_disk_fine_results.txt, tilted_disk_scan_results.txt
           ../../simulation/{config,constants,forces,polarizability}.py, configs/optimized_disk_config.py
           ../SupplementaryNote1/tmatrix_tools.py                 (plane-wave expansion; imported)
 Writes:   Results/note2_numbers.txt
@@ -293,7 +293,8 @@ def main():
     # ------------------------------------------------------------------ COMSOL cross-check of the force
     out("[COMSOL cross-check (3D, n = 3.5518 + 8.34258e-5 i, r = 165.5 nm, h = 205 nm, Maxwell stress tensor on a sphere of radius 500 nm)]")
     out("forces as F c/I0 in um^2 with I0 = E0^2/(2 Z0); T-matrix (full wave) and dipole model from the stored scans")
-    for fname, lbl in (("tilted_disk_results.txt", "mesh 2"), ("tilted_disk_fine_results.txt", "mesh 1")):
+    for fname, lbl in (("tilted_disk_results.txt", "mesh 2"), ("tilted_disk_fine_results.txt", "mesh 1"),
+                       ("tilted_disk_scan_results.txt", "mesh 1, other tilts")):
         res = {}
         for ln in open(HERE / "Data" / "comsol" / fname):
             mm = re.match(r"RESULT theta=(-?\d+) pol=(\d+) (\w+) (\S+)", ln)
