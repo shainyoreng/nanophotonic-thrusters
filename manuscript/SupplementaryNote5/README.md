@@ -6,7 +6,7 @@ over the map. The text of the Note is `../SupplementaryInformation/notes/note5.t
 
 ```
 plot_patch_far40um.py     the two maps (Supplementary Fig. fig:note5:far40um)
-far_share_statistics.py   every number of the Note and the distribution figure (fig:note5:distribution)
+far_share_statistics.py   every number of the Note and the distribution figure with its scheme (fig:note5:distribution)
 Data/                     the one data file both scripts read
 Results/                  patch_far40um.pdf/.png, patch_far40um_numbers.txt,
                           far_share_distribution.pdf/.png, far_share_numbers.txt

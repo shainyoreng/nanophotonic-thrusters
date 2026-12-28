@@ -31,7 +31,7 @@ C. ALONG INDIVIDUAL ANOMALIES: cells within 10 nm of the line (all), and those w
   ratio of medians (-2,+-1) / (2,+-1): 15.2 (all), 18.5 (isolated)
   ratio of medians (-1,+-2) / (1,+-2): 2.2 (all), 2.6 (isolated)
 
-D. SHARE ACROSS THE LINES (figure panel b): bins of d - d_RA, cells with every other line at least 30 nm away; median [25th, 75th percentile] in %
+D. SHARE ACROSS THE LINES (figure panel d): bins of d - d_RA, cells with every other line at least 30 nm away; median [25th, 75th percentile] in %
   (-2,0): -60..-50 nm: 5.7 [2.4, 13.6]; -50..-40 nm: 4.9 [2.7, 16.3]; -40..-30 nm: 7.3 [3.7, 19.7]; -30..-20 nm: 12.6 [5.4, 28.8]; -20..-10 nm: 22.2 [9.6, 35.5]; -10..+0 nm: 28.6 [16.4, 40.8]; +0..+10 nm: 36.5 [21.9, 45.5]; +10..+20 nm: 33.1 [21.2, 44.8]; +20..+30 nm: 26.8 [15.4, 43.0]; +30..+40 nm: 18.4 [10.2, 34.9]; +40..+50 nm: 13.4 [6.1, 24.8]; +50..+60 nm: 7.6 [3.9, 23.9]
     largest median 36.5 % in the bin centred at +5 nm; smallest 4.9 %
   (2,0): -60..-50 nm: 3.5 [1.8, 7.5]; -50..-40 nm: 2.8 [1.7, 7.0]; -40..-30 nm: 2.6 [1.6, 6.9]; -30..-20 nm: 2.4 [1.6, 6.5]; -20..-10 nm: 2.4 [1.6, 5.8]; -10..+0 nm: 2.6 [1.7, 6.3]; +0..+10 nm: 2.7 [1.6, 6.5]; +10..+20 nm: 3.3 [1.6, 7.4]; +20..+30 nm: 4.1 [1.7, 9.0]; +30..+40 nm: 4.6 [1.9, 9.6]; +40..+50 nm: 4.5 [2.1, 10.9]; +50..+60 nm: 4.9 [2.2, 13.8]

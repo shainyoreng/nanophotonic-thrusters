@@ -14,7 +14,7 @@ of Fig.~4.
 The patch is that of Fig.~4c of the main text: the thrusters within $10\um$ of $(x,y)=(-R/2,0)$ in the
 plane of the sail, 41 to 97 thrusters depending on the lattice constant $d$. For a thruster $i$ of
 the patch, the other thrusters of the sail were divided by their distance from it into a far and a
-near group,
+near group (Supplementary Fig.~\ref{fig:note5:distribution}a),
 \begin{equation}
 \mathcal{F}_i=\{\,j\ne i:\ |\vect{r}_i-\vect{r}_j|>\ell\,\},\qquad
 \mathcal{N}_i=\{\,j\ne i:\ |\vect{r}_i-\vect{r}_j|\le\ell\,\},\qquad \ell=40\um .
@@ -93,7 +93,7 @@ $\lambda_0=1064\nm$.}
 \paragraph{Distribution over the map.}
 Over the 216,961 cells, $\eta$ has a median of 4.4\% and a mean of 9.3\%; its quartiles are 2.2\% and
 11.4\%, and its 90th and 99th percentiles are 25.8\% and 51.4\%
-(Supplementary Fig.~\ref{fig:note5:distribution}a). It exceeds 25\% on 10.5\% of the map, 50\% on
+(Supplementary Fig.~\ref{fig:note5:distribution}c). It exceeds 25\% on 10.5\% of the map, 50\% on
 1.15\% (2490 cells) and 75\% on 0.04\% (84 cells). The largest value is 82.8\%, at $d=2.2125\um$ and
 $\beta=+1.30^\circ$, where the two polarizations give 81.5\% ($\ehat=\uvec{x}$) and 84.1\%
 ($\ehat=\uvec{y}$). This cell lies $35\nm$ above the \order{-2}{0} line, which is the nearest anomaly
@@ -102,11 +102,22 @@ $\beta=+1.30^\circ$, where the two polarizations give 81.5\% ($\ehat=\uvec{x}$) 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{../SupplementaryNote5/Results/far_share_distribution.pdf}
-\caption{\textbf{Distribution of the far share $\eta$.}
-\textbf{a} Fraction of the cells of the map on which $\eta$ exceeds the value on the horizontal axis:
+\caption{\textbf{Definition and distribution of the far share $\eta$.}
+\textbf{a} The sail from above, drawn to scale with its lattice at $d=2.2\um$. For a thruster $i$ of
+the patch (solid circle, radius $10\um$, centered at $(-R/2,0)$), the other thrusters are divided at the
+distance $\ell=40\um$ (dashed circle) into the far group $\mathcal{F}_i$ (orange) and the near group
+$\mathcal{N}_i$ (blue), Eq.~(\ref{eq:note5:groups}). $\vect{E}_{\mathcal{F},i}$ and
+$\vect{E}_{\mathcal{N},i}$ are the fields that the two groups rescatter onto thruster $i$,
+Eq.~(\ref{eq:note5:Egroup}), and $\eta$ is the share of the far group, Eq.~(\ref{eq:note5:share}). The
+arrows below the sail show how far the grazing waves of the orders \order{-2}{0} and \order{2}{0}
+travel inside the sail before they reach the patch.
+\textbf{b} A cell of the map is one pair of sail tilt and lattice constant, $(\beta,d)$. Its distance
+from an anomaly, $d-d_{\mathrm{RA}}$, is measured in $d$ at fixed $\beta$; lines: the anomalies
+\order{-2}{0} (green) and \order{2}{0} (purple).
+\textbf{c} Fraction of the cells of the map on which $\eta$ exceeds the value on the horizontal axis:
 whole map (black), cells within $10\nm$ in $d$ of the \order{-2}{0} line (green) and of the
 \order{2}{0} line (purple), and cells at least $50\nm$ from every anomaly (dashed gray).
-\textbf{b} Share across the \order{-2}{0} (green) and \order{2}{0} (purple) lines, against the lattice
+\textbf{d} Share across the \order{-2}{0} (green) and \order{2}{0} (purple) lines, against the lattice
 constant measured from the line, $d-d_{\mathrm{RA}}$, in bins of $10\nm$; points: median over the
 tilts; shading: interquartile range; only cells with every other anomaly at least $30\nm$ away are
 used. Dashed line: median of the whole map.}
@@ -114,7 +125,8 @@ used. Dashed line: median of the whole map.}
 \end{figure}
 
 \paragraph{Near and away from the anomalies.}
-The distance of a cell from an anomaly was measured in $d$ at fixed $\beta$, to the nearest Rayleigh
+The distance of a cell from an anomaly was measured in $d$ at fixed $\beta$
+(Supplementary Fig.~\ref{fig:note5:distribution}b), to the nearest Rayleigh
 line among the orders with $|m|\le6$, $0\le n\le6$. Supplementary Table~\ref{tab:note5:lines} gives
 the share within $10\nm$ of the lines of three pairs of mirror-image orders. Along the \order{-2}{0}
 line the median share is 25.1\% (30.2\% where no other line lies within $20\nm$), and along
@@ -123,7 +135,7 @@ whose grazing waves travel toward $+x$ and reach the patch after crossing about 
 of $3R/2$, it is 3.5\% and 1.9\%, below the median of the map. Across the \order{-2}{0} line, the median
 share rises from 4.9\% in the bin $40$--$50\nm$ below the line to 36.5\% in the bin $0$--$10\nm$ above
 it and falls to 7.6\% at $50$--$60\nm$ above; across \order{2}{0} it stays between 2.4\% and 4.9\%
-(Supplementary Fig.~\ref{fig:note5:distribution}b). At the six cases of Fig.~4d of the main text the
+(Supplementary Fig.~\ref{fig:note5:distribution}d). At the six cases of Fig.~4d of the main text the
 share is 31.5\% and 19.3\% on the \order{-2}{0} line, 1.5\% and 6.7\% on the \order{2}{0} line, and
 5.1\% and 9.6\% off the anomalies. The contrast between mirror-image lines is the one found for the
 field of the patch in Supplementary Note~\ref{note:3}: the anomaly whose grazing wave has crossed more

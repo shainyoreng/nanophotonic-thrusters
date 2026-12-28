@@ -6,7 +6,7 @@ against a median of 4% over the map"): the distribution of the share over the ma
 maximum and where it is), its values near and away from the Rayleigh anomalies and along individual
 anomalies, the per-polarization values, the accuracy of the decomposition, and the number of far
 thrusters; and draws the Note's second figure (the distribution, and the share across the (-2, 0) and
-(2, 0) anomalies).
+(2, 0) anomalies, under a scheme that defines the far and near groups, the share and d - d_RA).
 
 Reads   Data/fig4r50_far40um_share_l50r10_unpolcorr_theta30.npz
         ../Fig4/Data/  the coupled torque cache of Fig. 4, for the number of thrusters N(d) only
@@ -25,6 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker as mticker  # noqa: E402
+from matplotlib.patches import Circle, FancyArrowPatch  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "Fig4"))
@@ -36,16 +37,134 @@ NUMBERS = HERE / "Results" / "far_share_numbers.txt"
 FIGURE = HERE / "Results" / "far_share_distribution"
 NEAR_UM, AWAY_UM = 0.010, 0.050       # "near an anomaly": within this of a line in d; "away": at least this
 ISOLATED_UM = 0.020                   # a line "away from crossings": no other line within this of the cell
-PROFILE_BIN_NM, PROFILE_SPAN_NM = 10.0, 60.0   # panel b: bins of d - d_RA
+PROFILE_BIN_NM, PROFILE_SPAN_NM = 10.0, 60.0   # panel d: bins of d - d_RA
 PROFILE_CLEAR_UM = 0.030              # ... using cells with every other line at least this far
 COLOUR = {(-2, 0): "#1B7837", (2, 0): "#762A83"}    # the orders' colours in Fig. 4c, d
-SIZE_CM = (16.0, 5.8)
+SIZE_CM = (16.0, 5.8)                 # the two data panels (c, d); the scheme (a, b) is drawn above them
+SCHEME_H_CM = 6.3
+SCHEME_D_UM = 2.2                     # lattice constant of the sail drawn in the scheme
+FAR_COLOUR, NEAR_COLOUR = "#D55E00", "#56B4E9"     # the far and near groups in the scheme
 PAIRS = (((-2, 0), (2, 0)), ((-2, 1), (2, 1)), ((-1, 2), (1, 2)))   # mirror-image orders compared
 
 
 def name(mn) -> str:
     m, n = mn
     return f"({m},+-{n})" if n else f"({m},0)"
+
+
+def _arrow(ax, p0, p1, colour, lw=0.9, scale=7, **kw):
+    ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=scale, color=colour, lw=lw, shrinkA=0,
+                                 shrinkB=0, **kw))
+
+
+def draw_scheme(fig, W, H, y0, rho) -> None:
+    """Panels a and b, in the strip of the figure above y0 [cm]: what the far and near groups, the share
+    and d - d_RA are. The sail is drawn to scale with its lattice at d = SCHEME_D_UM."""
+    from particles import particle_grid_body_positions
+    R, rp = F.R_UM, F.PATCH_RADIUS_UM
+    box = dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.88)
+
+    # ---- a: the sail from above ----
+    side = SCHEME_H_CM - 0.45
+    ax = fig.add_axes([0.35 / W, (y0 + 0.05) / H, side / W, side / H])
+    ax.text(0.0, 1.0, "a", transform=ax.transAxes, fontsize=9, fontweight="bold", ha="left", va="top")
+    xy = 1e6 * particle_grid_body_positions(F.cfg_at(SCHEME_D_UM))[:, :2]
+    c0 = np.array([F.PATCH_CENTRE_R * R, 0.0])
+    ri = xy[np.argmin(np.hypot(*(xy - c0).T))]                    # thruster i: the one nearest the patch centre
+    dist = np.hypot(*(xy - ri).T)
+    far, near = dist > rho, (dist <= rho) & (dist > 0)
+    ax.scatter(*xy[far].T, s=1.1, color=FAR_COLOUR, lw=0, zorder=2)
+    ax.scatter(*xy[near].T, s=1.1, color=NEAR_COLOUR, lw=0, zorder=2)
+    ax.add_patch(Circle((0, 0), R + 0.6 * SCHEME_D_UM, fc="none", ec="0.45", lw=0.6, zorder=1))
+    ax.add_patch(Circle(ri, rho, fc="none", ec="black", lw=0.7, ls=(0, (4, 2)), zorder=3))
+    ax.add_patch(Circle(c0, rp, fc="none", ec="black", lw=0.9, zorder=4))
+    ax.plot(*ri, "o", ms=3.2, mfc="black", mec="white", mew=0.5, zorder=6)
+    ax.text(ri[0] - 2.5, ri[1] - 1.0, "$i$", fontsize=8, ha="right", va="top", zorder=7, bbox=box)
+    ax.text(c0[0] - rp - 1.5, c0[1] + 5.0, "patch", fontsize=7, ha="right", va="center", zorder=7, bbox=box)
+    # the cutoff
+    a_l = np.radians(118.0)
+    tip = ri + rho * np.array([np.cos(a_l), np.sin(a_l)])
+    ax.plot([ri[0], tip[0]], [ri[1], tip[1]], color="black", lw=0.6, zorder=5)
+    ax.text(*(ri + 0.70 * (tip - ri) + np.array([2.0, 0.0])), rf"$\ell={rho:g}~\mu$m", fontsize=7, ha="left", va="center", zorder=7,
+            bbox=box)
+    # the two groups and their fields on thruster i
+    for lab, at, colour in ((r"far group $\mathcal{F}_i$", (27.0, 24.0), FAR_COLOUR),
+                            (r"near group $\mathcal{N}_i$", (-13.0, -27.0), NEAR_COLOUR)):
+        at = np.array(at)
+        u = (ri - at) / np.hypot(*(ri - at))
+        _arrow(ax, at + 6.0 * u, ri - 2.4 * u, "black", lw=1.0, scale=7, zorder=5)
+        ax.text(*at, lab, fontsize=7, ha="center", va="center", zorder=7, bbox=box)
+    mid_f = 0.5 * (np.array([27.0, 24.0]) + ri)
+    ax.text(mid_f[0] + 3.0, mid_f[1] - 4.5, r"$\mathbf{E}_{\mathcal{F},i}$", fontsize=7.5, ha="left", va="center", zorder=7, bbox=box)
+    mid_n = 0.5 * (np.array([-13.0, -27.0]) + ri)
+    ax.text(mid_n[0] - 3.5, mid_n[1] - 1.0, r"$\mathbf{E}_{\mathcal{N},i}$", fontsize=7.5, ha="right", va="center", zorder=7, bbox=box)
+    # the sail radius
+    a_r = np.radians(-38.0)
+    ax.plot([0, R * np.cos(a_r)], [0, R * np.sin(a_r)], color="0.25", lw=0.5, zorder=5)
+    ax.plot(0, 0, "+", ms=4, mew=0.6, color="0.25", zorder=5)
+    ax.text(0.62 * R * np.cos(a_r), 0.62 * R * np.sin(a_r) - 1.0, r"$R$", fontsize=7.5, ha="center", va="center", zorder=7, bbox=box)
+    # how far the grazing waves of the two mirror-image orders travel inside the sail to the patch
+    for mn, x_from, y_w, lab in (((-2, 0), R, -57.5, r"$(-2,0)$ grazing wave: $3R/2$ of the sail"),
+                                 ((2, 0), -R, -72.0, r"$(2,0)$: $R/2$")):
+        _arrow(ax, (x_from, y_w), (c0[0], y_w), COLOUR[mn], lw=1.1)
+        ax.plot([x_from, x_from], [y_w - 2.0, y_w + 2.0], color=COLOUR[mn], lw=0.8)
+        ax.text(c0[0] + 3.0 if mn == (2, 0) else 0.5 * (x_from + c0[0]) + 4.0, y_w - (0.0 if mn == (2, 0) else 2.4), lab, fontsize=6.5,
+                ha="left" if mn == (2, 0) else "center", va="center" if mn == (2, 0) else "top")
+    ax.plot([c0[0], c0[0]], [-75.0, -rp - 1.0], color="0.45", lw=0.5, ls=(0, (1, 2)), zorder=1)
+    # axes
+    o = np.array([-68.0, 40.0])
+    _arrow(ax, o, o + np.array([11.0, 0.0]), "black", lw=0.7, scale=5)
+    _arrow(ax, o, o + np.array([0.0, 11.0]), "black", lw=0.7, scale=5)
+    ax.text(o[0] + 12.5, o[1], "$x$", fontsize=7.5, ha="left", va="center")
+    ax.text(o[0], o[1] + 12.5, "$y$", fontsize=7.5, ha="center", va="bottom")
+    ax.set_xlim(-78.0, 60.0)
+    ax.set_ylim(-79.0, 59.0)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    # ---- the definitions, between the two sketches ----
+    x_t, w_t = 0.35 + side + 0.15, 4.75
+    at = fig.add_axes([x_t / W, y0 / H, w_t / W, SCHEME_H_CM / H])
+    at.axis("off")
+    at.set_xlim(0, 1)
+    at.set_ylim(0, 1)
+    for y_, colour, txt in ((0.89, FAR_COLOUR, r"far group $\mathcal{F}_i$: the thrusters more" "\n" rf"than $\ell={rho:g}~\mu$m from thruster $i$"),
+                            (0.74, NEAR_COLOUR, r"near group $\mathcal{N}_i$: the other" "\n" r"thrusters, within $\ell$ of it")):
+        at.plot(0.035, y_, "o", ms=4.5, color=colour, mew=0, clip_on=False)
+        at.text(0.10, y_, txt, fontsize=7, ha="left", va="center", linespacing=1.25)
+    at.text(0.0, 0.56, "share of the far group in the light\nrescattered onto the patch:", fontsize=7, ha="left", va="center",
+            linespacing=1.25)
+    at.text(0.0, 0.385, r"$\eta_{\hat{\mathbf{e}}}=\left\langle\frac{|\hat{\mathbf{e}}\cdot\mathbf{E}_{\mathcal{F},i}|^{2}}"
+                       r"{|\hat{\mathbf{e}}\cdot\mathbf{E}_{\mathcal{F},i}|^{2}+|\hat{\mathbf{e}}\cdot\mathbf{E}_{\mathcal{N},i}|^{2}}"
+                       r"\right\rangle$", fontsize=10, ha="left", va="center")
+    at.text(0.0, 0.185, r"$\langle\cdot\rangle$: mean over the thrusters $i$ of the patch;" "\n"
+                        r"$\hat{\mathbf{e}}$: incident polarization", fontsize=7, ha="left", va="center", linespacing=1.25)
+    at.text(0.0, 0.055, r"$\eta=\frac{1}{2}\,(\eta_{\hat{\mathbf{x}}}+\eta_{\hat{\mathbf{y}}})$" "   (unpolarized beam)", fontsize=7.5,
+            ha="left", va="center")
+
+    # ---- b: a cell of the map and its distance from an anomaly ----
+    wb, hb = 3.45, 3.85
+    xb = W - 0.3 - wb
+    axb = fig.add_axes([xb / W, (y0 + 1.25) / H, wb / W, hb / H])
+    axb.text(-1.25 / wb, 1.0 + 0.12 / hb, "b", transform=axb.transAxes, fontsize=9, fontweight="bold", ha="left", va="bottom")
+    beta = np.linspace(-15.0, 15.0, 601)
+    for mn, b_lab, ha in (((-2, 0), -7.0, "left"), ((2, 0), 7.0, "right")):
+        axb.plot(beta, F.anomaly_d(mn, beta), color=COLOUR[mn], lw=1.0)
+        axb.text(b_lab, 1.86, rf"$({mn[0]},0)$", fontsize=6.5, ha=ha, va="center")
+    b_c = 6.5
+    d_ra = float(F.anomaly_d((-2, 0), b_c))
+    d_c = d_ra + 0.17
+    axb.plot([b_c, b_c], [d_ra, d_c], color="black", lw=0.6)
+    axb.plot([b_c - 0.5, b_c + 0.5], [d_ra, d_ra], color="black", lw=0.6)
+    axb.plot(b_c, d_c, "s", ms=3.6, mfc="black", mec="black", mew=0, zorder=5)
+    axb.text(b_c - 0.9, 0.5 * (d_ra + d_c), r"$d-d_{\mathrm{RA}}$", fontsize=7, ha="right", va="center")
+    axb.text(b_c - 1.0, d_c + 0.012, r"cell $(\beta,\,d)$", fontsize=6.5, ha="right", va="bottom")
+    axb.set_xlim(-15, 15)
+    axb.set_ylim(F.D_MIN_UM, 2.7)
+    axb.xaxis.set_major_locator(mticker.MultipleLocator(10))
+    axb.yaxis.set_major_locator(mticker.MultipleLocator(0.3))
+    axb.set_xlabel(r"Sail tilt $\beta$ [deg]")
+    axb.set_ylabel(r"Lattice constant $d$ [$\mu$m]")
 
 
 def main() -> None:
@@ -144,7 +263,7 @@ def main() -> None:
     # the share across the (-2, 0) and (2, 0) lines: bins of d - d_RA
     edges = np.arange(-PROFILE_SPAN_NM, PROFILE_SPAN_NM + 1e-9, PROFILE_BIN_NM)
     profile = {}
-    lines.append(f"D. SHARE ACROSS THE LINES (figure panel b): bins of d - d_RA, cells with every other line at least "
+    lines.append(f"D. SHARE ACROSS THE LINES (figure panel d): bins of d - d_RA, cells with every other line at least "
                  f"{1e3 * PROFILE_CLEAR_UM:g} nm away; median [25th, 75th percentile] in %")
     for mn in ((-2, 0), (2, 0)):
         q = orders.index(mn)
@@ -177,17 +296,19 @@ def main() -> None:
     print("\n".join(lines))
 
     # ---- figure ----
-    W, H = SIZE_CM
+    W, H0 = SIZE_CM
+    H = H0 + SCHEME_H_CM
     fig = F.new_fig(W, H)
+    draw_scheme(fig, W, H, H0, rho)
     left, gap, right, bottom, top = 1.3, 1.8, 0.25, 1.0, 0.45
     w = (W - left - right - gap) / 2
-    h = H - bottom - top
+    h = H0 - bottom - top
     axa = fig.add_axes([left / W, bottom / H, w / W, h / H])
     axb = fig.add_axes([(left + w + gap) / W, bottom / H, w / W, h / H])
-    for ax, letter in ((axa, "a"), (axb, "b")):
+    for ax, letter in ((axa, "c"), (axb, "d")):
         ax.text(-1.05 / w, 1.0 + 0.1 / h, letter, transform=ax.transAxes, fontsize=9, fontweight="bold", ha="left",
                 va="bottom")
-    # a: the fraction of cells with a share above s
+    # c: the fraction of cells with a share above s
     grid = np.linspace(0.0, 100.0, 1001)
     sets = (("whole map", np.ones(s.shape, bool), "black", "-"),
             (rf"within {1e3 * NEAR_UM:g} nm of $(-2,0)$", D[orders.index((-2, 0))] <= NEAR_UM, COLOUR[(-2, 0)], "-"),
@@ -203,7 +324,7 @@ def main() -> None:
     axa.set_xlabel(r"Share $\eta$ from thrusters $>40~\mu$m away [%]")
     axa.set_ylabel("Cells with a larger share [%]")
     axa.legend(loc="upper right", fontsize=6, frameon=False, handlelength=1.6, borderaxespad=0.3, labelspacing=0.25)
-    # b: the share across the two mirror-image lines
+    # d: the share across the two mirror-image lines
     for mn in ((-2, 0), (2, 0)):
         pr = profile[mn]
         axb.fill_between(pr[:, 0], pr[:, 2], pr[:, 3], color=COLOUR[mn], alpha=0.2, lw=0)
