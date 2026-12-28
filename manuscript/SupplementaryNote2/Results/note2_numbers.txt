@@ -1,0 +1,89 @@
+Supplementary Note 2 -- numbers (written by analyze_dipole_validity.py)
+====================================================================================================
+tilt theta = 0 ... 90 deg in steps of 1 deg (91 values); polarization angle chi = 0, 15, 30, 45, 60, 75, 90 deg
+
+[checks of the stored scans against an independent plane-wave expansion (tmatrix_tools.py)]
+extinction cross section: largest relative difference 7.2e-07; multipole share: largest difference 2.9e-17
+stored peak-normalized error arrays reproduced to 0.0e+00
+
+[share of the scattered power carried by multipoles of order l >= 2]
+normal incidence: 0.254%
+over all tilts and polarizations: 0.137% (theta = 57 deg, chi = 0 deg) to 0.284% (theta = 81 deg, chi = 90 deg)
+chi = 0      : 0.137% to 0.254% (largest at theta = 0 deg)
+chi = 90 deg : 0.254% to 0.284% (largest at theta = 81 deg)
+unpolarized (sum of chi = 0 and 90 deg): 0.202% to 0.254% (largest at theta = 0 deg)
+
+[normal incidence, theta = 0]
+extinction cross section: full wave 0.7230 um^2, dipole model 0.7509 um^2 (+3.86%)
+force along the beam F_z c/I0: full wave 0.5792 um^2, dipole model 0.6032 um^2 (+4.16%)
+recoil force along the beam c/I0: full wave -0.1438 um^2, dipole model -0.1477 um^2 (+2.68%); F_z / sigma_ext = 0.8011 (full), 0.8033 (dipole)
+ranges over tilt and polarization (full wave): sigma_ext 0.4537-0.7230 um^2; |F| c/I0 0.4855-0.5860 um^2; |F_rec| c/I0 0.0055-0.1438 um^2; largest |F_x| c/I0 0.0866 um^2 (theta = 44 deg, chi = 90 deg)
+chi = 0      : largest |F_x| c/I0 = 0.0604 um^2 at theta = 44 deg (F_x/F_z = -0.1037; sign of F_x: -)
+chi = 90 deg : largest |F_x| c/I0 = 0.0866 um^2 at theta = 44 deg (F_x/F_z = -0.1655; sign of F_x: -)
+
+[errors of the dipole model, all 91 tilts x 7 polarizations]
+peak-normalized: |X_dipole - X_full| / max over tilt of |X_full| (per polarization); pointwise: |X_dipole - X_full| / |X_full| at the same tilt
+extinction cross section           peak-normalized: worst 3.92% (theta = 18 deg, chi = 90 deg), mean 2.32%, rms 2.60%; pointwise: worst 4.20% (theta = 27 deg, chi = 90 deg), mean 2.64%
+force along the beam F_z           peak-normalized: worst 4.32% (theta = 22 deg, chi = 90 deg), mean 2.43%, rms 2.77%; pointwise: worst 4.49% (theta = 27 deg, chi = 90 deg), mean 2.52%
+force across the beam F_x          peak-normalized: worst 8.93% (theta = 51 deg, chi = 0 deg), mean 5.07%, rms 5.74%
+force vector                       peak-normalized: worst 4.37% (theta = 24 deg, chi = 90 deg), mean 2.61%, rms 2.86%; pointwise: worst 4.53% (theta = 28 deg, chi = 90 deg), mean 2.71%
+recoil force vector                peak-normalized: worst 5.00% (theta = 65 deg, chi = 90 deg), mean 3.74%, rms 3.80%; pointwise: worst 101.55% (theta = 90 deg, chi = 45 deg), mean 9.12%
+force across the beam F_x, other normalizations: |dF_x| / |F| at the same tilt: worst 1.33%, mean 0.67%; |dF_x| / F_z(theta = 0): worst 1.19%
+force across the beam F_x, pointwise, where |F_x| exceeds half its peak: worst 10.56%, mean 8.05%
+recoil force vector, pointwise, theta <= 45 deg: worst 6.49%, mean 3.79%
+recoil force vector, pointwise, theta <= 60 deg: worst 9.56%, mean 4.64%
+recoil force vector, pointwise, theta <= 75 deg: worst 16.11%, mean 5.93%
+ratio F_x(dipole) / F_x(full wave) where |F_x| exceeds half its peak: 1.056 to 1.106 (mean 1.080); at the tilt of largest |F_x|: 1.086 (chi = 0), 1.076 (chi = 90 deg)
+the two principal polarizations only (chi = 0 and 90 deg):
+   extinction cross section        peak-normalized: worst 3.92% (theta = 18 deg, chi = 90 deg), mean 2.40%, rms 2.69%; pointwise: worst 4.20% (theta = 27 deg, chi = 90 deg), mean 2.74%
+   force along the beam F_z        peak-normalized: worst 4.32% (theta = 22 deg, chi = 90 deg), mean 2.57%, rms 2.92%; pointwise: worst 4.49% (theta = 27 deg, chi = 90 deg), mean 2.67%
+   force across the beam F_x       peak-normalized: worst 8.93% (theta = 51 deg, chi = 0 deg), mean 5.10%, rms 5.77%
+   force vector                    peak-normalized: worst 4.37% (theta = 24 deg, chi = 90 deg), mean 2.73%, rms 3.00%; pointwise: worst 4.53% (theta = 28 deg, chi = 90 deg), mean 2.84%
+   recoil force vector             peak-normalized: worst 5.00% (theta = 65 deg, chi = 90 deg), mean 3.73%, rms 3.81%; pointwise: worst 21.91% (theta = 90 deg, chi = 90 deg), mean 7.79%
+unpolarized light (mean of chi = 0 and 90 deg):
+   extinction cross section        peak-normalized: worst 3.86% (theta = 0 deg, chi = 0 deg), mean 2.20%, rms 2.47%; pointwise: worst 3.86% (theta = 0 deg, chi = 0 deg), mean 2.50%
+   force along the beam F_z        peak-normalized: worst 4.16% (theta = 0 deg, chi = 0 deg), mean 2.23%, rms 2.55%; pointwise: worst 4.16% (theta = 0 deg, chi = 0 deg), mean 2.30%
+   force across the beam F_x       peak-normalized: worst 8.34% (theta = 52 deg, chi = 0 deg), mean 5.05%, rms 5.70%
+   force vector                    peak-normalized: worst 4.16% (theta = 0 deg, chi = 0 deg), mean 2.44%, rms 2.65%; pointwise: worst 4.16% (theta = 0 deg, chi = 0 deg), mean 2.52%
+   recoil force vector             peak-normalized: worst 4.33% (theta = 58 deg, chi = 0 deg), mean 3.72%, rms 3.76%; pointwise: worst 101.55% (theta = 90 deg, chi = 0 deg), mean 12.25%
+sign of the error: dipole model minus full wave, extinction: -4.02% to +4.20% of the full-wave value; |F|: -3.42% to +4.52%
+
+[recoil force in the frame of the thruster (axis = z)]
+component along -n: full wave 0.0000 to 0.1438 um^2, dipole model 0.0000 to 0.1477 um^2 (c/I0)
+component perpendicular to n, relative to F_z(theta = 0): full wave at most 5.49% (theta = 90 deg, chi = 90 deg), dipole model at most 6.69%; rms over tilt and polarization: 2.73% (full), 3.09% (dipole)
+theta <= 30 deg: |F_rec| >= 86.2% of its largest value; angle between the recoil force and -n at most 7.57 deg (full wave), 8.61 deg (dipole model); angle between the full-wave and dipole-model recoil forces at most 1.07 deg; |F_rec| dipole/full 1.027 to 1.040
+theta <= 45 deg: |F_rec| >= 70.0% of its largest value; angle between the recoil force and -n at most 12.96 deg (full wave), 14.70 deg (dipole model); angle between the full-wave and dipole-model recoil forces at most 2.00 deg; |F_rec| dipole/full 1.027 to 1.057
+theta <= 60 deg: |F_rec| >= 49.3% of its largest value; angle between the recoil force and -n at most 21.74 deg (full wave), 24.43 deg (dipole model); angle between the full-wave and dipole-model recoil forces at most 3.59 deg; |F_rec| dipole/full 1.027 to 1.082
+theta <= 75 deg: |F_rec| >= 25.6% of its largest value; angle between the recoil force and -n at most 40.72 deg (full wave), 44.39 deg (dipole model); angle between the full-wave and dipole-model recoil forces at most 7.66 deg; |F_rec| dipole/full 1.002 to 1.134
+theta <= 90 deg: |F_rec| >= 3.8% of its largest value; angle between the recoil force and -n at most 90.00 deg (full wave), 90.00 deg (dipole model); angle between the full-wave and dipole-model recoil forces at most 30.28 deg; |F_rec| dipole/full 0.349 to 2.015
+
+[radiation pattern d sigma_sca / d Omega at normal incidence, E along x; polar angle in steps of 1 deg]
+plane containing E (xz) : largest |difference| / largest full-wave value 7.30% (at 180 deg), rms 4.43%; forward 0.1166 (full) / 0.1248 (dipole) um^2/sr; backward 0.04578 / 0.05429 um^2/sr; backward/forward 0.3926 / 0.4350
+plane containing B (yz) : largest |difference| / largest full-wave value 7.30% (at 180 deg), rms 5.09%; forward 0.1166 (full) / 0.1248 (dipole) um^2/sr; backward 0.04578 / 0.05429 um^2/sr; backward/forward 0.3926 / 0.4350
+
+[induced dipole moments for a plane wave: full T-matrix (b = T a, l = 1 part) vs dipole block alone (alpha E, alpha B at the center)]
+|p_full - p_dipole| / |p_dipole|: 0.00% to 2.85% (largest at theta = 34 deg, chi = 0 deg), mean 1.73%
+|m_full - m_dipole| / |m_dipole|: 0.04% to 5.44% (largest at theta = 58 deg, chi = 90 deg), mean 2.84%
+at normal incidence: 1.72% (p), 2.17% (m)
+
+[force routine of the sail simulations (simulation/forces.py with configs/optimized_disk_config.py) for one disk in a plane wave]
+configuration: polarizability_model = uniaxial_constant, recoil_gamma = 1, wavelength = 1064 nm
+with the full-precision polarizabilities: largest |F_simulation - F_dipole model| / |F_dipole model| = 9.7e-16
+with the polarizabilities of the configuration (three significant figures): largest difference from the full-precision dipole model 0.09%, mean 0.03%
+   force vector, simulation values vs full wave peak-normalized: worst 4.38% (theta = 24 deg, chi = 90 deg), mean 2.62%, rms 2.86%; pointwise: worst 4.55% (theta = 28 deg, chi = 90 deg), mean 2.71%
+dipole-model torque on one disk (simulation/forces.dipole_torque; no full-wave counterpart was computed): largest |torque| c/I0 = 3.5970e-02 um^3 (theta = 90 deg, chi = 45 deg), i.e. |torque| / (F_z(0) lambda0) = 0.058, a lever arm |torque| / F_z(0) of 62 nm
+   chi = 0      : largest |torque_y| / (F_z(0) lambda0) = 0.023 at theta = 45 deg (lever arm 25 nm); other components at most 0.0e+00 of it
+   chi = 90 deg : largest |torque_y| / (F_z(0) lambda0) = 0.035 at theta = 45 deg (lever arm 37 nm); other components at most 2.0e-16 of it
+
+[COMSOL cross-check (3D, n = 3.5518 + 8.34258e-5 i, r = 165.5 nm, h = 205 nm, Maxwell stress tensor on a sphere of radius 500 nm)]
+forces as F c/I0 in um^2 with I0 = E0^2/(2 Z0); T-matrix (full wave) and dipole model from the stored scans
+mesh 2 (15543 elements) theta = -30 deg, chi = 0 deg: COMSOL F = (+0.0539, +0.0000, +0.5851), T-matrix (+0.0529, +0.0000, +0.5826), dipole model (+0.0568, +0.0000, +0.5909); |dF|/|F|: COMSOL vs T-matrix 0.46%, dipole model vs COMSOL 1.11%; F_x/F_z: +0.0922 / +0.0909 / +0.0962; sigma_ext 0.7034 (COMSOL, sca + abs) / 0.6948 / 0.7058 um^2
+mesh 2 (15543 elements) theta = -30 deg, chi = 90 deg: COMSOL F = (+0.0770, -0.0002, +0.5497), T-matrix (+0.0758, -0.0000, +0.5476), dipole model (+0.0807, +0.0000, +0.5721); |dF|/|F|: COMSOL vs T-matrix 0.44%, dipole model vs COMSOL 4.09%; F_x/F_z: +0.1401 / +0.1385 / +0.1411; sigma_ext 0.6546 (COMSOL, sca + abs) / 0.6461 / 0.6732 um^2
+mesh 2 (15578 elements) theta = +0 deg, chi = 0 deg: COMSOL F = (-0.0000, -0.0001, +0.5806), T-matrix (+0.0000, +0.0000, +0.5792), dipole model (+0.0000, +0.0000, +0.6032); |dF|/|F|: COMSOL vs T-matrix 0.25%, dipole model vs COMSOL 3.89%; F_x/F_z: -0.0000 / +0.0000 / +0.0000; sigma_ext 0.7315 (COMSOL, sca + abs) / 0.7230 / 0.7509 um^2
+mesh 2 (15578 elements) theta = +0 deg, chi = 90 deg: COMSOL F = (-0.0002, -0.0007, +0.5808), T-matrix (+0.0000, +0.0000, +0.5792), dipole model (+0.0000, +0.0000, +0.6032); |dF|/|F|: COMSOL vs T-matrix 0.30%, dipole model vs COMSOL 3.87%; F_x/F_z: -0.0003 / +0.0000 / +0.0000; sigma_ext 0.7316 (COMSOL, sca + abs) / 0.7230 / 0.7509 um^2
+mesh 2 (15468 elements) theta = +30 deg, chi = 0 deg: COMSOL F = (-0.0537, -0.0000, +0.5853), T-matrix (-0.0529, +0.0000, +0.5826), dipole model (-0.0568, +0.0000, +0.5909); |dF|/|F|: COMSOL vs T-matrix 0.47%, dipole model vs COMSOL 1.11%; F_x/F_z: -0.0917 / -0.0909 / -0.0962; sigma_ext 0.7033 (COMSOL, sca + abs) / 0.6948 / 0.7058 um^2
+mesh 2 (15468 elements) theta = +30 deg, chi = 90 deg: COMSOL F = (-0.0770, +0.0001, +0.5497), T-matrix (-0.0758, -0.0000, +0.5476), dipole model (-0.0807, +0.0000, +0.5721); |dF|/|F|: COMSOL vs T-matrix 0.44%, dipole model vs COMSOL 4.08%; F_x/F_z: -0.1401 / -0.1385 / -0.1411; sigma_ext 0.6545 (COMSOL, sca + abs) / 0.6461 / 0.6732 um^2
+mesh 2 summary: COMSOL vs T-matrix at most 0.47%; dipole model vs COMSOL at most 4.09%
+mesh 1 (37018 elements) theta = +30 deg, chi = 0 deg: COMSOL F = (-0.0528, -0.0000, +0.5812), T-matrix (-0.0529, +0.0000, +0.5826), dipole model (-0.0568, +0.0000, +0.5909); |dF|/|F|: COMSOL vs T-matrix 0.25%, dipole model vs COMSOL 1.82%; F_x/F_z: -0.0908 / -0.0909 / -0.0962; sigma_ext 0.6954 (COMSOL, sca + abs) / 0.6948 / 0.7058 um^2
+mesh 1 (37018 elements) theta = +30 deg, chi = 90 deg: COMSOL F = (-0.0755, +0.0003, +0.5464), T-matrix (-0.0758, -0.0000, +0.5476), dipole model (-0.0807, +0.0000, +0.5721); |dF|/|F|: COMSOL vs T-matrix 0.23%, dipole model vs COMSOL 4.76%; F_x/F_z: -0.1382 / -0.1385 / -0.1411; sigma_ext 0.6475 (COMSOL, sca + abs) / 0.6461 / 0.6732 um^2
+mesh 1 summary: COMSOL vs T-matrix at most 0.25%; dipole model vs COMSOL at most 4.76%

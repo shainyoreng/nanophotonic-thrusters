@@ -1,0 +1,116 @@
+Supplementary Note 1 -- numbers (written by analyze_polarizabilities.py)
+====================================================================================================
+[geometry and material]
+radius r = 165.4853 nm, height h = 204.9861 nm (diameter 330.9706 nm); to the precision of the paper: 165.5 nm, 205 nm
+volume V = pi r^2 h = 1.7636e+07 nm^3 = 17.6357 x 10^6 nm^3; geometric cross section pi r^2 = 0.08603 um^2
+n_Si(1064 nm) = 3.5498 + 8.2444e-05 i  (Green & Keevers 1995 table: n(1060) = 3.551, n(1070) = 3.548; absorption coefficient 11.1 and 8.0 cm^-1)
+check: this interpolation reproduces the index stored with the spectrum at all 81 wavelengths to 8.7e-19
+k = 2 pi / lambda0 = 5.9052493e+06 m^-1;  2 k^3 / 3 = 0.13728512 per 10^6 nm^3
+
+[polarizabilities at 1064 nm, reference T-matrix]   alpha~ = -i T(l=1) = (2 k^3/3) alpha
+comp.    alpha~                     |alpha~| arg (deg) alpha (10^6 nm^3)        |alpha|/V  alpha_ee or alpha_mm (SI)  Im(1/alpha~)
+e_perp   0.4855045 + 0.6186500 i    0.7864   51.88     3.53647 + 4.50631 i      0.3248     3.9349 + 5.0140 i x 1e-31 F m^2 -1.000336
+e_par    0.4511708 + 0.2848663 i    0.5336   32.27     3.28638 + 2.07500 i      0.2204     3.6566 + 2.3087 i x 1e-31 F m^2 -1.000570
+m_perp   -0.4191185 + 0.7705782 i   0.8772   118.54    -3.05291 + 5.61298 i     0.3623     -3.0529 + 5.6130 i x 1e-14 A m^2/T -1.001465
+m_par    -0.3961927 + 0.1950773 i   0.4416   153.79    -2.88591 + 1.42096 i     0.1824     -2.8859 + 1.4210 i x 1e-14 A m^2/T -1.000274
+stored passivity values (si_data.json) agree to 0.0e+00
+-Im(1/alpha~) - 1: 3.36e-04, 5.70e-04, 1.46e-03, 2.74e-04
+ratios: |a~_e_par|/|a~_e_perp| = 0.678, |a~_m_par|/|a~_m_perp| = 0.503
+phase differences: arg(a~_m_par) - arg(a~_e_perp) = 101.9 deg, arg(a~_m_perp) - arg(a~_e_par) = 86.3 deg, arg(a~_m_perp) - arg(a~_e_perp) = 66.7 deg
+
+[consistency with Table 1 of the paper]
+e_perp   paper 0.4855 + 0.6187 i / 3.537 + 4.506 i ; full precision 0.48550452 + 0.61864998 i / 3.536469 + 4.506315 i rounds to 0.4855 + 0.6186 i / 3.536 + 4.506 i : differs in the last digit (by 1 and 1 units)
+e_par    paper 0.4512 + 0.2849 i / 3.286 + 2.075 i ; full precision 0.45117076 + 0.28486626 i / 3.286378 + 2.074997 i rounds to 0.4512 + 0.2849 i / 3.286 + 2.075 i : identical
+m_perp   paper -0.4191 + 0.7706 i / -3.053 + 5.613 i ; full precision -0.41911853 + 0.77057819 i / -3.052906 + 5.612977 i rounds to -0.4191 + 0.7706 i / -3.053 + 5.613 i : identical
+m_par    paper -0.3962 + 0.1951 i / -2.886 + 1.421 i ; full precision -0.39619269 + 0.19507731 i / -2.885911 + 1.420965 i rounds to -0.3962 + 0.1951 i / -2.886 + 1.421 i : identical
+largest difference between Table 1 as printed and the full-precision values: 5.0e-05 (alpha~), 6.2e-04 (10^6 nm^3)
+
+[values used in the sail simulations: simulation/config.py defaults, converted back to 10^6 nm^3]
+e_perp   simulation 3.5400 + 4.5100 i; full precision 3.536469 + 4.506315 i rounds (3 significant figures) to 3.54 + 4.51 i: same; relative deviation 0.089%; alpha~ = 0.485989 + 0.619156 i; Im(1/alpha~) = -0.99938
+e_par    simulation 3.2900 + 2.0800 i; full precision 3.286378 + 2.074997 i rounds (3 significant figures) to 3.29 + 2.07 i: simulation value differs by one unit of the last digit; relative deviation 0.159%; alpha~ = 0.451668 + 0.285553 i; Im(1/alpha~) = -1.00003
+m_perp   simulation -3.0500 + 5.6100 i; full precision -3.052906 + 5.612977 i rounds (3 significant figures) to -3.05 + 5.61 i: same; relative deviation 0.065%; alpha~ = -0.418720 + 0.770170 i; Im(1/alpha~) = -1.00219
+m_par    simulation -2.8900 + 1.4200 i; full precision -2.885911 + 1.420965 i rounds (3 significant figures) to -2.89 + 1.42 i: same; relative deviation 0.131%; alpha~ = -0.396754 + 0.194945 i; Im(1/alpha~) = -0.99758
+relative deviation: min 0.065%, max 0.159%
+passivity bound Im(1/alpha~) <= -1 after rounding: violated by e_perp, m_par (by 0.06%, 0.24% of the radiative rate)
+single-dipole absorbed fraction of the extinction, 1 - |alpha~|^2 / Im(alpha~) (negative = gain): e_perp -6.20e-04, e_par +2.96e-05, m_perp +2.18e-03, m_par -2.42e-03
+(same quantity, full precision: +3.35e-04, +5.70e-04, +1.46e-03, +2.74e-04)
+
+[T-matrix, l <= 5, 70 x 70]
+largest |T| = 0.87718
+largest diagonal |T_ll| per order l = 1..5: 8.7718e-01, 3.4226e-02, 9.1605e-04, 1.6971e-05, 2.0110e-07
+dipole block: largest off-diagonal element 5.61e-09 (json 5.61e-09)
+unitarity defect max|S^H S - 1|, S = 1 + 2T: 1.193e-03 with the absorbing index (json 1.193e-03); 4.40e-11 for the lossless index n = 3.5498 (json, T-matrix not stored)
+origin of -Im(1/alpha~) - 1 = (1 - |S_ii|^2) / (4 |alpha~|^2): power that a dipole wave loses to absorption, 1 - sum_j |S_ji|^2, and to outgoing waves of higher order, sum_{j != i} |S_ji|^2 (both as fractions of the incoming wave)
+   e_perp  absorbed 1.767e-04, converted to l >= 2: 6.534e-04; (sum)/(4|alpha~|^2) = 3.356e-04 [absorption 7.14e-05 + conversion 2.64e-04]; -Im(1/alpha~) - 1 = 3.356e-04
+   e_par   absorbed 8.380e-05, converted to l >= 2: 5.659e-04; (sum)/(4|alpha~|^2) = 5.705e-04 [absorption 7.36e-05 + conversion 4.97e-04]; -Im(1/alpha~) - 1 = 5.705e-04
+   m_perp  absorbed 1.193e-03, converted to l >= 2: 3.315e-03; (sum)/(4|alpha~|^2) = 1.465e-03 [absorption 3.88e-04 + conversion 1.08e-03]; -Im(1/alpha~) - 1 = 1.465e-03
+   m_par   absorbed 2.013e-04, converted to l >= 2: 1.276e-05; (sum)/(4|alpha~|^2) = 2.743e-04 [absorption 2.58e-04 + conversion 1.64e-05]; -Im(1/alpha~) - 1 = 2.743e-04
+largest couplings between the dipole block and higher orders, |T_(tau,l,m),(tau',l',m')|: (0, 1, -1)<-(1, 2, -1) 0.0269; (1, 1, -1)<-(0, 2, -1) 0.0126; (1, 1, 0)<-(1, 3, 0) 0.0119
+
+[settings of the finite-element model (data_generation/bor_tmatrix.py); lengths in nm]
+circumscribed radius of the disk sqrt(r^2 + (h/2)^2) = 194.65 nm
+fast      order p = 3; element size: silicon 50, vacuum 160, PML 160, edges 6; vacuum gap 100; PML thickness 500, sigma = 10; outer radius of the vacuum region 294.7
+accurate  order p = 5; element size: silicon 35, vacuum 110, PML 110, edges 2; vacuum gap 150; PML thickness 600, sigma = 10; outer radius of the vacuum region 344.7
+reference order p = 6; element size: silicon 25, vacuum 90, PML 90, edges 0.3; vacuum gap 300; PML thickness 900, sigma = 10; outer radius of the vacuum region 494.7
+
+[numerical convergence: axisymmetric finite elements, three settings; dT = max |T - T_reference| over all elements]
+fast      order p = 3: dT = 9.604e-05 (relative to max|T|: 1.095e-04); |d alpha~| = 9.56e-05, 9.60e-05, 7.86e-05, 1.40e-06; run time 1.2 s (one core)
+accurate  order p = 5: dT = 7.824e-06 (relative to max|T|: 8.920e-06); |d alpha~| = 7.82e-06, 6.72e-06, 4.32e-07, 2.85e-11; run time 5.0 s (one core)
+reference order p = 6: dT = 0.000e+00 (relative to max|T|: 0.000e+00); |d alpha~| = 0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00; run time 30.4 s (one core)
+
+[validation 1: Mie theory, silicon spheres, setting 'accurate']
+sphere R = 150 nm: largest relative error of the diagonal elements, all l <= 5 and m: 1.12e-07; largest off-diagonal element 6.7e-10
+sphere R = 200 nm: largest relative error of the diagonal elements, all l <= 5 and m: 4.33e-08; largest off-diagonal element 1.0e-09
+
+[validation 2: independent three-dimensional finite-element T-matrices of the same disk]
+T_fem3d_accurate.npy (fine) dT = 3.155e-07 (relative 3.597e-07); |d alpha~| = 3.2e-07, 1.7e-07, 1.1e-07, 2.7e-08
+T_fem3d_fast.npy (coarse) dT = 2.715e-05 (relative 3.096e-05); |d alpha~| = 2.7e-05, 1.7e-05, 1.1e-05, 1.3e-06
+
+[validation 3: extended-boundary-condition method (NFM-DS), dT versus expansion rank]
+rank 16 double precision: dT = 5.698e-03 (relative 6.495e-03)
+rank 20 double precision: dT = 3.755e-03 (relative 4.281e-03)
+rank 24 double precision: dT = 2.554e-03 (relative 2.911e-03)
+rank 28 double precision: dT = 2.205e-03 (relative 2.514e-03)
+rank 32 double precision: dT = 1.893e-03 (relative 2.158e-03), unitarity defect 1.19e-03
+rank 48 double precision: dT = 9.213e-04 (relative 1.050e-03), unitarity defect 1.20e-03
+rank 64 double precision: dT = 8.020e-01 (relative 9.143e-01), unitarity defect 3.42e-01
+rank 24 quad   precision: dT = 2.554e-03 (relative 2.911e-03), unitarity defect 1.19e-03
+rank 64 quad   precision: dT = 6.695e-02 (relative 7.632e-02), unitarity defect 2.36e-02
+
+[validation 4: COMSOL (3D, n = 3.5518 + 8.34258e-5 i, r = 165.5 nm, h = 205 nm): exact dipole moments for three plane waves]
+quantity: induced moment / incident field at the disk centre, in polarizability-volume units (10^6 nm^3);
+'T-matrix, all orders' = the same quantity from the reference T-matrix (b = T a for the plane wave, l = 1 part);
+'dipole block' = Table 1 (response to the field at the centre only).
+case kz_Ex (k || axis, E perp. axis): sigma_sca T-matrix 0.72283 um^2, COMSOL 0.72838 (mesh 2, 19606 elements), 0.72335 (mesh 1, 36879 elements)
+   e_perp  COMSOL mesh 2: 3.473 + 4.459 i, mesh 1: 3.476 + 4.444 i | T-matrix, all orders: 3.476 + 4.428 i | dipole block: 3.536 + 4.506 i
+           COMSOL vs T-matrix (all orders): 0.54% (mesh 2), 0.27% (mesh 1); COMSOL (mesh 1) vs dipole block: 1.52%; T-matrix all orders vs dipole block: 1.72%
+   m_perp  COMSOL mesh 2: -3.010 + 5.429 i, mesh 1: -3.013 + 5.426 i | T-matrix, all orders: -2.980 + 5.495 i | dipole block: -3.053 + 5.613 i
+           COMSOL vs T-matrix (all orders): 1.16% (mesh 2), 1.23% (mesh 1); COMSOL (mesh 1) vs dipole block: 2.99%; T-matrix all orders vs dipole block: 2.17%
+case kx_Ez (k perp. axis, E || axis): sigma_sca T-matrix 0.59422 um^2, COMSOL 0.59809 (mesh 2, 19606 elements), 0.59369 (mesh 1, 36879 elements)
+   e_par   COMSOL mesh 2: 3.233 + 2.058 i, mesh 1: 3.227 + 2.046 i | T-matrix, all orders: 3.218 + 2.032 i | dipole block: 3.286 + 2.075 i
+           COMSOL vs T-matrix (all orders): 0.79% (mesh 2), 0.45% (mesh 1); COMSOL (mesh 1) vs dipole block: 1.70%; T-matrix all orders vs dipole block: 2.08%
+   m_perp  COMSOL mesh 2: -3.202 + 5.743 i, mesh 1: -3.204 + 5.737 i | T-matrix, all orders: -3.167 + 5.807 i | dipole block: -3.053 + 5.613 i
+           COMSOL vs T-matrix (all orders): 1.11% (mesh 2), 1.20% (mesh 1); COMSOL (mesh 1) vs dipole block: 3.06%; T-matrix all orders vs dipole block: 3.52%
+case kx_Ey (k perp. axis, E perp. axis): sigma_sca T-matrix 0.45364 um^2, COMSOL 0.46092 (mesh 2, 19606 elements), 0.45716 (mesh 1, 36879 elements)
+   e_perp  COMSOL mesh 2: 3.603 + 4.630 i, mesh 1: 3.607 + 4.613 i | T-matrix, all orders: 3.606 + 4.597 i | dipole block: 3.536 + 4.506 i
+           COMSOL vs T-matrix (all orders): 0.57% (mesh 2), 0.29% (mesh 1); COMSOL (mesh 1) vs dipole block: 2.24%; T-matrix all orders vs dipole block: 1.99%
+   m_par   COMSOL mesh 2: -2.866 + 1.408 i, mesh 1: -2.865 + 1.406 i | T-matrix, all orders: -2.875 + 1.416 i | dipole block: -2.886 + 1.421 i
+           COMSOL vs T-matrix (all orders): 0.36% (mesh 2), 0.41% (mesh 1); COMSOL (mesh 1) vs dipole block: 0.78%; T-matrix all orders vs dipole block: 0.38%
+summary: COMSOL vs T-matrix (all orders): at most 1.23% (mesh 1), 1.16% (mesh 2); COMSOL mesh 1 vs mesh 2: at most 0.35%; COMSOL (mesh 1) vs dipole block: at most 3.06%; plane-wave response (T-matrix, all orders) vs dipole block: at most 3.52%
+
+[sensitivity to the refractive index, estimate]
+an index change dn = 0.0020 (to n = 3.5518) is equivalent, for the resonance positions, to a wavelength shift of 0.60 nm; with d alpha~/d lambda from the spectrum between 1060 and 1065 nm this changes alpha~ by about 0.28%, 0.24%, 0.84%, 0.18%
+
+[spectrum 900-1300 nm, step 5 nm, setting 'fast', l <= 4; 1064 nm is not a grid point]
+e_perp  zero of Re alpha~ (resonance): 951.6 nm; maximum of Im alpha~ in the window: 953.3 nm (value 0.9901)
+e_par   zero of Re alpha~ (resonance): none in the window nm; maximum of Im alpha~ in the window: 900.0 nm (value 0.9906)  [at the window edge]
+m_perp  zero of Re alpha~ (resonance): 1094.8 nm; maximum of Im alpha~ in the window: 1094.8 nm (value 0.9986)
+m_par   zero of Re alpha~ (resonance): 1232.2 nm; maximum of Im alpha~ in the window: 1232.1 nm (value 0.9984)
+lambda = 1060 nm, normal incidence: sigma_sca = 0.7028 um^2; dipoles 99.734%, quadrupoles 0.259%, l >= 3: 0.0073%
+lambda = 1065 nm, normal incidence: sigma_sca = 0.7282 um^2; dipoles 99.749%, quadrupoles 0.243%, l >= 3: 0.0076%
+
+[1064 nm, normal incidence, reference T-matrix]
+extinction cross section 0.7230 um^2 = 8.40 x geometric cross section (pi r^2)
+scattering cross section 0.7228 um^2; absorption 1.74e-04 um^2 (0.024% of the extinction)
+share of the scattered power per multipole order l = 1..5: 99.7460%, 0.2465%, 0.0075%, 0.0000%, 0.0000%
+share of l >= 2: 0.254% (stored phi_scan 0.254%, json m_phi 0.254%)
