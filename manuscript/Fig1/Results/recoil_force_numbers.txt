@@ -1,0 +1,7 @@
+Recoil force F_rec/(I/c) [um^2] in the particle frame (x, along n), beam at theta from n; angle of F_rec from -n [deg]
+  thruster     theta  0: (+0.0000, -0.1478)  |F| 0.1478  from -n    0.0
+  thruster     theta 15: (+0.0029, -0.1427)  |F| 0.1428  from -n    1.2
+  thruster     theta 30: (+0.0056, -0.1280)  |F| 0.1281  from -n    2.5
+  thruster     theta 45: (+0.0079, -0.1045)  |F| 0.1048  from -n    4.3
+  thruster     theta 60: (+0.0097, -0.0739)  |F| 0.0745  from -n    7.5
+  thruster     theta 75: (+0.0108, -0.0382)  |F| 0.0397  from -n   15.7
