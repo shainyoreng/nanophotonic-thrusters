@@ -140,7 +140,7 @@ README files of the folders concerned.
 If you use this code or data, please cite the manuscript:
 
 A. Lanis and L. Michaeli, "Nanophotonic thrusters: from freeform optical force design to
-emergent collective stability" (2026).
+emergent collective stability" (2027).
 
 ## Acknowledgement
 
