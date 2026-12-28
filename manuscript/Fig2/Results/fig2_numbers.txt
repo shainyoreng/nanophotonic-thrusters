@@ -1,0 +1,22 @@
+isolated-dipole forces F/(I/c) [um^2], unpolarized, theta 45 deg toward the centre, beam 1/e^2 radius 4 periods; lateral components drawn x3
+centered: F_net (-0.0000, +2.0308), tau_y +0.0000 (um^2 * d)
+   disk at x -3.00 z +0.00 d: F (-0.0258, +0.1818), -8.1 deg from z
+   disk at x -2.00 z +0.00 d: F (-0.0482, +0.3396), -8.1 deg from z
+   disk at x -1.00 z +0.00 d: F (-0.0701, +0.4941), -8.1 deg from z
+   disk at x +1.00 z +0.00 d: F (+0.0701, +0.4941), +8.1 deg from z
+   disk at x +2.00 z +0.00 d: F (+0.0482, +0.3396), +8.1 deg from z
+   disk at x +3.00 z +0.00 d: F (+0.0258, +0.1818), +8.1 deg from z
+tilted beta=20 deg: F_net (-0.0000, +2.1374), tau_y -0.3095 (um^2 * d)
+   disk at x -2.82 z +1.03 d: F (-0.0225, +0.1970), -6.5 deg from z
+   disk at x -1.88 z +0.68 d: F (-0.0391, +0.3421), -6.5 deg from z
+   disk at x -0.94 z +0.34 d: F (-0.0545, +0.4764), -6.5 deg from z
+   disk at x +0.94 z -0.34 d: F (+0.0545, +0.5263), +5.9 deg from z
+   disk at x +1.88 z -0.68 d: F (+0.0391, +0.3780), +5.9 deg from z
+   disk at x +2.82 z -1.03 d: F (+0.0225, +0.2176), +5.9 deg from z
+displaced delta=0.8 d: F_net (-0.0929, +2.0061), tau_y +1.3396 (um^2 * d)
+   disk at x -2.20 z +0.00 d: F (-0.0434, +0.3057), -8.1 deg from z
+   disk at x -1.20 z +0.00 d: F (-0.0664, +0.4676), -8.1 deg from z
+   disk at x -0.20 z +0.00 d: F (-0.0791, +0.5571), -8.1 deg from z
+   disk at x +1.80 z +0.00 d: F (+0.0530, +0.3734), +8.1 deg from z
+   disk at x +2.80 z +0.00 d: F (+0.0298, +0.2101), +8.1 deg from z
+   disk at x +3.80 z +0.00 d: F (+0.0131, +0.0921), +8.1 deg from z
