@@ -84,10 +84,24 @@ verdict of the map (boundaries interpolated linearly) against the outcome of the
     sail 4 (d = 2.09 um, theta = 30 deg) with coupling: map stable, run stays: agree
 agreement: 8 of 8
 
-== Fig. 1e (rigid sail of independent thrusters under a uniform unpolarized plane wave) ==
-source: ../Fig1/panel_e_sail_dynamics.py
-uniform intensity = 1.0e+10 W/m^2 (plane wave, E0 = sqrt(2 I / (eps0 c)) = 2.745e+06 V/m); R = 50 um; d = 2.09 um, lattice shifted by d/2: N = 1788; thruster tilt = 30 deg; m = 2.4740e-12 kg
-RK4 step = 100 ns; duration = 250 us (2500 steps); stored every 10 steps (1 us)
+== Fig. 1e (rigid sail of coupled thrusters under a uniform unpolarized plane wave) ==
+source: ../Fig1/panel_e_sail_dynamics.py, ../Fig1/data_generation/run_sail_dynamics.py
+uniform intensity = 1.0e+10 W/m^2 (E0 = sqrt(2 I / (eps0 c)) = 2.745e+06 V/m); collimated Gaussian beam with a waist of 1 m: relative intensity drop at the rim = 5.0e-09
+R = 50 um; d = 2.09 um, lattice shifted by d/2: N = 1788; thruster tilt = 30 deg; m = 2.4740e-12 kg
+RK4 step = 500 ns; duration = 250 us (500 steps); stored every 1 us
+translation, with coupling: at the end x = 28.99 um, z = 624.9 um, theta_z = -0.00 deg; largest |x|, |y| = 2.9e+01, 5.8e-06 um; largest |theta_x|, |theta_y|, |theta_z| = 1.0e-06, 2.9e-01, 5.2e-05 deg
+translation, without coupling: at the end x = 51.88 um, z = 438.1 um, theta_z = 0.00 deg; largest |x|, |y| = 5.2e+01, 3.4e-15 um; largest |theta_x|, |theta_y|, |theta_z| = 3.8e-15, 2.1e-01, 9.6e-14 deg
+    with a step of 1 us instead: largest change 2.8e-06 um, 4.8e-07 deg
+    at launch, with / without coupling: F_x = 2.268e-09 / 4.104e-09 N, F_z = 4.917e-08 / 3.468e-08 N, tau_y = 8.24e-15 / -1.82e-16 N m, tau_z = -3.756e-20 / 4.667e-30 N m
+    zone all: mean in-plane force per thruster 1.27e-12 N (2.30e-12 N without coupling), 0.0 deg from its direction without coupling
+spin, with coupling: at the end x = 0.00 um, z = 614.5 um, theta_z = 43.45 deg; largest |x|, |y| = 7.5e-05, 4.3e-05 um; largest |theta_x|, |theta_y|, |theta_z| = 7.5e-04, 3.2e-04, 4.3e+01 deg
+spin, without coupling: at the end x = 0.00 um, z = 438.1 um, theta_z = 71.06 deg; largest |x|, |y| = 6.0e-16, 3.1e-15 um; largest |theta_x|, |theta_y|, |theta_z| = 1.1e-15, 1.9e-15, 7.1e+01 deg
+    with a step of 1 us instead: largest change 2.0e-06 um, 1.7e-05 deg
+    at launch, with / without coupling: F_x = -2.452e-15 / 1.034e-25 N, F_z = 4.865e-08 / 3.468e-08 N, tau_y = -1.22e-19 / -2.52e-29 N m, tau_z = 7.505e-14 / 1.227e-13 N m
+    zone q(1, 1): mean in-plane force per thruster 2.01e-12 N (2.30e-12 N without coupling), 47.2 deg from its direction without coupling
+    zone q(-1, 1): mean in-plane force per thruster 2.01e-12 N (2.30e-12 N without coupling), 47.2 deg from its direction without coupling
+    zone q(-1, -1): mean in-plane force per thruster 2.01e-12 N (2.30e-12 N without coupling), 47.2 deg from its direction without coupling
+    zone q(1, -1): mean in-plane force per thruster 2.01e-12 N (2.30e-12 N without coupling), 47.2 deg from its direction without coupling
 
 == Fig. 4 (tilt-response maps) ==
 source: ../Fig4/Data/halftorque_unpolcorr_disk_R50um_w300um_theta30_a1.7-2.7_n401_b-15-15_n601.npz

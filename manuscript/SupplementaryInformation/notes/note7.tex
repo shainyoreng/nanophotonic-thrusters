@@ -76,8 +76,7 @@ the interference between the radiation of the electric and of the magnetic dipol
 a plane wave of intensity $I$ and wavevector $k\uvec{k}$ the bracket reduces to
 $\tfrac12k\,\mathrm{Im}(\vect{p}\cdot\vect{E}_{\rm inc}^{*}+\vect{m}\cdot\vect{B}_{\rm inc}^{*})\,\uvec{k}
 =(\sigma_{\rm ext}I/c)\,\uvec{k}$, which is the extinction force $\Fext$ of the Methods, and the last term is
-the recoil force $\Frec=\vect{F}-\Fext$. This is the form used for the independent thrusters of
-Fig.~1e of the main text.
+the recoil force $\Frec=\vect{F}-\Fext$.
 
 The torque on the sail about its center of mass $\vect{r}_{\rm c}$ is
 \begin{equation}
@@ -171,6 +170,16 @@ motion out of the $xz$ plane starts from the numerical asymmetry quoted above, w
 amplifies; its sign differed between the stored run and the repeated integration, and the stored samples
 are reproduced to 1\% only up to 0.2~ms. The time at which such a sail leaves the beam is thus reproducible
 to a few percent, but the direction in which it leaves is not a prediction of the model.
+
+The two sails of Fig.~1e were integrated with the same solver, with coupling, from rest and without offset or
+tilt, for $250~\mu$s with a step of $0.5~\mu$s; a step of $1~\mu$s changes the positions by at most
+$3\times10^{-6}\um$ and the angles by at most $2\times10^{-5}$~deg. The uniform plane wave is the beam of
+Eq.~(\ref{eq:note7:beam}) with $w_0=1$~m. After $250~\mu$s the translation design has moved by $29.0\um$ along
+$x$, while its tilt stayed below $0.3^\circ$ and its displacement along $y$ below $10^{-5}\um$; the spin design
+has turned by $43.5^\circ$ about $z$, while its lateral displacement stayed below $10^{-4}\um$ and its tilt below
+$10^{-3}$~deg. Without coupling the same sails reach $51.9\um$ and $71.1^\circ$: at this lattice constant
+coupling reduces the net in-plane force of the first sail by 45\% and the torque about $z$ of the second by
+39\%, and raises the force along the beam by about 40\%.
 
 \begin{table}[htbp]
 \centering
@@ -284,10 +293,10 @@ $R=50\um$, the mass and moments of inertia are those of the membrane, and the li
 Illumination & uniform plane wave, $1.0\times10^{10}$~W\,m$^{-2}$ & \multicolumn{3}{l}{collimated Gaussian beam, Eq.~(\ref{eq:note7:beam}), $w_0=300\um$, $P=628$~W}\\
 Polarizations & mean of two & one, with Eq.~(\ref{eq:note7:unpol}) & mean of two & mean of two\\
 Sail & $d=2.09\um$, lattice shifted by $d/2$, $N=1788$; thrusters tilted by $30^\circ$ & $d=2.085$--$2.125\um$, $\theta=18^\circ$--$34^\circ$ & sails 1--4, $N=1748$, 1788 & $\theta=30^\circ$; 361 values of $d$, 1.80--2.70$\um$ (2.5\nm{} apart)\\
-Coupling & without & with and without & with and without & with and without\\
-Force and torque & $\Fext+\Frec$ per thruster, torque of Eq.~(\ref{eq:note7:torque}) & \multicolumn{3}{l}{Eqs.~(\ref{eq:note7:force}) and (\ref{eq:note7:torque}), local fields of Eq.~(\ref{eq:note7:cda})}\\
-Sail state & free, six degrees of freedom & equilibrium; steps $3\um$, $0.05^\circ$ & free, from $x=5\um$, $\beta=0.5^\circ$ & centered; 601 tilts $\beta$, $|\beta|\le15^\circ$ ($0.05^\circ$ apart)\\
-Integration & Runge--Kutta, step 100~ns, $250~\mu$s, stored every $1~\mu$s & none; bisection, 7 halvings & Runge--Kutta, step $5~\mu$s, 50~ms, stored every 0.1~ms & none\\
+Coupling & with & with and without & with and without & with and without\\
+Force and torque & \multicolumn{4}{l}{Eqs.~(\ref{eq:note7:force}) and (\ref{eq:note7:torque}), local fields of Eq.~(\ref{eq:note7:cda})}\\
+Sail state & free, from rest at $x=0$, $\beta=0$ & equilibrium; steps $3\um$, $0.05^\circ$ & free, from $x=5\um$, $\beta=0.5^\circ$ & centered; 601 tilts $\beta$, $|\beta|\le15^\circ$ ($0.05^\circ$ apart)\\
+Integration & Runge--Kutta, step $0.5~\mu$s, $250~\mu$s, stored every $1~\mu$s & none; bisection, 7 halvings & Runge--Kutta, step $5~\mu$s, 50~ms, stored every 0.1~ms & none\\
 \bottomrule
 \end{tabularx}
 \end{table}

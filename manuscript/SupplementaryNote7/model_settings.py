@@ -14,10 +14,10 @@ the stored Fig. 3 data:
     runs; axial travel;
   * the stability boundaries of Fig. 3c (bisection brackets, boundary values) and the verdict they
     give for the four sails, against the outcome of the runs;
-  * the settings of Fig. 1e (parsed from the Fig. 1 script) and of Fig. 4 (from its data file).
+  * the settings of Fig. 1e (from the scripts of ../Fig1) with the numbers of its motion, and those of Fig. 4 (from its data file).
 
 Reads:   ../Fig3/Data/sail*_{coupled,uncoupled}.h5, ../Fig3/Data/stability_boundaries.npz,
-         ../Fig1/*.py (constants of the panel-e model), ../Fig4/Data/*.npz (grid of the tilt maps),
+         ../Fig1/ (panel_e_sail_dynamics.py, data_generation/run_sail_dynamics.py, Data/sail_dynamics_coupled_*.npz), ../Fig4/Data/*.npz (grid of the tilt maps),
          simulation/configs/optimized_disk_config.py
 Writes:  Results/model_settings_numbers.txt
 Run:     python model_settings.py
@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import inspect
 import json
-import re
+import sys
 
 import h5py
 import numpy as np
@@ -230,27 +230,41 @@ def boundaries(lines: list, run_verdict: dict):
 
 
 def fig1e(lines: list):
-    """Constants of the Fig. 1e model, parsed from the Fig. 1 script that defines them."""
-    names = ("INTENSITY", "R_UM", "D_UM", "TILT_DEG", "T_END", "DT", "SAVE_EVERY")
-    lines.append("== Fig. 1e (rigid sail of independent thrusters under a uniform unpolarized plane wave) ==")
-    for path in sorted((L.REPO / "manuscript" / "Fig1").glob("*.py")):
-        text = path.read_text(encoding="utf-8")
-        found = {n: re.search(rf"^{n}\s*=\s*([-+0-9.eE]+)", text, re.M) for n in names}
-        if all(found.values()):
-            c = {n: float(mm.group(1)) for n, mm in found.items()}
-            g = (np.arange(-int(c["R_UM"] / c["D_UM"]) - 1, int(c["R_UM"] / c["D_UM"]) + 1) + 0.5) * c["D_UM"]
-            X, Y = np.meshgrid(g, g)
-            n = int((X ** 2 + Y ** 2 <= c["R_UM"] ** 2).sum())
-            mod = L.load_disk_module()
-            mass = mod.AREAL_DENSITY * np.pi * (c["R_UM"] * 1e-6) ** 2
-            lines += [f"source: ../Fig1/{path.name}",
-                      f"uniform intensity = {c['INTENSITY']:.1e} W/m^2 (plane wave, E0 = sqrt(2 I / (eps0 c)) = "
-                      f"{np.sqrt(2 * c['INTENSITY'] / (EPS0 * C0)):.3e} V/m); R = {c['R_UM']:g} um; d = {c['D_UM']:g} um, lattice shifted by d/2: "
-                      f"N = {n}; thruster tilt = {c['TILT_DEG']:g} deg; m = {mass:.4e} kg",
-                      f"RK4 step = {c['DT'] * 1e9:g} ns; duration = {c['T_END'] * 1e6:g} us ({int(round(c['T_END'] / c['DT']))} steps); "
-                      f"stored every {int(c['SAVE_EVERY'])} steps ({c['DT'] * c['SAVE_EVERY'] * 1e6:g} us)", ""]
-            return
-    lines += ["(the Fig. 1 script with the panel-e constants was not found in ../Fig1)", ""]
+    """Settings of the Fig. 1e runs (from the scripts that define them) and the numbers of the stored motion."""
+    folder = L.REPO / "manuscript" / "Fig1"
+    sys.path.insert(0, str(folder / "data_generation"))
+    import run_sail_dynamics as G
+    M = G.M
+    pos = M.lattice()
+    mass, _ = M.inertia(len(pos))
+    lines += ["== Fig. 1e (rigid sail of coupled thrusters under a uniform unpolarized plane wave) ==",
+              "source: ../Fig1/panel_e_sail_dynamics.py, ../Fig1/data_generation/run_sail_dynamics.py",
+              f"uniform intensity = {M.INTENSITY:.1e} W/m^2 (E0 = sqrt(2 I / (eps0 c)) = {M.E0:.3e} V/m); collimated Gaussian beam "
+              f"with a waist of {G.WAIST:g} m: relative intensity drop at the rim = {2 * (M.R_UM * 1e-6 / G.WAIST) ** 2:.1e}",
+              f"R = {M.R_UM:g} um; d = {M.D_UM:g} um, lattice shifted by d/2: N = {len(pos)}; thruster tilt = {M.TILT_DEG:g} deg; m = {mass:.4e} kg",
+              f"RK4 step = {G.DT * 1e9:g} ns; duration = {G.T_END * 1e6:g} us ({int(round(G.T_END / G.DT))} steps); stored every {G.SAVE * 1e6:g} us"]
+    with np.load(M.TRACES) as z:
+        for name in M.MAIN:
+            for key, label in (("s", "with coupling"), ("s_uncoupled", "without coupling")):
+                r, rot = z[f"{name}_{key}"][:, :3] * 1e6, np.degrees(M.rotvec(z[f"{name}_{key}"][:, 6:10]))
+                lines.append(f"{name}, {label}: at the end x = {r[-1, 0]:.2f} um, z = {r[-1, 2]:.1f} um, theta_z = {rot[-1, 2]:.2f} deg; largest "
+                             f"|x|, |y| = {abs(r[:, 0]).max():.1e}, {abs(r[:, 1]).max():.1e} um; largest |theta_x|, |theta_y|, |theta_z| = "
+                             + ", ".join(f"{v:.1e}" for v in abs(rot).max(0)) + " deg")
+            ds = z[f"{name}_s_dt1us"] - z[f"{name}_s"]
+            drot = np.degrees(M.rotvec(z[f"{name}_s_dt1us"][:, 6:10]) - M.rotvec(z[f"{name}_s"][:, 6:10]))
+            lines.append(f"    with a step of 1 us instead: largest change {abs(ds[:, :3]).max() * 1e6:.1e} um, {abs(drot).max():.1e} deg")
+            F0, tau0 = z[f"{name}_F0"], z[f"{name}_tau0"]
+            Fu, tu, _ = M.wrench(np.array([0, 0, 0, 1.0]), M.designs(pos)[name], pos)
+            lines.append(f"    at launch, with / without coupling: F_x = {F0[0]:.3e} / {Fu[0]:.3e} N, F_z = {F0[2]:.3e} / {Fu[2]:.3e} N, "
+                         f"tau_y = {tau0[1]:.2e} / {tu[1]:.2e} N m, tau_z = {tau0[2]:.3e} / {tu[2]:.3e} N m")
+            # the mean in-plane force of each zone against the arrow drawn on it (the direction without coupling)
+            f0 = z[f"{name}_f0"]
+            for mask, axis, _, lab in M.designs(pos)[name]:
+                f, g = f0[mask].mean(0)[:2], M.disk_force_torque(axis)[0][:2]
+                ang = np.degrees(np.arccos(np.clip(f @ g / np.linalg.norm(f) / np.linalg.norm(g), -1, 1)))
+                lines.append(f"    zone {lab}: mean in-plane force per thruster {np.linalg.norm(f):.2e} N ({np.linalg.norm(g):.2e} N without "
+                             f"coupling), {ang:.1f} deg from its direction without coupling")
+    lines.append("")
 
 
 def fig4(lines: list):

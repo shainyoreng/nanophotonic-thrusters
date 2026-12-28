@@ -16,11 +16,11 @@ Panels:
      (panel_c_directionality_bars.draw_bars)                             part_bars -> fig1_panel_c.pdf
   d  scattered intensity in the thruster frame for beam angles 0-90 deg, F_rec at 0, 30, 60 deg
      (panel_d_scattering)                                                part_polar -> fig1_panel_d.pdf
-  e  rigid-body dynamics of a sail of uncoupled thrusters under uniform unpolarized light, translation and
+  e  rigid-body dynamics of a sail of coupled thrusters under uniform unpolarized light, translation and
      spin designs (panel_e_sail_dynamics, panel_e_sail_drawing)          part_membrane -> fig1_panel_e.pdf
 
 Reads:  thruster_scheme.tex; Data/norder_cell_mask_100x100.csv (panel c drawing);
-        Data/sail_dynamics_traces_*.npz (panel e; re-integrated if absent);
+        Data/sail_dynamics_coupled_*.npz (panel e);
         simulation/configs/optimized_disk_config.py (the thruster polarizabilities)
 """
 import sys
@@ -229,7 +229,7 @@ def part_membrane(path):
     D = M.designs(pos)
     D = {k: D[k] for k in Sail.NAMES}
     t0 = {k: M.report_t0(k, D[k], pos) for k in Sail.NAMES}
-    res = M.traces(D, pos)
+    res = M.traces(D)
     fig = plt.figure(figsize=(D_W / 2.54, D_H / 2.54))
     sw = D_SAIL * 1.15                         # the sail axes' aspect (Sail.sail's limits)
     leg = 0.75                                 # the shared legend under both blocks (clear of the x labels)
@@ -254,7 +254,7 @@ def part_membrane(path):
     lims = []
     for b in traces:
         top = b.get_ylim()[1]
-        step = 20 if top < 70 else (25 if top < 100 else 50)
+        step = 10 if top < 35 else 20 if top < 70 else (25 if top < 100 else 50)
         lims.append((top, step))
     for j, b in enumerate(traces):
         top, step = lims[j]
