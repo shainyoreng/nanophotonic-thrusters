@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX intermediates
+*.aux
+*.log
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.out
+
+# local machine settings and job output of the optional job server
+simulation/server_config.py
+simulation/jobs/
+jobs/
+lightsail_data/
+
+# editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# job files written by the COMSOL input generators
+comsol_jobs/
+comsol_local/
+manuscript/Fig1/data_generation/norder_d*.txt
+manuscript/Fig1/data_generation/cell_decker_*.txt
+manuscript/Fig1/data_generation/results_dda.txt
+
+# build and work folders of the third-party T-matrix reference code (Supplementary Note 1)
+manuscript/SupplementaryNote1/data_generation/build/
+manuscript/SupplementaryNote1/data_generation/work/

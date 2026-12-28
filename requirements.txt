@@ -1,0 +1,29 @@
+# Python packages of this repository.
+#
+# The versions are the ones the code was run with (Python 3.13.5); they are given as lower
+# bounds. Install with:  pip install -r requirements.txt
+
+# --- simulation/ and the scripts in manuscript/ ---
+numpy>=2.3.1
+scipy>=1.16.0
+h5py>=3.15.1          # output of time-domain runs (simulation/storage.py)
+matplotlib>=3.10.3    # figures
+contourpy>=1.3.2      # installed with matplotlib; imported directly by one Fig. 1 panel
+
+# --- optional: job runner (simulation/connection.py, simulation/server/) ---
+requests>=2.32.5      # simulation/connection.py (local and remote jobs)
+fastapi>=0.141.1      # simulation/server/api.py, only on the machine that runs the server
+uvicorn>=0.52.4       # runs the server:  uvicorn server.api:app --port 8765
+
+# --- not installed by this file ---
+# Needed only to regenerate the single-particle T-matrix data
+# (manuscript/SupplementaryNote1/data_generation):
+#   NGSolve / Netgen 6.2.2608   (pip package "ngsolve"; axisymmetric finite-element solver)
+#   smuthi                      (spherical vector wave functions and T-matrix index helpers)
+#
+# Non-Python tools:
+#   pdflatex with the packages standalone and tikz (MiKTeX or TeX Live)
+#                               assembling the figures and compiling the Supplementary Information
+#   pdftoppm (Poppler)          rasterizing PDF pages
+#   COMSOL Multiphysics with the Wave Optics Module
+#                               full-wave reference calculations; a commercial licence is required
