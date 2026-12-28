@@ -31,8 +31,8 @@ Everything is drawn from the files in Data/; no job server is needed. Only if
 Data/inplane_force_sail4.npz is deleted does panel_b_forces() recompute it, with two
 "disk_response_point" jobs on a job server (see data_generation/ and the README).
 
-The snapshots of the four stable runs are drawn from fixed stored samples near their nominal times
-(fig3_lib.SNAPSHOT_SAMPLES), so the output is the same on every run.
+The snapshots of every stack are stored states at equal intervals (the four stable runs: 10, 20, 30,
+40 and 50 ms after launch, above the first stored state), so the output is the same on every run.
 """
 from __future__ import annotations
 

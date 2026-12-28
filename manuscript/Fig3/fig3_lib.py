@@ -77,20 +77,12 @@ T_END_TILT_DEG = 1e9                  # no tilt criterion
 # T_END_DISTANCE_R * R off axis across the page (0 = never).
 SHOW_EXTRA_MAX_S = 0.0
 N_SNAPSHOTS = 6                       # snapshots per stack (the first at the start, the last at the end)
-# The snapshots of a STABLE run are taken near their nominal times, not exactly on them: each within
-# +-SNAPSHOT_WINDOW_S of it, on a stored sample. A stable run oscillates for the whole 50 ms, and
-# sampling it on an exactly uniform grid beats against that oscillation, so the stack would read as
-# a slow harmonic that is not there. The label shows the nominal time. The samples were drawn at
-# random within the window when the figure was made and are fixed here, so that the figure of the
-# manuscript is reproduced exactly: {(sail letter, with coupling): index of the stored sample of
-# each of the N_SNAPSHOTS snapshots} (sample i is at t = (i + 1) * 0.1 ms after launch).
-SNAPSHOT_WINDOW_S = 600e-6
-SNAPSHOT_SAMPLES = {
-    ("B", False): (1, 103, 195, 299, 397, 499),
-    ("C", True): (2, 103, 199, 301, 395, 495),
-    ("D", False): (2, 96, 195, 305, 402, 499),
-    ("D", True): (0, 94, 200, 299, 402, 499),
-}
+# The snapshots of a stack are equally spaced in time and are stored states of the run (states are
+# stored every 0.1 ms, the first 0.1 ms after launch). A STABLE run is recorded until 50 ms after
+# launch, and its snapshots are the states stored 10, 20, 30, 40 and 50 ms after launch; the lowest
+# one, labelled 0, is the first stored state. An UNSTABLE run is divided into N_SNAPSHOTS - 1 equal
+# parts from its first stored state to its end, and each snapshot is the stored state nearest to
+# its time. The printed labels are these times with at most two digits.
 TILT_AMPLIFY = 1.0                    # > 1 would exaggerate the drawn tilt
 DISPLACEMENT_AMPLIFY = 1.0            # > 1 would exaggerate the drawn lateral displacement
 
@@ -314,17 +306,18 @@ def load_run(name: str, coupled: bool) -> dict:
     t_show = t[i_show]
 
     snaps = []
-    # Stable runs: the fixed samples of SNAPSHOT_SAMPLES (each within SNAPSHOT_WINDOW_S of its nominal
-    # time). An unstable run is a short, monotone runaway whose snapshots are the escape itself; they
-    # are taken exactly on their nominal times.
-    fixed = SNAPSHOT_SAMPLES.get((name, coupled)) if stable else None
+    # Stable runs: the states stored at equal intervals after launch (10, 20, ... ms), above the first
+    # stored state. Unstable runs: the stored state nearest to each of the equally spaced times
+    # between the first stored state and the end of the stack.
+    t_launch = np.asarray(data["t"], dtype=float)
     for k in range(N_SNAPSHOTS):
-        t_nominal = k * t_show / (N_SNAPSHOTS - 1)
-        if fixed is not None:
-            i = fixed[k]
-            if abs(t[i] - t_nominal) > SNAPSHOT_WINDOW_S + 1e-9:
-                raise ValueError(f"snapshot sample {i} of sail {name} is not near {t_nominal:.4g} s")
+        if stable:
+            t_nominal = k * t_launch[i_show] / (N_SNAPSHOTS - 1)
+            i = int(np.argmin(np.abs(t_launch[:i_show + 1] - t_nominal)))
+            if k and abs(t_launch[i] - t_nominal) > 1e-9:
+                raise ValueError(f"sail {name}: no state is stored {t_nominal:.4g} s after launch")
         else:
+            t_nominal = k * t_show / (N_SNAPSHOTS - 1)
             i = int(np.argmin(np.abs(t[:i_show + 1] - t_nominal)))
         # How the dipole magnitude is distributed over the thrusters: each |p_i| against the mean
         # over the sail in its own snapshot, so 1 is "an average thruster of this sail right now".
@@ -442,10 +435,10 @@ def _snapshot(ax, A, cx, cy, pos_norm, vals, norm, z):
 
 
 def _fmt_t(v: float) -> str:
+    """A time label [ms] with at most two digits: 0.5, 1, 2.6, 10, 50."""
     if v == 0:
         return "0"
-    s = f"{float(f'{v:.2g}'):g}"
-    return s
+    return f"{v:.0f}" if v >= 9.95 else f"{float(f'{v:.1f}'):g}"
 
 
 def _label_w(s: str) -> float:

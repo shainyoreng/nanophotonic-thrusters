@@ -50,26 +50,19 @@ About 15 s on a laptop (50 s on a first run). It reads only `Data/` and writes `
 
 ### Snapshot times
 
-Each stack of panel d shows six snapshots at equally spaced nominal times, which are the
-printed labels. For the four stable runs the sample that is drawn is a stored sample within
-±0.6 ms of the nominal time, so that the snapshots do not all fall on the same phase of the
-oscillation. These samples were drawn at random when the figure was made and are fixed in
-`fig3_lib.SNAPSHOT_SAMPLES`; they are (time of the drawn sample in ms, counted like the
-labels):
+Each stack of panel d shows six stored states of the run at equal intervals; states are stored
+every 0.1 ms, the first one 0.1 ms after launch.
 
-| Stack | Labels 0, 10, 20, 30, 40, 50 ms are drawn from |
-|---|---|
-| sail 2, without coupling | 0.1, 10.3, 19.5, 29.9, 39.7, 49.9 |
-| sail 3, with coupling | 0.2, 10.3, 19.9, 30.1, 39.5, 49.5 |
-| sail 4, without coupling | 0.2, 9.6, 19.5, 30.5, 40.2, 49.9 |
-| sail 4, with coupling | 0.0, 9.4, 20.0, 29.9, 40.2, 49.9 |
+- A stable run is recorded until 50 ms after launch. Its snapshots are the states stored 10, 20,
+  30, 40 and 50 ms after launch; the lowest snapshot, labelled 0, is the first stored state.
+- An unstable run is divided into five equal parts from its first stored state to the time at
+  which the sail is 3R from the beam axis, and each snapshot is the stored state nearest to its
+  time. The labels count from the first stored state.
 
-The unstable runs are drawn exactly at their nominal times. `plot_fig3.py` therefore gives the
-same output on every run, and its `fig3.png` is identical, byte for byte, to the file in
-`Results/`.
-
-The times printed in panel d are counted from the first stored sample of each run, which is
-0.1 ms after launch.
+The labels are printed with at most two digits, which for the unstable runs is the time of the
+drawn state itself (for example 0, 0.5, 1, 1.6, 2.1, 2.6 ms). Nothing is random: `plot_fig3.py`
+gives the same output on every run, and its `fig3.png` is identical, byte for byte, to the file
+in `Results/`.
 
 ## Data
 
