@@ -39,7 +39,7 @@ simulation/                     the solver (general, not tied to one figure)
     server/                     optional job server for running on a remote machine
 manuscript/
     Fig1/ ... Fig4/             one folder per figure of the main text
-    SupplementaryNote1/ ... 7/  one folder per Supplementary Note
+    SupplementaryNote1/ ... 8/  one folder per Supplementary Note
     SupplementaryInformation/   LaTeX source and PDF of the Supplementary Information
 ```
 
@@ -76,6 +76,7 @@ The Supplementary Notes:
 | 5 | Long-range origin of the field on a patch of the sail | `python manuscript/SupplementaryNote5/plot_patch_far40um.py`, `python manuscript/SupplementaryNote5/far_share_statistics.py` | `manuscript/SupplementaryNote5/Data/`, `manuscript/Fig4/Data/` |
 | 6 | Recoil directionality of the thruster and of the reference structures | `python manuscript/SupplementaryNote6/recoil_directionality.py` | `manuscript/Fig1/Data/`, `manuscript/SupplementaryNote1/Data/` |
 | 7 | Force model, dynamics and numerical settings | `python manuscript/SupplementaryNote7/model_settings.py`, and likewise `stiffness_and_rates.py`, `timestep_convergence.py`, `uncoupled_theta_range.py` | `manuscript/SupplementaryNote7/Data/`, `manuscript/Fig3/Data/`, `manuscript/Fig4/Data/` |
+| 8 | Recoil of lateral optical motors and of the thruster under tilt and rotation | `python manuscript/SupplementaryNote8/recoil_against_tilt_and_rotation.py` | `manuscript/SupplementaryNote8/Data/`, `manuscript/Fig1/Data/` |
 
 ## Requirements
 
@@ -115,7 +116,7 @@ Regenerating the data is a different matter. The scans behind Figs. 3 and 4 solv
 complex linear systems of about 10⁴ unknowns many thousands of times and were run on a
 multi-core server; the scripts in each `data_generation/` folder are the ones that were
 used, with the numbers of processes and threads of that machine written in them, and the
-README of each folder gives the order in which they run. The full-wave calculations of Supplementary Notes 1, 2 and 6
+README of each folder gives the order in which they run. The full-wave calculations of Supplementary Notes 1, 2, 6 and 8
 additionally need NGSolve or COMSOL Multiphysics, as stated in those folders.
 
 A single calculation with the solver, without any of the manuscript's data, is described in

@@ -1,0 +1,63 @@
+\suppnote{Recoil of lateral optical motors and of the thruster under tilt and rotation}\label{note:8}
+% All numbers below are macros written by SupplementaryNote8/recoil_against_tilt_and_rotation.py.
+\input{../SupplementaryNote8/Results/note8_macros}
+
+This Note compares the thruster with two plasmonic motors driven laterally by the recoil of scattered light, the
+type~I motor of Wu et al.~\cite{Wu2022} and the nanorod pair of Tanaka et al.~\cite{Tanaka2020}, when the structure is
+tilted relative to the light or rotated in its plane. For each structure $\uvec{t}$ is the direction of the recoil
+thrust at normal incidence, fixed to the structure: in the plane of the two motors (for the pair, from the long to the short rod),
+and along the axis of the thruster, toward the light source.
+
+\paragraph{Models.}
+The thruster (dipole model, $1064\nm$, unpolarized light) and the motor of Wu et al. (finite elements, $830\nm$, one
+circular helicity) are those of Supplementary Note~\ref{note:6}. The nanorod pair was calculated with the same
+finite-element solver: gold rods~\cite{Johnson1972} 175 and $130\nm$ long, $60\nm$ wide and $50\nm$ thick in silica
+(index 1.45), at the experimental wavelength of $910\nm$, with a mesh of $5\nm$ in the gold. The source does not
+state the gap between the rods; we used $100\nm$, measured on its electron micrograph. The vertical edges were
+rounded with a radius of $28\nm$, which of the radii tested (0, 20 and $28\nm$) best reproduced the calculated extinction peaks of
+the source. The polarization is the direction of the rods, projected onto the plane normal to the light. Both motors were
+calculated at every $5^\circ$ in tilt and $45^\circ$ in azimuth and interpolated. The momentum balance closes
+to $\NEightWuBalance\%$ (motor) and $\NEightPairBalance\%$ (pair) or better.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=16cm]{../SupplementaryNote8/Results/recoil_against_tilt_and_rotation.pdf}
+\caption{\textbf{Recoil along the designed thrust direction $\uvec{t}$}, normalized to normal incidence.
+\textbf{a}--\textbf{c} All directions of the light. Radius: tilt from the normal, up to $90^\circ$; azimuth:
+in-plane direction in which the light travels. Black line: zero. Insets: the structures seen along the normal, with $\uvec{t}$ in
+red (out of the page in \textbf{a}). Colored lines: section shown in \textbf{d}, with its tilts marked. \textbf{d} Section of the maps along these lines; at positive angles the
+light has a component along $\uvec{t}$. \textbf{e} In-plane rotation at normal incidence under fixed illumination.
+Squares: finite elements; green line: Eq.~(\ref{eq:note8:rotation}); the lines of the other two structures coincide.}
+\label{fig:note8}
+\end{figure}
+
+\paragraph{Tilt.}
+The recoil of both motors reverses (Supplementary Fig.~\ref{fig:note8}a--d): at $\NEightWu^\circ$ for the motor of Wu et al. and at
+$\NEightPairNear^\circ$ for the nanorod pair in the least favorable direction, and over $\NEightWuShare\%$ and
+$\NEightPairShare\%$ of the hemisphere of light directions. For the pair this angle stays between $\NEightNearMin^\circ$ and
+$\NEightNearMax^\circ$ for all corner radii (0--$28\nm$) and gaps (60--$140\nm$) tested; only for sharp corners at $910\nm$ is it on the opposite side. The recoil of the thruster along its axis falls
+smoothly, to $\NEightThrusterThirty$ at $30^\circ$ and $\NEightThrusterSixty$ at $60^\circ$, and vanishes only at
+$90^\circ$, as the mirror symmetry of the disk requires. Its direction stays within $\NEightDevThirty^\circ$ and
+$\NEightDevSixty^\circ$ of the axis at these two tilts.
+
+The directionality $2P-1$ of the nanorod pair (Supplementary Note~\ref{note:6}), in contrast, varies strongly with the
+corner radius, which the source does not specify. We therefore do not include it in Fig.~1c of the main text, where
+lateral plasmonic motors are represented by the motor of Wu et al., whose directionality is higher.
+
+These statements concern the recoil $\Frec$, the part of the force that the structure directs. The extinction force
+$\Fext$ always points along the light. When a motor is tilted so that $\Fext$ opposes the thrust, the total force along
+$\uvec{t}$ reverses already at $\NEightWuTotal^\circ$ (Wu et al.) and $\NEightPairTotal^\circ$ (pair); for the opposite tilt it
+does not reverse. For the thruster at normal incidence $\Fext$ is $\NEightThrusterRatio$ times the recoil and
+opposite to it, so the net force is along the light.
+
+\paragraph{In-plane rotation.}
+At normal incidence, rotating the nanorod pair by an angle $\psi$ under fixed linear polarization gives, by its mirror symmetry,
+\begin{equation}
+\Frec\cdot\uvec{t}\,(\psi)=F_{\parallel}\cos^{2}\psi+F_{\perp}\sin^{2}\psi ,
+\label{eq:note8:rotation}
+\end{equation}
+with $F_{\parallel}$ and $F_{\perp}$ the values for polarization along and perpendicular to the rods. We find
+$|F_{\perp}|\le\NEightNinety\%$ of $F_{\parallel}$, so the thrust halves at $45^\circ$ and practically vanishes at
+$90^\circ$ (Supplementary Fig.~\ref{fig:note8}e), in agreement with the experiment, where the motion stops when the
+polarization is rotated by $90^\circ$~\cite{Tanaka2020}. The motor of Wu et al. (circular polarization) and
+the thruster (axial symmetry) do not depend on $\psi$.
