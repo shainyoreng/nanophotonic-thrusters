@@ -128,7 +128,7 @@ SI units throughout; time dependence e^{-iωt}; the magnetic response is written
 
 ## License
 
-Copyright (C) 2026 A. Lanis and L. Michaeli.
+Copyright (C) 2027 A. Lanis and L. Michaeli.
 
 This repository is distributed under the GNU General Public License v3.0 (see `LICENSE`).
 Third-party programs that were used to produce some of the data (NGSolve, SMUTHI, NFM-DS,
