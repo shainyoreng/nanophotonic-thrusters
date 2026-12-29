@@ -2,13 +2,15 @@
 # Compile and run the COMSOL batch jobs of one job list, several side by side, and collect their RESULT lines.
 #
 #   usage:  run_comsol_jobs.sh JOBLIST CORES_PER_JOB JOBS_AT_ONCE
-#   run it in the folder that holds the Java sources written by make_comsol_cell_recoil_java.py or
-#   make_comsol_microdrone_motor_java.py.  As run for the manuscript (two 160-core processors):
+#   run it in the folder that holds the Java sources written by make_comsol_cell_recoil_java.py,
+#   make_comsol_microdrone_motor_java.py or make_comsol_nanorod_pair_java.py.  As run for the manuscript (two 160-core processors):
 #       run_comsol_jobs.sh jobs_helicities.txt 16 10     (Paniagua-Dominguez et al., both meshes)
 #       run_comsol_jobs.sh jobs_linear.txt      6 48     (Srivastava, Andren, Gao; 4 polar angles per job)
 #       run_comsol_jobs.sh jobs_motor.txt      12 10     (Wu et al. type I, both gold meshes)
+#       run_comsol_jobs.sh jobs_nanorod_pair.txt 5 60    (Tanaka et al. nanorod pair)
 #   Output: <class>.out and <class>.log per job, and results_<JOBLIST> with all the RESULT lines, which are
-#   the lines of ../Data/reference_cells_recoil.txt (cells) and ../Data/wu_motor_recoil.txt (motor).
+#   the lines of ../Data/reference_cells_recoil.txt (cells), ../Data/wu_motor_recoil.txt (motor)
+#   and ../Data/nanorod_pair_recoil.txt (nanorod pair).
 #
 # Requires COMSOL Multiphysics with the Wave Optics module.
 # set your COMSOL license environment here

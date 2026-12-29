@@ -2,7 +2,7 @@
 
 Library module: the wavelength, wavenumber and the four SI (B-convention) dipole polarizabilities
 alpha_e_perp, alpha_e_parallel, alpha_m_perp, alpha_m_parallel of the thruster, read from
-simulation/configs/optimized_disk_config.py. Used by panel_d_scattering.py and by
+simulation/configs/optimized_disk_config.py. Used by thruster_scattering.py and by
 data_generation/compute_thruster_directionality.py.
 
 Reads:  simulation/configs/optimized_disk_config.py, simulation/constants.py

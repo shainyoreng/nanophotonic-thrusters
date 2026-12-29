@@ -1,31 +1,31 @@
 """Writes the COMSOL batch jobs (Java) of the nanorod pair of Tanaka et al., Sci. Adv. 6, eabc3726 (2020).
 
-The model is that of the Wu et al. motor (../../Fig1/data_generation/make_comsol_microdrone_motor_java.py), with
+The model is that of the Wu et al. motor (make_comsol_microdrone_motor_java.py), with
   - the two gold rods of the pair, along y: the long one (175 nm) at -x, the short one (130 nm) at +x;
   - silica (n = 1.45) as the surrounding medium;
-  - vertical edges rounded with the corner radius rc (0 = sharp);
-  - linear polarization: the direction of the rods projected on the plane normal to k.  In the rotation runs the
-    polarization is turned by psi in the xy plane instead of the rods;
+  - vertical edges rounded with the corner radius RC;
+  - linear polarization: the direction of the rods projected on the plane normal to k;
   - forces as F/(I0/c) in nm^2.
 
-Jobs: the sphere of incidence directions (polar angle every 5 deg, azimuth 0, 45, 90, 135, 180 deg) for several
-corner radii, gold meshes and gaps; the extinction spectra; and the in-plane rotation at normal incidence.
+Jobs: the sphere of incidence directions (polar angle every 5 deg, azimuth 0, 45, 90, 135, 180 deg).
 
-Run:    python make_comsol_nanorod_pair_java.py     (then ../../Fig1/data_generation/run_comsol_jobs.sh jobs.txt ...)
-Writes: comsol_jobs/<job>.java and comsol_jobs/jobs.txt
-The RESULT lines of the jobs are ../Data/nanorod_pair_recoil.txt and ../Data/nanorod_pair_spectra.txt.
+Run:    python make_comsol_nanorod_pair_java.py     (then run_comsol_jobs.sh jobs_nanorod_pair.txt ...)
+Writes: comsol_jobs/<job>.java and comsol_jobs/jobs_nanorod_pair.txt
+The RESULT lines of the jobs are ../Data/nanorod_pair_recoil.txt.
 """
-import math
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "Fig1" / "data_generation"))
+sys.path.insert(0, str(HERE))
 import make_comsol_cell_recoil_java as Cell  # noqa: E402
 import make_comsol_microdrone_motor_java as Motor  # noqa: E402
 
 OUT = HERE / "comsol_jobs"
 GAP = 100.0                                 # nm, measured on the electron micrograph of the source
+RC = 28                                     # nm, corner radius: see ../README.md
+MESH = 5                                    # nm, gold mesh
+LAM = 910                                   # nm
 POLARS = list(range(0, 91, 5))
 AZIMUTHS = (0, 45, 90, 135, 180)
 JC = list(Motor.JC) + [(1.2155, 0.35, 8.145)]     # Johnson & Christy gold, one more point at long wavelengths
@@ -91,18 +91,14 @@ def java_table(rows, fmt):
     return "{" + ",".join("{" + ",".join(format(v, fmt) for v in r) + "}" for r in rows) + "}"
 
 
-def job(name, mesh, rc, lam=910, lams=(), polars=(), azimuths=(), gap=GAP, psi=0, tag=""):
-    src = TEMPLATE
-    if rc:
-        src = src.replace(SHARP_ROD, ROUNDED_ROD.replace("RC", f"{rc:g}"))
-    q = math.radians(psi)
-    e0 = "{0,1,0}" if not tag.startswith("/psi") else f"{{{math.sin(q):.12f},{math.cos(q):.12f},0}}"
+def job(name, mesh, rc, polars, azimuths):
+    src = TEMPLATE.replace(SHARP_ROD, ROUNDED_ROD.replace("RC", f"{rc:g}"))
     for key, value in {
-            "__EPOL__": "new double[]" + e0, "__CLASS__": name, "__KIND__": "Tanaka pair",
-            "__VARIANT__": f"gap {gap:g}", "__TAG__": f"sph{lam:g}/h{mesh:g}/r{rc:g}{tag}",
-            "__RODS__": java_table(rods(gap), ".4f"), "__JC__": java_table(JC, "g"),
+            "__EPOL__": "new double[]{0,1,0}", "__CLASS__": name, "__KIND__": "Tanaka pair",
+            "__VARIANT__": f"gap {GAP:g}", "__TAG__": f"sph{LAM:g}/h{mesh:g}/r{rc:g}",
+            "__RODS__": java_table(rods(GAP), ".4f"), "__JC__": java_table(JC, "g"),
             "__T__": "50", "__RINT__": "330", "__RPHYS__": "420", "__TPML__": "314", "__HAU__": f"{mesh:g}",
-            "__LAMOP__": f"{lam:g}", "__LAMS__": "new double[]" + Motor.arr(list(lams)),
+            "__LAMOP__": f"{LAM:g}", "__LAMS__": "new double[]" + Motor.arr([]),
             "__ALPHAS__": "new double[]" + Motor.arr(list(polars)),
             "__PHIS__": "new double[]" + Motor.arr(list(azimuths))}.items():
         src = src.replace(key, value)
@@ -114,25 +110,9 @@ def job(name, mesh, rc, lam=910, lams=(), polars=(), azimuths=(), gap=GAP, psi=0
 
 def main():
     OUT.mkdir(exist_ok=True)
-    jobs = []
-    # sphere of incidence directions: (gold mesh, corner radius, wavelength), three polar angles per job
-    for mesh, rc, lam in ((5, 28, 910), (7, 28, 910), (5, 20, 910), (7, 20, 910), (5, 0, 910), (7, 0, 980)):
-        jobs += [job(f"T2_h{mesh}_r{rc}_l{lam}_p{f}_c{c}", mesh, rc, lam, polars=POLARS[c:c + 3], azimuths=[f])
-                 for f in AZIMUTHS for c in range(0, 19, 3)]
-    # extinction spectra at normal incidence
-    lams = list(range(720, 1201, 20))
-    for mesh, rc in ((7, 28), (7, 20), (5, 0)):
-        jobs += [job(f"T2_spec_h{mesh}_r{rc}_{c}", mesh, rc, lams=lams[c::5]) for c in range(5)]
-    # in-plane rotation at normal incidence
-    for mesh, rc, psis in ((5, 28, (0, 15, 30, 45, 60, 75, 90, 135)), (7, 28, (0, 45, 90)), (7, 20, (0, 45, 90)),
-                           (5, 0, (0, 45, 90))):
-        jobs += [job(f"TR_h{mesh}_r{rc}_l910_q{q}", mesh, rc, polars=[0], azimuths=[0], psi=q, tag=f"/psi{q}")
-                 for q in psis]
-    # other gaps
-    for gap in (60, 80, 120, 140):
-        jobs += [job(f"TG{gap}_p{f}_c{c}", 7, 28, polars=POLARS[c:c + 5], azimuths=[f], gap=gap, tag=f"/g{gap}")
-                 for f in AZIMUTHS for c in range(0, 19, 5)]
-    (OUT / "jobs.txt").write_text("\n".join(jobs) + "\n", newline="\n")
+    jobs = [job(f"T2_h{MESH}_r{RC}_l{LAM}_p{f}_c{c}", MESH, RC, POLARS[c:c + 3], [f])      # three polar angles per job
+            for f in AZIMUTHS for c in range(0, 19, 3)]
+    (OUT / "jobs_nanorod_pair.txt").write_text("\n".join(jobs) + "\n", newline="\n")
     print(len(jobs), "jobs")
 
 

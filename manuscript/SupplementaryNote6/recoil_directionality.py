@@ -140,7 +140,7 @@ def build_cases():
     cases["thruster"] = (th, ph, T.recoil(parts["thruster"], kh))
     cases["thruster_fullwave"] = thruster_from_scan("Frec_body")
     cases["thruster_dipole_scan"] = thruster_from_scan("Frec_body_d")
-    meta["thruster"] = dict(panel_d=T.check_against_panel_d(parts["thruster"]))
+    meta["thruster"] = dict(check=T.check_recoil(parts["thruster"]))
 
     # Wu et al. type I motor (one helicity; the mirrors exchange the helicities)
     wl = wu_lines()
@@ -327,7 +327,7 @@ def summarize(vals, meta):
     v, fw, ds = vals["thruster"], vals["thruster_fullwave"], vals["thruster_dipole_scan"]
     t, p = angles(v["n"])
     L += [f"dipole model (polarizabilities of the sail simulations): P = {v['P']:.4f}, 2P - 1 = {2 * v['P'] - 1:.4f}; n* at {min(t, 180 - t):.2f} deg from the axis",
-          f"   recoil against Fig. 1d (panel_d_scattering.scatter), largest relative difference: {meta['thruster']['panel_d']:.1e}",
+          f"   recoil against ../Fig1/thruster_scattering.py, largest relative difference: {meta['thruster']['check']:.1e}",
           f"dipole model (dipole block of the reference T-matrix, 1 deg scan): P = {ds['P']:.4f}, 2P - 1 = {2 * ds['P'] - 1:.4f}",
           f"full wave (T-matrix, l <= 5, 1 deg scan): P = {fw['P']:.4f}, 2P - 1 = {2 * fw['P'] - 1:.4f}; n* at {min(angles(fw['n'])[0], 180 - angles(fw['n'])[0]):.2f} deg from the axis",
           f"full wave minus dipole model: dP = {fw['P'] - v['P']:+.4f}, d(2P - 1) = {2 * (fw['P'] - v['P']):+.4f}", ""]

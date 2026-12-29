@@ -10,7 +10,7 @@ inplane: n* at polar angle 0.00 deg (the axis; +z and -z are equivalent)
 
 [nanophotonic thruster, unpolarized light]
 dipole model (polarizabilities of the sail simulations): P = 0.9815, 2P - 1 = 0.9630; n* at 0.00 deg from the axis
-   recoil against Fig. 1d (panel_d_scattering.scatter), largest relative difference: 0.0e+00
+   recoil against ../Fig1/thruster_scattering.py, largest relative difference: 0.0e+00
 dipole model (dipole block of the reference T-matrix, 1 deg scan): P = 0.9815, 2P - 1 = 0.9630
 full wave (T-matrix, l <= 5, 1 deg scan): P = 0.9938, 2P - 1 = 0.9875; n* at 0.00 deg from the axis
 full wave minus dipole model: dP = +0.0123, d(2P - 1) = +0.0246

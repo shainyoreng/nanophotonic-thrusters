@@ -11,7 +11,7 @@ passed to directionality.P_of.
   ideal in-plane Kerker    alpha_e_perp = alpha_m_perp, no axial response:  F_rec = -k_z z,  P = 1
   ideal Kerker particle    isotropic alpha_e = alpha_m:                     F_rec = -k,      P = 1/2
 
-The recoil of the thruster is checked against panel_d_scattering.scatter (the function that draws Fig. 1d).
+The recoil of the thruster is checked against thruster_scattering.recoil_in_plane.
 
 Run:    python compute_thruster_directionality.py
 Reads:  the thruster polarizabilities (../thruster_polarizabilities.py)
@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import directionality as Pm  # noqa: E402
-import panel_d_scattering as Sc  # noqa: E402
+import thruster_scattering as Sc  # noqa: E402
 
 TH_F = np.radians(np.arange(0.25, 180, 0.5))        # the sphere of recoil_sphere.interpolate_fine
 PH_F = np.radians(np.arange(1.0, 360, 2.0))
@@ -61,13 +61,13 @@ def recoil(P, kh):
     return F
 
 
-def check_against_panel_d(P):
-    """Largest relative difference from panel_d_scattering.scatter over the beam angles 0-90 deg."""
+def check_recoil(P):
+    """Largest relative difference from thruster_scattering.recoil_in_plane over the beam angles 0-90 deg."""
     worst = 0.0
     for t in Sc.THETAS:
         kh = np.array([np.sin(np.radians(t)), 0.0, np.cos(np.radians(t))])
         F = recoil(P, kh)
-        ref = Sc.scatter(P, t)[1]
+        ref = Sc.recoil_in_plane(P, t)
         worst = max(worst, np.abs(F[[0, 2]] - ref).max() / np.linalg.norm(ref), abs(F[1]) / np.linalg.norm(ref))
     return worst
 
@@ -84,8 +84,8 @@ def evaluate():
 
 def main():
     print(Pm.self_test())
-    print(f"thruster recoil against panel_d_scattering.scatter: largest relative difference "
-          f"{check_against_panel_d(Sc.thruster()):.1e}")
+    print(f"thruster recoil against thruster_scattering.recoil_in_plane: largest relative difference "
+          f"{check_recoil(Sc.thruster()):.1e}")
     for name, r in evaluate().items():
         print(f"{name}: P = {r['P']:.4f}  2P-1 = {2 * r['P'] - 1:.4f}   {Pm.describe(r['n'])}")
 

@@ -14,13 +14,15 @@ Panels:
                                                                          part_maps -> fig1_panel_b.pdf
   c  recoil directionality 2P - 1 of the thruster, two ideal Kerker dipoles and published unit cells
      (panel_c_directionality_bars.draw_bars)                             part_bars -> fig1_panel_c.pdf
-  d  scattered intensity in the thruster frame for beam angles 0-90 deg, F_rec at 0, 30, 60 deg
-     (panel_d_scattering)                                                part_polar -> fig1_panel_d.pdf
+  d  recoil along the designed thrust direction for every direction of the light: the thruster, the motor of
+     Wu et al. and the nanorod pair of Tanaka et al. (panel_d_recoil_maps)
+                                                                         part_recoil_maps -> fig1_panel_d.pdf
   e  rigid-body dynamics of a sail of coupled thrusters under uniform unpolarized light, translation and
      spin designs (panel_e_sail_dynamics, panel_e_sail_drawing)          part_membrane -> fig1_panel_e.pdf
 
 Reads:  thruster_scheme.tex; Data/norder_cell_mask_100x100.csv (panel c drawing);
         Data/sail_dynamics_coupled_*.npz (panel e);
+        Data/wu_motor_recoil.txt, Data/nanorod_pair_recoil.txt (panel d);
         simulation/configs/optimized_disk_config.py (the thruster polarizabilities)
 """
 import sys
@@ -34,7 +36,7 @@ from matplotlib.patches import Rectangle  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import panel_d_scattering as Cn  # noqa: E402
+import thruster_scattering as Cn  # noqa: E402
 
 OUT = HERE / "Results"
 STEM = "fig1"
@@ -52,7 +54,7 @@ def style():
 #   top middle    (b) one thruster's radiation for ONE polarization (E across the drawing), electric /
 #                     magnetic / both, in a row
 #   top right     (c) directionality 2P - 1 of the thruster, the ideal dipoles and published unit cells
-#   bottom left   (d) the thruster's scattering, the beam angle swept continuously, with F_rec at 0, 30, 60 deg
+#   bottom left   (d) the recoil along the thrust direction for every direction of the light, three structures
 #   bottom right  (e) sail dynamics, 2 x 2: [sail | trace] for translation, then spin
 SCHEME_TEX = HERE / "thruster_scheme.tex"   # the TikZ source of (a) and of the preamble
 W_CM = 18.0                            # full page width
@@ -70,11 +72,11 @@ C_BAR_W = W_CM - C_X                   # (c)'s width
 TOP_H = 4.32                           # the top row's height as it was with 2.2 cm maps (unchanged)
 C_BAR_TOP = 0.05                       # (c) starts this far below the row's top (level with its letter) [cm]
 C_BAR_H = TOP_H + LAB - C_BAR_TOP      # ... and ends where the row ends (the row's height is unchanged)
-C_W, C_H = 5.5, 5.8                    # (d): no colour bar (the arc is the angle scale)
+C_W, C_H = 5.5, 5.8                    # (d): 2 x 2: three maps and their colour bar
 D_X = C_W + 0.3
 D_SAIL = 3.5                           # (e): each sail's drawn diameter [cm]
 D_W, D_H = W_CM - D_X, C_H + 1.0       # (e): 1 cm taller than (d), all of it for the larger sails
-D_POLAR_DY = 0.15                      # (d) a little below its letter
+D_MAPS_DY = 0.0                        # (d) below its letter
 ROW_GAP = -0.25                        # the bottom row's letters reach into the top row's bottom margin
 E_INNER = 0.95                         # (e): room on the traces' inner sides for the second unit's ticks [cm]
 E_BOX_PAD = 0.05                       # (e): block outlines: inset from the block edges [cm]
@@ -176,14 +178,11 @@ def part_maps(path):
     plt.close(fig)
 
 
-def part_polar(path):
-    """(d): the scattering and recoil of the thruster, the beam angle swept continuously."""
-    res, F = Cn.compute()
-    fig = plt.figure(figsize=(C_W / 2.54, C_H / 2.54))
-    Cn.draw(fig, fig.add_axes([0.0, 0.0, 1.0, 1.0]), res, F,       # the incidence arc is its angle scale;
-            skip_ring_labels=(180, 225, 270),                       # these sit on it at this size
-            tight=True, forces=(0, 30, 60))
-    fig.savefig(path, transparent=True)          # transparent: the rows may overlap at their margins
+def part_recoil_maps(path):
+    """(d): the recoil along the thrust direction against the direction of the light."""
+    import panel_d_recoil_maps as D
+    fig = D.draw(D.maps(), C_W, C_H)
+    fig.savefig(path, transparent=True, dpi=600)     # transparent: the rows may overlap at their margins
     plt.close(fig)
 
 
@@ -347,9 +346,9 @@ def combined_tex():
 % (c) top right: recoil directionality
 \\node[ptl] at ({C_X:.3f},0) {{c}};
 \\node[anchor=north west,inner sep=0] at ({C_X:.3f},-{C_BAR_TOP:.3f}) {{\\includegraphics{{{STEM}_panel_c.pdf}}}};
-% (d) bottom left: the scattered intensity, the beam angle swept continuously
+% (d) bottom left: the recoil along the thrust direction against the direction of the light
 \\node[ptl] at (0,{Y_BOT:.3f}) {{d}};
-\\node[anchor=north west,inner sep=0] at (0,{Y_BOT - LAB - D_POLAR_DY:.3f}) {{\\includegraphics{{{STEM}_panel_d.pdf}}}};
+\\node[anchor=north west,inner sep=0] at (0,{Y_BOT - LAB - D_MAPS_DY:.3f}) {{\\includegraphics{{{STEM}_panel_d.pdf}}}};
 % (e) bottom right: sail dynamics
 \\node[ptl] at ({D_X:.3f},{Y_BOT:.3f}) {{e}};
 \\node[anchor=north west,inner sep=0] at ({D_X:.3f},{Y_BOT - LAB + E_UP:.3f}) {{\\includegraphics{{{STEM}_panel_e.pdf}}}};
@@ -368,7 +367,7 @@ def build():
     import subprocess
     OUT.mkdir(parents=True, exist_ok=True)
     part_maps(OUT / f"{STEM}_panel_b.pdf")
-    part_polar(OUT / f"{STEM}_panel_d.pdf")
+    part_recoil_maps(OUT / f"{STEM}_panel_d.pdf")
     part_bars(OUT / f"{STEM}_panel_c.pdf")
     part_membrane(OUT / f"{STEM}_panel_e.pdf")
     tex = OUT / f"{STEM}.tex"
@@ -383,12 +382,12 @@ def build():
 
 
 def recoil_numbers():
-    """The thruster's recoil force at a few beam angles (panel d's arrows; 'F_rec stays close to -n')."""
+    """The thruster's recoil force at a few beam angles ('F_rec stays close to -n')."""
     P = Cn.thruster()
     lines = ["Recoil force F_rec/(I/c) [um^2] in the particle frame (x, along n), beam at theta from n; "
              "angle of F_rec from -n [deg]"]
     for th in RECOIL_THETAS:
-        f = Cn.scatter(P, th)[1]
+        f = Cn.recoil_in_plane(P, th)
         ang = np.degrees(np.arccos(np.clip(-f[1] / np.linalg.norm(f), -1, 1)))
         lines.append(f"  {'thruster':<12s} theta {th:2d}: ({f[0]:+.4f}, {f[1]:+.4f})  |F| {np.linalg.norm(f):.4f}  "
                      f"from -n {ang:6.1f}")
